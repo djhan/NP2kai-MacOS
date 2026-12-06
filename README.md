@@ -15,6 +15,9 @@
 * GLSlang Shader 지원
 * CoreMIDI 지원
 
+## MacOS
+MacOS 27.2 이상에서 실행 가능합니다.
+
 ## 사용법
 
 ### 실행
@@ -65,6 +68,9 @@ AI가 없었다면 제가 이렇게까지 만들진 못했을 겁니다. 궁금�
 * Various features accessible from the menu.
 * GLSlang Shader support
 * CoreMIDI support
+
+## macOS
+Runs on macOS 27.2 or later.
 
 ## Usage
 
@@ -123,6 +129,9 @@ Without AI, I wouldn't have been able to build this far. If you have any questio
 * メニューから各種機能にアクセス可能。
 * GLSlang Shader 対応
 * CoreMIDI 対応
+
+## macOS
+macOS 27.2 以降で動作します。
 
 ## 使い方
 
