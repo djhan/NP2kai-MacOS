@@ -24,7 +24,7 @@ void mousemng_sync(int mpx, int mpy);
 void mousemng_enable(UINT proc);
 void mousemng_disable(UINT proc);
 void mousemng_toggle(UINT proc);
-#if !defined(__LIBRETRO__)
+#if !defined(__LIBRETRO__) && !defined(NP2_MACOS_NATIVE)
 void mousemng_hidecursor(SDL_Window *window);
 void mousemng_showcursor(SDL_Window *window);
 void mousemng_onmove(SDL_MouseMotionEvent *motion);
@@ -32,6 +32,11 @@ void mousemng_buttonevent(SDL_MouseButtonEvent *button);
 #if defined(EMSCRIPTEN) && !defined(__LIBRETRO__)
 int ismouse_captured(void);
 #endif
+#elif defined(NP2_MACOS_NATIVE)
+BOOL mousemng_iscaptured(void);
+void mousemng_setcapture(BOOL capture);
+void mousemng_motion(int dx, int dy);
+void mousemng_button(UINT8 bit, BOOL down);
 #else  /* __LIBRETRO__ */
 void mousemng_onmove(int x, int y);
 BOOL mousemng_buttonevent(UINT event);

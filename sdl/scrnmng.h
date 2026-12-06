@@ -1,7 +1,9 @@
 #ifndef NP2_SDL_SCRNMNG_H
 #define NP2_SDL_SCRNMNG_H
 
+#if !defined(NP2_MACOS_NATIVE)
 #include	<embed/vramhdl.h>
+#endif
 #include	<vram/scrndraw.h>
 
 enum {
@@ -26,14 +28,16 @@ typedef struct {
 	int		height;
 	int		bpp;
 	int		flag;
-#if defined(__LIBRETRO__)
+#if defined(__LIBRETRO__) || defined(NP2_MACOS_NATIVE)
 	void*	pc98surf;
 	void*	dispsurf;
-#else	/* __LIBRETRO__ */
+#else	/* __LIBRETRO__ || NP2_MACOS_NATIVE */
 	SDL_Surface* pc98surf;
 	SDL_Surface* dispsurf;
-#endif	/* __LIBRETRO__ */
+#endif	/* __LIBRETRO__ || NP2_MACOS_NATIVE */
+#if !defined(NP2_MACOS_NATIVE)
 	VRAMHDL vram;
+#endif
 } SCRNMNG;
 
 enum {
@@ -73,6 +77,13 @@ void scrnmng_surfunlock(const SCRNSURF *surf);
 
 RGB16 scrnmng_makepal16(RGB32 pal32);
 
+#if defined(NP2_MACOS_NATIVE)
+void *scrnmng_getnativewindow(void);
+int scrnmng_getwinscale(void);
+void scrnmng_setwinscale(void);
+void scrnmng_setfullscreen(BOOL full);
+#endif
+
 #ifdef __cplusplus
 }
 #endif
@@ -87,6 +98,7 @@ void scrnmng_destroy(void);
 
 // ---- for menubase
 
+#if !defined(NP2_MACOS_NATIVE)
 typedef struct {
 	int		width;
 	int		height;
@@ -96,6 +108,7 @@ typedef struct {
 BRESULT scrnmng_entermenu(SCRNMENU *smenu);
 void scrnmng_leavemenu(void);
 void scrnmng_menudraw(const RECT_T *rct);
+#endif
 void scrnmng_update(void);
 void scrnmng_updatecursor(void);
 

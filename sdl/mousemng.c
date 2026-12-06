@@ -1,6 +1,165 @@
 #include	"compiler.h"
 #include	"mousemng.h"
 
+#if defined(NP2_MACOS_NATIVE)
+
+#include	"joymng.h"
+#include	"mactask.h"
+
+MOUSEMNG	mousemng;
+static BOOL		s_capture = FALSE;
+static SINT16	s_mouseX = 0;
+static SINT16	s_mouseY = 0;
+static UINT8	s_mouseBtn = uPD8255A_LEFTBIT | uPD8255A_RIGHTBIT;
+
+/// 현재 누적된 마우스 이동량과 버튼 상태를 읽고, 게임패드 마우스 입력을 합산한다.
+///
+/// - Parameters:
+///   - x: X 이동량을 받을 포인터.
+///   - y: Y 이동량을 받을 포인터.
+///   - clear: 0이 아니면 읽은 뒤 누적 이동량을 초기화한다.
+/// - Returns: 마우스 및 게임패드 버튼 비트 (0이면 눌림).
+UINT8 mousemng_getstat(SINT16 *x, SINT16 *y, int clear) {
+
+	SINT16	padX = 0;
+	SINT16	padY = 0;
+	UINT8	padBtn;
+
+	padBtn = joymng_getmouse(&padX, &padY);
+	s_mouseX += padX;
+	s_mouseY += padY;
+	*x = s_mouseX;
+	*y = s_mouseY;
+	if (clear) {
+		s_mouseX = 0;
+		s_mouseY = 0;
+	}
+	mousemng.x = *x;
+	mousemng.y = *y;
+	mousemng.btn = s_mouseBtn & padBtn;
+	return mousemng.btn;
+}
+
+/// 마우스 관리자 상태를 초기화한다.
+void mousemng_initialize(void) {
+
+	ZeroMemory(&mousemng, sizeof(mousemng));
+	s_capture = FALSE;
+	s_mouseX = 0;
+	s_mouseY = 0;
+	s_mouseBtn = uPD8255A_LEFTBIT | uPD8255A_RIGHTBIT;
+	mousemng.btn = s_mouseBtn;
+	mousemng.flag = (1 << MOUSEPROC_SYSTEM);
+}
+
+/// 외부 상대 이동량을 누적한다.
+///
+/// - Parameters:
+///   - pmx: X 이동량.
+///   - pmy: Y 이동량.
+void mousemng_sync(int pmx, int pmy) {
+
+	mousemng_motion(pmx, pmy);
+}
+
+/// 현재 마우스가 캡처 상태인지 반환한다.
+///
+/// - Returns: 캡처 중이면 `TRUE`, 아니면 `FALSE`.
+BOOL mousemng_iscaptured(void) {
+
+	return s_capture;
+}
+
+/// 마우스 캡처 상태를 설정하고 커서 숨김/고정을 동기화한다.
+///
+/// - Parameters:
+///   - capture: `TRUE`이면 캡처를 켜고, `FALSE`이면 해제한다.
+void mousemng_setcapture(BOOL capture) {
+
+	s_capture = capture ? TRUE : FALSE;
+	s_mouseX = 0;
+	s_mouseY = 0;
+	s_mouseBtn = uPD8255A_LEFTBIT | uPD8255A_RIGHTBIT;
+	mousemng.x = 0;
+	mousemng.y = 0;
+	mousemng.btn = s_mouseBtn;
+	if (s_capture) {
+		mousemng.flag = 0;
+	} else {
+		mousemng.flag |= (1 << MOUSEPROC_SYSTEM);
+	}
+	mactask_setmousecapture(s_capture);
+}
+
+/// 지정한 처리 비트의 마우스 캡처를 활성화한다.
+///
+/// - Parameters:
+///   - proc: `MOUSEPROC_*` 비트 인덱스.
+void mousemng_enable(UINT proc) {
+
+	UINT	bit = 1 << proc;
+
+	if (mousemng.flag & bit) {
+		mousemng.flag &= ~bit;
+		if (!mousemng.flag) {
+			mousemng_setcapture(TRUE);
+		}
+	}
+}
+
+/// 지정한 처리 비트의 마우스 캡처를 비활성화한다.
+///
+/// - Parameters:
+///   - proc: `MOUSEPROC_*` 비트 인덱스.
+void mousemng_disable(UINT proc) {
+
+	if (!mousemng.flag) {
+		mousemng_setcapture(FALSE);
+	}
+	mousemng.flag |= (1 << proc);
+}
+
+/// 마우스 캡처 상태를 반전한다.
+///
+/// - Parameters:
+///   - proc: `MOUSEPROC_*` 비트 인덱스.
+void mousemng_toggle(UINT proc) {
+
+	(void)proc;
+	mousemng_setcapture(!s_capture);
+}
+
+/// 캡처 중 마우스 상대 이동량을 누적한다.
+///
+/// - Parameters:
+///   - dx: 가로 이동량.
+///   - dy: 세로 이동량.
+void mousemng_motion(int dx, int dy) {
+
+	if (s_capture) {
+		s_mouseX += (SINT16)dx;
+		s_mouseY += (SINT16)dy;
+	}
+}
+
+/// 캡처 중 마우스 버튼 상태를 갱신한다.
+///
+/// - Parameters:
+///   - bit: `uPD8255A_LEFTBIT` 또는 `uPD8255A_RIGHTBIT`.
+///   - down: 눌렸으면 `TRUE`, 떼었으면 `FALSE`.
+void mousemng_button(UINT8 bit, BOOL down) {
+
+	if (s_capture) {
+		if (down) {
+			s_mouseBtn &= ~bit;
+		} else {
+			s_mouseBtn |= bit;
+		}
+	}
+}
+
+#else	/* !NP2_MACOS_NATIVE */
+
 MOUSEMNG	mousemng;
 #if defined(EMSCRIPTEN) && !defined(__LIBRETRO__)
 int captured=0;
@@ -240,4 +399,6 @@ void mousemng_onmove(int x, int y) {
 	mousemng.y += y;
 }
 #endif	/* __LIBRETRO__ */
+
+#endif	/* NP2_MACOS_NATIVE */
 

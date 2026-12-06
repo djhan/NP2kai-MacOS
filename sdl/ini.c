@@ -17,6 +17,9 @@
 #include <joymng.h>
 #include "kbdmng.h"
 #include <soundmng.h>
+#if defined(NP2_MACOS_NATIVE)
+#include "macprefs.h"
+#endif
 
 
 typedef struct {
@@ -950,6 +953,20 @@ static const INITBL iniitem[] = {
 	{OEMTEXT("keyrepeat_enable"), INITYPE_BOOL,	&np2cfg.keyrepeat_enable,	0},
 	{OEMTEXT("keyrepeat_delay"), INITYPE_UINT16,	&np2cfg.keyrepeat_delay,	500},
 	{OEMTEXT("keyrepeat_interval"), INITYPE_UINT16,	&np2cfg.keyrepeat_interval,	50},
+#if defined(NP2_MACOS_NATIVE)
+	{OEMTEXT("volume_M"), INIMAX_UINT8,	&np2cfg.vol_master,	100},
+	{OEMTEXT("F12_COPY"), INITYPE_UINT8,	&np2oscfg.F12KEY,	0},
+	{OEMTEXT("PadEnabl"), INITYPE_BOOL,	&np2oscfg.PADENABLE,	0},
+	{OEMTEXT("PadMap__"), INITYPE_ARGH8,	np2oscfg.PADMAP,	JOYMNG_SLOTS},
+	{OEMTEXT("PadStick"), INITYPE_ARGH8,	np2oscfg.PADSTICK,	2},
+	{OEMTEXT("PadMspd_"), INITYPE_UINT8,	&np2oscfg.PADMSPD,	0},
+	{OEMTEXT("Scanline"), INITYPE_BOOL,	&np2oscfg.SCANLINE,	0},
+	{OEMTEXT("Smooth__"), INITYPE_BOOL,	&np2oscfg.SMOOTH,	0},
+	{OEMTEXT("WinScale"), INITYPE_UINT8,	&np2oscfg.WINSCALE,	0},
+	{OEMTEXT("ScanPct_"), INITYPE_UINT8,	&np2oscfg.SCANPCT,	0},
+	{OEMTEXT("MidiMode"), INITYPE_UINT8,	&np2oscfg.MIDIMODE,	0},
+	{OEMTEXT("MidiOut_"), INITYPE_STR,	np2oscfg.MIDIOUT,	sizeof(np2oscfg.MIDIOUT)},
+#endif
 };
 
 #define	INIITEMS	(sizeof(iniitem) / sizeof(INITBL))
@@ -1000,21 +1017,47 @@ read_iniread_flag(const INITBL *p)
 
 void initload(void) {
 
+#if defined(NP2_MACOS_NATIVE)
+	if (!macprefs_is_legacy_migrated()) {
+		OEMCHAR legacyPath[MAX_PATH];
+		milstr_ncpy(legacyPath, file_getcd(inifile), sizeof(legacyPath));
+		if (file_attr(legacyPath) != -1) {
+			ini_read(legacyPath, ini_title, iniitem, INIITEMS);
+			macprefs_save(iniitem, INIITEMS);
+		} else {
+			milstr_ncpy(legacyPath, file_getcd(OEMTEXT("np2kai.cfg")), sizeof(legacyPath));
+			if (file_attr(legacyPath) != -1) {
+				ini_read(legacyPath, OEMTEXT("NekoProjectIIkai"), iniitem, INIITEMS);
+				macprefs_save(iniitem, INIITEMS);
+			}
+		}
+		macprefs_mark_legacy_migrated();
+	}
+	macprefs_load(iniitem, INIITEMS);
+	if (np2oscfg.snddrv == SNDDRV_SDL) {
+		np2oscfg.snddrv = SNDDRV_MACOS;
+	}
+#else
 	OEMCHAR	path[MAX_PATH];
 
 	milstr_ncpy(path, file_getcd(inifile), sizeof(path));
 	fprintf(stderr, OEMTEXT("Loading %s from %s\n"), inifile, path);
 //	TRACEOUT(OEMTEXT("Loading %s from %s", inifile, path));
 	ini_read(path, ini_title, iniitem, INIITEMS);
+#endif
 }
 
 void initsave(void) {
 
+#if defined(NP2_MACOS_NATIVE)
+	macprefs_save(iniitem, INIITEMS);
+#else
 	OEMCHAR	path[MAX_PATH];
 
 	milstr_ncpy(path, file_getcd(inifile), sizeof(path));
 	fprintf(stderr, OEMTEXT("Saving %s to %s\n"), inifile, path);
 	ini_write(path, ini_title, iniitem, INIITEMS);
+#endif
 }
 
 static const OEMCHAR s_szExt[] = OEMTEXT(".ini");

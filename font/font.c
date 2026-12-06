@@ -16,6 +16,9 @@
 #include	"fontmake.h"
 #include	<codecnv/codecnv.h>
 #include	"io/cgrom.h"
+#if defined(NP2_MACOS_NATIVE)
+#include	"macprefs.h"
+#endif
 
 #ifndef FONTMEMORYBIND
 	UINT8	__font[FONTMEMORYSIZE];
@@ -194,6 +197,35 @@ const UINT8	*p;
 	loading = fontv98_read(file_getcd(v98fontname), loading);
 	loading = fontv98_read(file_getcd(v98fontname_s), loading);
 	loading = fontpc88_read(file_getcd(pc88ankname), loading);
+#if defined(NP2_MACOS_NATIVE)
+	if (loading != 0) {
+		OEMCHAR supportFontPath[MAX_PATH];
+		if (macprefs_get_support_path(supportFontPath, NELEMENTS(supportFontPath), pc98fontname)) {
+			loading = fontpc98_read(supportFontPath, loading);
+		}
+		if (macprefs_get_support_path(supportFontPath, NELEMENTS(supportFontPath), pc98fontname_s)) {
+			loading = fontpc98_read(supportFontPath, loading);
+		}
+		if (macprefs_get_support_path(supportFontPath, NELEMENTS(supportFontPath), v98fontname)) {
+			loading = fontv98_read(supportFontPath, loading);
+		}
+		if (macprefs_get_support_path(supportFontPath, NELEMENTS(supportFontPath), v98fontname_s)) {
+			loading = fontv98_read(supportFontPath, loading);
+		}
+		if (macprefs_get_support_path(supportFontPath, NELEMENTS(supportFontPath), pc88ankname)) {
+			loading = fontpc88_read(supportFontPath, loading);
+		}
+	}
+	if (loading & FONTLOAD_16) {
+		if (!macprefs_get_support_path(fname, NELEMENTS(fname), fonttmpname)) {
+			file_cpyname(fname, file_getcd(fonttmpname), NELEMENTS(fname));
+		}
+		if (file_attr(fname) == -1) {
+			makepc98bmp(fname, defaultfontface);
+		}
+		loading = fontpc98_read(fname, loading);
+	}
+#else
 	if (loading & FONTLOAD_16) {
 		file_cpyname(fname, file_getcd(fonttmpname), NELEMENTS(fname));
 		if (file_attr(fname) == -1) {
@@ -201,6 +233,7 @@ const UINT8	*p;
 		}
 		loading = fontpc98_read(fname, loading);
 	}
+#endif
 	return(type);
 }
 

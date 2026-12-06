@@ -133,7 +133,38 @@ typedef struct {
 	COMCFG	com[3];
 
 	UINT8	readonly; // No save changed settings
+#if defined(NP2_MACOS_NATIVE)
+	UINT8	F12KEY;
+	UINT8	PADENABLE;
+	UINT8	PADMAP[JOYMNG_SLOTS];
+	UINT8	PADSTICK[2];
+	UINT8	PADMSPD;
+	UINT8	SCANLINE;
+	UINT8	SMOOTH;
+	UINT8	WINSCALE;
+	UINT8	SCANPCT;
+	UINT8	MIDIMODE;
+	char	MIDIOUT[128];
+#endif
 } NP2OSCFG;
+
+#if defined(NP2_MACOS_NATIVE)
+enum {
+	NP2_MIDI_OFF		= 0,
+	NP2_MIDI_APPLE_DLS	= 1,
+	NP2_MIDI_COREMIDI	= 2
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+void np2_statsave(int num);
+void np2_statload(int num);
+void np2_exitsave(void);
+#ifdef __cplusplus
+}
+#endif
+#endif
 
 #if defined(NP2_SIZE_QVGA)
 enum {

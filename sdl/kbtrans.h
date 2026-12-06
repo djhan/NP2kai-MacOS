@@ -21,6 +21,9 @@ void sdlkbd_initialize(void);
 void sdlkbd_reset();
 void sdlkbd_keydown(UINT key);
 void sdlkbd_keyup(UINT key);
+#if defined(NP2_MACOS_NATIVE)
+void sdlkbd_resetf12(void);
+#endif
 #endif	/* __LIBRETRO__ */
 #endif
 

@@ -53,3 +53,10 @@ GEMINI.md
 AGENTS.md
 
 build_*/
+
+# macOS Xcode project & native sources
+!sdl/macos/np2kai/
+!sdl/macos/np2kai/**
+!sdl/macos/np2kai/compiler.pch
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/

@@ -4,6 +4,9 @@
 
 #include	<dosio.h>
 #include	<cpucore.h>
+#if defined(NP2_MACOS_NATIVE)
+#include	"macprefs.h"
+#endif
 #include	<pccore.h>
 #include	<io/iocore.h>
 #include	<cbus/cbuscore.h>
@@ -718,6 +721,14 @@ void scsiio_reset(const NP2CFG *pConfig) {
 
 		CPU_RAM_D000 |= (3 << 2);				// ramにする
 		fh = file_open_rb_c(OEMTEXT("scsi.rom"));
+#if defined(NP2_MACOS_NATIVE)
+		if (fh == FILEH_INVALID) {
+			OEMCHAR supportRomPath[MAX_PATH];
+			if (macprefs_get_support_path(supportRomPath, NELEMENTS(supportRomPath), "scsi.rom")) {
+				fh = file_open_rb(supportRomPath);
+			}
+		}
+#endif
 		r = 0;
 		if (fh != FILEH_INVALID) {
 			r = file_read(fh, scsiio.bios, 0x4000);

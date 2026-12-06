@@ -4,6 +4,9 @@
 
 #include	<dosio.h>
 #include	<cpucore.h>
+#if defined(NP2_MACOS_NATIVE)
+#include	"macprefs.h"
+#endif
 #include	<pccore.h>
 #include	<io/iocore.h>
 #include	<cbus/sasiio.h>
@@ -453,6 +456,14 @@ void sasiio_reset(const NP2CFG *pConfig) {
 
 		CPU_RAM_D000 &= ~(1 << 0);
 		fh = file_open_rb_c(OEMTEXT("sasi.rom"));
+#if defined(NP2_MACOS_NATIVE)
+		if (fh == FILEH_INVALID) {
+			OEMCHAR supportRomPath[MAX_PATH];
+			if (macprefs_get_support_path(supportRomPath, NELEMENTS(supportRomPath), "sasi.rom")) {
+				fh = file_open_rb(supportRomPath);
+			}
+		}
+#endif
 		r = 0;
 		if (fh != FILEH_INVALID) {
 			r = file_read(fh, mem + 0xd0000, 0x1000);

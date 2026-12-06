@@ -11,7 +11,9 @@
 #include	"commng.h"
 #include	<codecnv/codecnv.h>
 #include	"fontmng.h"
+#if !defined(NP2_MACOS_NATIVE)
 #include	"inputmng.h"
+#endif
 #include	"joymng.h"
 #include	"kbdmng.h"
 #include	"mousemng.h"
@@ -30,9 +32,16 @@
 #include	<fdd/diskdrv.h>
 #include	"timing.h"
 #include	<keystat.h>
+#if defined(NP2_MACOS_NATIVE)
+#include	"macmodal.h"
+#include	"macmenu.h"
+#include	"macprefs.h"
+#include	"macmidi.h"
+#else
 #include	<embed/vramhdl.h>
 #include	<embed/menubase/menubase.h>
 #include	"sysmenu.h"
+#endif
 #if defined(SUPPORT_NET)
 #include	<network/net.h>
 #endif
@@ -85,7 +94,11 @@ NP2OSCFG np2oscfg = {
 	0,			/* I286SAVE */
 	1,			/* xrollkey */
 
+#if defined(NP2_MACOS_NATIVE)
+	SNDDRV_MACOS,		/* snddrv */
+#else
 	SNDDRV_SDL,		/* snddrv */
+#endif
 	{ "", "" }, 		/* MIDIDEV */
 #if defined(SUPPORT_SMPU98)
 	{ "", "" }, 		/* MIDIDEVA */
@@ -107,6 +120,26 @@ NP2OSCFG np2oscfg = {
 #endif	/* __LIBRETRO__ */
 
 	0,			/* readonly */
+#if defined(NP2_MACOS_NATIVE)
+	0,			/* F12KEY */
+	1,			/* PADENABLE */
+	{
+		JOYACT_TRG1, JOYACT_TRG2, JOYACT_TRG1R, JOYACT_TRG2R,
+		0x00, JOYACT_NONE, 0x1c, JOYACT_NONE, JOYACT_NONE,
+		JOYACT_MOUSEL, JOYACT_MOUSER,
+		JOYACT_UP, JOYACT_DOWN, JOYACT_LEFT, JOYACT_RIGHT,
+		JOYACT_NONE, JOYACT_NONE, JOYACT_NONE, JOYACT_NONE, JOYACT_NONE, JOYACT_NONE,
+		JOYACT_NONE, JOYACT_NONE
+	},			/* PADMAP */
+	{ JOYSTICK_JOY, JOYSTICK_MOUSE },	/* PADSTICK */
+	5,			/* PADMSPD */
+	0,			/* SCANLINE */
+	0,			/* SMOOTH */
+	1,			/* WINSCALE */
+	50,			/* SCANPCT */
+	NP2_MIDI_OFF,		/* MIDIMODE */
+	""			/* MIDIOUT */
+#endif
 };
 static	UINT		framecnt;
 static	UINT		waitcnt;
@@ -151,22 +184,47 @@ static void usage(const char *progname) {
 static void getstatfilename(OEMCHAR *path, const OEMCHAR *ext, int size)
 {
 	OEMCHAR filename[32];
+#if defined(NP2_MACOS_NATIVE)
+	const char *supportDirectory = macprefs_app_support_dir();
+	OEMSNPRINTF(filename, sizeof(filename), OEMTEXT("np21kai.%s"), ext);
+	if (supportDirectory != NULL) {
+		file_cpyname(path, supportDirectory, size);
+		file_setseparator(path, size);
+		file_catname(path, filename, size);
+	} else {
+		file_cpyname(path, file_getcd(filename), size);
+	}
+#else
 	OEMSNPRINTF(filename, sizeof(filename), OEMTEXT("np2.%s"), ext);
-
 	file_cpyname(path, file_getcd(filename), size);
+#endif
 }
 
 int flagsave(const OEMCHAR *ext) {
 
 	int		ret;
 	OEMCHAR	path[MAX_PATH];
+#if defined(NP2_MACOS_NATIVE)
+	OEMCHAR	tempPath[MAX_PATH];
 
+	getstatfilename(path, ext, sizeof(path));
+	getstatfilename(tempPath, OEMTEXT("tmp"), sizeof(tempPath));
+	ret = statsave_save(tempPath);
+	if ((ret != STATFLAG_SUCCESS) || (rename(tempPath, path) != 0)) {
+		file_delete(tempPath);
+		if (ret == STATFLAG_SUCCESS) {
+			ret = FAILURE;
+		}
+	}
+	return(ret);
+#else
 	getstatfilename(path, ext, sizeof(path));
 	ret = statsave_save(path);
 	if (ret) {
 		file_delete(path);
 	}
 	return(ret);
+#endif
 }
 
 void flagdelete(const OEMCHAR *ext) {
@@ -189,12 +247,20 @@ int flagload(const OEMCHAR *ext, const OEMCHAR *title, BOOL force) {
 	id = DID_YES;
 	ret = statsave_check(path, buf, sizeof(buf));
 	if (ret & (~STATFLAG_DISKCHG)) {
+#if defined(NP2_MACOS_NATIVE)
+		macdlg_mbox("Couldn't restart", title, MBOX_OK | MBOX_ICONSTOP);
+#else
 		menumbox("Couldn't restart", title, MBOX_OK | MBOX_ICONSTOP);
+#endif
 		id = DID_NO;
 	}
 	else if ((!force) && (ret & STATFLAG_DISKCHG)) {
 		OEMSNPRINTF(buf2, sizeof(buf2), OEMTEXT("Conflict!\n\n%s\nContinue?"), buf);
+#if defined(NP2_MACOS_NATIVE)
+		id = macdlg_mbox(buf2, title, MBOX_YESNOCAN | MBOX_ICONQUESTION);
+#else
 		id = menumbox(buf2, title, MBOX_YESNOCAN | MBOX_ICONQUESTION);
+#endif
 	}
 	if (id == DID_YES) {
 		statsave_load(path);
@@ -202,9 +268,62 @@ int flagload(const OEMCHAR *ext, const OEMCHAR *title, BOOL force) {
 	return(id);
 }
 
+#if defined(NP2_MACOS_NATIVE)
+static BOOL s_emulating = FALSE;
+static BOOL s_exitsaved = FALSE;
+
+/// 지정한 슬롯 번호에 현재 에뮬레이터 상태를 원자적으로 저장한다.
+///
+/// - Parameters:
+///   - slotNumber: 세이브 슬롯 번호 (`0` ~ `9`).
+void np2_statsave(int slotNumber) {
+
+	char	ext[8];
+
+	OEMSNPRINTF(ext, sizeof(ext), OEMTEXT("s%02d"), slotNumber);
+	if (flagsave(ext) != STATFLAG_SUCCESS) {
+		macdlg_mbox("Couldn't save", "Status Save", MBOX_OK | MBOX_ICONSTOP);
+	}
+}
+
+/// 지정한 슬롯 번호에서 저장된 에뮬레이터 상태를 불러온다.
+///
+/// - Parameters:
+///   - slotNumber: 로드할 세이브 슬롯 번호 (`0` ~ `9`).
+void np2_statload(int slotNumber) {
+
+	char	ext[8];
+
+	OEMSNPRINTF(ext, sizeof(ext), OEMTEXT("s%02d"), slotNumber);
+	flagload(ext, "Status Load", TRUE);
+}
+
+/// 종료 직전 설정 및 Resume 상태를 1회만 안전하게 저장한다.
+void np2_exitsave(void) {
+
+	if ((!s_emulating) || (s_exitsaved)) {
+		return;
+	}
+	s_exitsaved = TRUE;
+	pccore_cfgupdate();
+	initsave();
+#if defined(SUPPORT_RESUME)
+	if (np2oscfg.resume) {
+		flagsave(str_sav);
+	} else {
+		flagdelete(str_sav);
+	}
+#endif
+}
+#endif
+
 void
 changescreen(UINT8 newmode)
 {
+#if defined(NP2_MACOS_NATIVE)
+	scrnmng_setfullscreen((newmode & SCRNMODE_FULLSCREEN) ? TRUE : FALSE);
+	scrnmode = newmode;
+#else
 	UINT8 change;
 	UINT8 renewal;
 	UINT8 res;
@@ -239,6 +358,7 @@ changescreen(UINT8 newmode)
 	} else {
 		scrnmode = newmode;
 	}
+#endif
 }
 
 // ---- proc
@@ -428,9 +548,9 @@ int np2_main(int argc, char *argv[]) {
 	OEMCHAR	*ext;
 	OEMCHAR	base_dir[MAX_PATH];
 	OEMCHAR	fullpath[MAX_PATH];
-#if !defined(__LIBRETRO__)
+#if !defined(__LIBRETRO__) && !defined(NP2_MACOS_NATIVE)
 	extern SDL_Window* s_window;
-#endif	/* __LIBRETRO__ */
+#endif	/* __LIBRETRO__ && !NP2_MACOS_NATIVE */
   FILEH fcheck;
 
 	pos = 1;
@@ -461,6 +581,16 @@ int np2_main(int argc, char *argv[]) {
 #elif defined(EMSCRIPTEN)
 	milstr_ncat(np2cfg.biospath, datadir, sizeof(np2cfg.biospath));
 	file_setcd(np2cfg.biospath);
+#elif defined(NP2_MACOS_NATIVE)
+	const char *supportDirectory = macprefs_app_support_dir();
+	if (supportDirectory != NULL) {
+		milstr_ncpy(np2cfg.biospath, supportDirectory, sizeof(np2cfg.biospath));
+		file_setseparator(np2cfg.biospath, sizeof(np2cfg.biospath));
+	} else {
+		milstr_ncpy(np2cfg.biospath, "./", sizeof(np2cfg.biospath));
+	}
+	file_setcd(np2cfg.biospath);
+	milstr_ncpy(base_dir, np2cfg.biospath, MAX_PATH);
 #else
 	char *config_home = getenv("XDG_CONFIG_HOME");
 	char *home = getenv("HOME");
@@ -613,12 +743,17 @@ int np2_main(int argc, char *argv[]) {
 	if (fontmng_init() != SUCCESS) {
 		goto np2main_err2;
 	}
+#if !defined(NP2_MACOS_NATIVE)
 	inputmng_init();
+#endif
 	keystat_initialize();
-
+#if defined(NP2_MACOS_NATIVE)
+	sdlkbd_initialize();
+#else
 	if (sysmenu_create() != SUCCESS) {
 		goto np2main_err3;
 	}
+#endif
 
 #if !defined(__LIBRETRO__)
 	joymng_initialize();
@@ -629,6 +764,9 @@ int np2_main(int argc, char *argv[]) {
 	if (scrnmng_create(0) != SUCCESS) {
 		goto np2main_err4;
 	}
+#if defined(NP2_MACOS_NATIVE)
+	macmenu_create();
+#endif
 
 	soundmng_initialize();
 	commng_initialize();
@@ -646,18 +784,28 @@ int np2_main(int argc, char *argv[]) {
 #ifdef SUPPORT_CL_GD5430
 	pc98_cirrus_vga_init();
 #endif
-#if !defined(__LIBRETRO__)
+#if !defined(__LIBRETRO__) && !defined(NP2_MACOS_NATIVE)
 	mousemng_hidecursor(s_window);
-#endif	/* __LIBRETRO__ */
+#endif	/* __LIBRETRO__ && !NP2_MACOS_NATIVE */
 	scrndraw_redraw();
 	pccore_reset();
 
 #if defined(SUPPORT_RESUME)
 	if (np2oscfg.resume) {
+#if defined(NP2_MACOS_NATIVE)
+		getstatfilename(fullpath, str_sav, sizeof(fullpath));
+		if (file_attr(fullpath) != -1) {
+			id = flagload(str_sav, str_resume, FALSE);
+			if (id == DID_CANCEL) {
+				goto np2main_err5;
+			}
+		}
+#else
 		id = flagload(str_sav, str_resume, FALSE);
 		if (id == DID_CANCEL) {
 			goto np2main_err5;
 		}
+#endif
 	}
 #endif	/* defined(SUPPORT_RESUME) */
 
@@ -705,10 +853,16 @@ np2main_err1:
 
 int np2_end(){
 #else	/* __LIBRETRO__ */
+#if defined(NP2_MACOS_NATIVE)
+	s_emulating = TRUE;
+#endif
 	np2exec();
 
 #endif	/* __LIBRETRO__ */
 
+#if defined(NP2_MACOS_NATIVE)
+	np2_exitsave();
+#else
 	pccore_cfgupdate();
 #if defined(SUPPORT_RESUME)
 	if (np2oscfg.resume) {
@@ -717,6 +871,7 @@ int np2_end(){
 	else {
 		flagdelete(str_sav);
 	}
+#endif
 #endif
 #if !defined(__LIBRETRO__)
 	joymng_deinitialize();
@@ -731,40 +886,57 @@ int np2_end(){
 	np2wab_shutdown();
 #endif
 	pccore_term();
+#if defined(NP2_MACOS_NATIVE)
+	macmidi_deinitialize();
+#endif
 	S98_trash();
 	soundmng_deinitialize();
 
 	sysmng_deinitialize();
 
 	scrnmng_destroy();
+#if defined(NP2_MACOS_NATIVE)
+	macmenu_destroy();
+#else
 	sysmenu_destroy();
-#if defined(SUPPORT_WAB)
+#endif
+#if defined(SUPPORT_WAB) && !defined(NP2_MACOS_NATIVE)
 	wabwin_writeini();
 	np2wabcfg.readonly = np2oscfg.readonly;
 #endif	// defined(SUPPORT_WAB)
 	TRACETERM();
-#if !defined(__LIBRETRO__)
+#if !defined(__LIBRETRO__) && !defined(NP2_MACOS_NATIVE)
 	SDL_Quit();
-#endif	/* __LIBRETRO__ */
+#endif	/* __LIBRETRO__ && !NP2_MACOS_NATIVE */
 	return(SUCCESS);
 
 #if !defined(__LIBRETRO__)
 #if defined(SUPPORT_RESUME)
 np2main_err5:
 	pccore_term();
+#if defined(NP2_MACOS_NATIVE)
+	macmidi_deinitialize();
+#endif
 	S98_trash();
 	soundmng_deinitialize();
 #endif	/* defined(SUPPORT_RESUME) */
 
 np2main_err4:
 	scrnmng_destroy();
+#if defined(NP2_MACOS_NATIVE)
+	macmenu_destroy();
+#endif
 
 np2main_err3:
+#if !defined(NP2_MACOS_NATIVE)
 	sysmenu_destroy();
+#endif
 
 np2main_err2:
 	TRACETERM();
+#if !defined(NP2_MACOS_NATIVE)
 	SDL_Quit();
+#endif
 
 np2main_err1:
 	return(FAILURE);

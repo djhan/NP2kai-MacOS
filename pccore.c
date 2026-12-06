@@ -10,6 +10,9 @@
 #include <common/strres.h>
 #include <dosio.h>
 #include <soundmng.h>
+#if defined(NP2_MACOS_NATIVE)
+#include "macprefs.h"
+#endif
 #include <sysmng.h>
 #include <timemng.h>
 #include <cpucore.h>
@@ -428,6 +431,15 @@ void getbiospath(OEMCHAR *path, const OEMCHAR *fname, int maxlen) {
   } else {
     file_cpyname(path, file_getcd(fname), maxlen);
   }
+#if defined(NP2_MACOS_NATIVE)
+  if (file_attr(path) == -1) {
+    OEMCHAR supportPath[MAX_PATH];
+    if (macprefs_get_support_path(supportPath, sizeof(supportPath), fname) &&
+        (file_attr(supportPath) != -1)) {
+      file_cpyname(path, supportPath, maxlen);
+    }
+  }
+#endif
 }
 
 // ----

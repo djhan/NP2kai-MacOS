@@ -13,6 +13,9 @@ enum {
 enum {
 	SNDDRV_NODRV,
 	SNDDRV_SDL,
+#if defined(NP2_MACOS_NATIVE)
+	SNDDRV_MACOS,
+#endif
 	SNDDRV_DRVMAX
 };
 

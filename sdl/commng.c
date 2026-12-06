@@ -3,6 +3,9 @@
 #include "np2.h"
 #include "commng.h"
 #include <generic/cmjasts.h>
+#if defined(NP2_MACOS_NATIVE)
+#include "macmidi.h"
+#endif
 
 
 // ---- non connect
@@ -103,7 +106,11 @@ void
 commng_initialize(void)
 {
 
+#if defined(NP2_MACOS_NATIVE)
+	macmidi_initialize();
+#else
 	cmmidi_initailize();
+#endif
 }
 
 COMMNG
@@ -164,9 +171,19 @@ commng_create(UINT device, BOOL onReset)
 			ret = cmserial_create(cfg->port - COMPORT_COM1 + 1, cfg->param, cfg->speed);
 #endif	/* __LIBRETRO__ */
 		} else if (cfg->port == COMPORT_MIDI) {
+#if defined(NP2_MACOS_NATIVE)
+			if ((device == COMCREATE_MPU98II)
+#if defined(SUPPORT_SMPU98)
+			 || (device == COMCREATE_SMPU98_A)
+#endif
+			) {
+				ret = macmidi_create();
+			}
+#else
 			if(onReset) return NULL;
 #if !defined(EMSCRIPTEN)
 			ret = cmmidi_create(device, cfg->mout, cfg->min, cfg->mdl);
+#endif
 #endif
 			if (ret) {
 				(*ret->msg)(ret, COMMSG_MIMPIDEFFILE, (INTPTR)cfg->def);

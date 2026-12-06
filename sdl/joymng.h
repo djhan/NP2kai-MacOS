@@ -75,7 +75,60 @@ typedef struct {
 	int button[JOY_NBUTTON];
 } joymng_devinfo_t;
 
-#if defined(SUPPORT_JOYSTICK)
+#if defined(NP2_MACOS_NATIVE)
+
+enum {
+	JOYMNG_LT		= 21,
+	JOYMNG_RT		= 22,
+	JOYMNG_SLOTS	= 23
+};
+
+enum {
+	JOYACT_UP		= 0x80,
+	JOYACT_DOWN		= 0x81,
+	JOYACT_LEFT		= 0x82,
+	JOYACT_RIGHT	= 0x83,
+	JOYACT_TRG1R	= 0x84,
+	JOYACT_TRG2R	= 0x85,
+	JOYACT_TRG1		= 0x86,
+	JOYACT_TRG2		= 0x87,
+	JOYACT_MOUSEL	= 0x90,
+	JOYACT_MOUSER	= 0x91,
+	JOYACT_NONE		= 0xff
+};
+
+enum {
+	JOYSTICK_NONE	= 0,
+	JOYSTICK_JOY	= 1,
+	JOYSTICK_MOUSE	= 2,
+	JOYSTICK_CURSOR	= 3,
+	JOYMNG_MSPDMAX	= 20
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+REG8 joymng_getstat(void);
+REG8 joymng_available(void);
+void joymng_initialize(void);
+void joymng_deinitialize(void);
+void joymng_sync(void);
+void joymng_poll(void);
+void joymng_padbutton(int slot, BOOL down);
+void joymng_padaxis(void);
+void joymng_padremoved(void);
+void joymng_releaseall(void);
+UINT8 joymng_getmouse(SINT16 *x, SINT16 *y);
+const char *joymng_padname(void);
+void joymng_setpresshook(void (*hook)(int slot));
+void joymng_setpaused(BOOL paused);
+
+#ifdef __cplusplus
+}
+#endif
+
+#elif defined(SUPPORT_JOYSTICK)
 
 REG8 joymng_getstat(void);
 REG8 joymng_available(void);

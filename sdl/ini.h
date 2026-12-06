@@ -1,4 +1,8 @@
 
+#if defined(NP2_MACOS_NATIVE)
+#pragma once
+#endif
+
 enum {
 	INITYPE_STR		= 0,
 	INITYPE_BOOL,

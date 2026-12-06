@@ -39,6 +39,7 @@
 #endif
 #elif defined(__LIBRETRO__)
 #include <libretro.h>
+#elif defined(NP2_MACOS_NATIVE)
 #else
 #error NP2 must be define target
 #endif
@@ -183,7 +184,9 @@ typedef uintmax_t UINTMAX;  // format: %PRIuMAX
 // bool
 #if !defined(_WINDOWS)
 #include <stdbool.h>
+#if !defined(OBJC_BOOL_DEFINED)
 typedef bool BOOL;
+#endif
 #if !defined(TRUE)
 #define TRUE  (1==1)
 #endif

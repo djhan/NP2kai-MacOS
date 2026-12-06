@@ -1,0 +1,11 @@
+/**
+ * @file	compiler.pch
+ * @brief	macOS 네이티브 빌드용 프리컴파일 헤더
+ */
+
+#ifndef np2kai_compiler_pch
+#define np2kai_compiler_pch
+
+#include "compiler.h"
+
+#endif /* np2kai_compiler_pch */

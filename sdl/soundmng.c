@@ -37,6 +37,10 @@ snddrv_drv2num(const char* cfgstr)
 
 	if (strcasecmp(cfgstr, "SDL") == 0)
 		return SNDDRV_SDL;
+#if defined(NP2_MACOS_NATIVE)
+	if (strcasecmp(cfgstr, "macos") == 0)
+		return SNDDRV_MACOS;
+#endif
 	return SNDDRV_NODRV;
 }
 
@@ -47,6 +51,10 @@ snddrv_num2drv(UINT8 num)
 	switch (num) {
 	case SNDDRV_SDL:
 		return "SDL";
+#if defined(NP2_MACOS_NATIVE)
+	case SNDDRV_MACOS:
+		return "macos";
+#endif
 	}
 	return "nosound";
 }
@@ -96,16 +104,23 @@ static struct {
 	void (*pcmstop)(void *cookie, UINT num);
 	void (*pcmvolume)(void *cookie, UINT num, int volume);
 } snddrv;
+#if defined(SUPPORT_SDL_AUDIO)
 #if USE_SDL >= 3
 static SDL_AudioStream* audio_st = NULL;
 #else
 static int audio_fd = -1;
 #endif
+#endif
 static BOOL opened = FALSE;
 static UINT opna_frame;
 
 static BRESULT nosound_setup(void);
+#if defined(SUPPORT_SDL_AUDIO)
 static BRESULT sdlaudio_setup(void);
+#endif
+#if defined(NP2_MACOS_NATIVE)
+static BRESULT macaudio_setup(void);
+#endif
 
 static void PARTSCALL (*fnmix)(SINT16* dst, const SINT32* src, UINT size);
 
@@ -221,11 +236,23 @@ snddrv_setup(void)
 			sdlaudio_setup();
 			return;
 #endif
+#if defined(NP2_MACOS_NATIVE)
+		case SNDDRV_MACOS:
+			macaudio_setup();
+			return;
+#endif
 		}
 	} else {
 #if defined(SUPPORT_SDL_AUDIO)
 		if (sdlaudio_setup() == SUCCESS) {
 			np2oscfg.snddrv = SNDDRV_SDL;
+			sysmng_update(SYS_UPDATEOSCFG);
+			return;
+		} else
+#endif
+#if defined(NP2_MACOS_NATIVE)
+		if (macaudio_setup() == SUCCESS) {
+			np2oscfg.snddrv = SNDDRV_MACOS;
 			sysmng_update(SYS_UPDATEOSCFG);
 			return;
 		} else
@@ -322,10 +349,12 @@ soundmng_create(UINT rate, UINT bufmsec)
 	opna_frame = samples * 2 * sizeof(SINT16);
 
 	if ((*snddrv.drvinit)(rate, samples) != SUCCESS) {
+#if defined(SUPPORT_SDL_AUDIO)
 #if USE_SDL >= 3
 		audio_st = NULL;
 #else
 		audio_fd = -1;
+#endif
 #endif
 		nosound_setup();
 		np2oscfg.snddrv = SNDDRV_NODRV;
@@ -388,10 +417,12 @@ soundmng_destroy(void)
 		(*snddrv.sndstop)();
 		(*snddrv.drvterm)();
 		nosound_setup();
+#if defined(SUPPORT_SDL_AUDIO)
 #if USE_SDL >= 3
 		audio_st = NULL;
 #else
 		audio_fd = -1;
+#endif
 #endif
 		opened = FALSE;
 	}
@@ -1128,6 +1159,7 @@ sdlaudio_setup(void)
 
 #endif	/* __LIBRETRO__ */
 
+#if defined(__LIBRETRO__) || defined(SUPPORT_SDL_AUDIO)
 #if defined(__LIBRETRO__)
 void
 sdlaudio_callback(void *userdata, unsigned char *stream, int len)
@@ -1246,5 +1278,185 @@ sdlaudio_callback(void *userdata, unsigned char *stream, int len)
 	sndbuf_unlock();
 #endif	/* __LIBRETRO__ */
 }
+#endif	/* __LIBRETRO__ || SUPPORT_SDL_AUDIO */
+
+#if defined(NP2_MACOS_NATIVE)
+#include <AudioToolbox/AudioToolbox.h>
+#include <pthread.h>
+
+#define	MACAUDIO_NQUEUEBUF	3
+
+static	AudioQueueRef		s_macAudioQueue = NULL;
+static	AudioQueueBufferRef	s_macAudioBuffers[MACAUDIO_NQUEUEBUF];
+static	pthread_mutex_t		s_macAudioMutex = PTHREAD_MUTEX_INITIALIZER;
+static	UINT				s_macAudioFrameBytes = 0;
+
+/// 사운드 버퍼 큐 접근 뮤텍스를 잠근다.
+static void
+macaudio_lock(void)
+{
+	pthread_mutex_lock(&s_macAudioMutex);
+}
+
+/// 사운드 버퍼 큐 접근 뮤텍스를 해제한다.
+static void
+macaudio_unlock(void)
+{
+	pthread_mutex_unlock(&s_macAudioMutex);
+}
+
+/// AudioQueue 출력 스레드에서 호출되어 에뮬레이터 오디오 큐 버퍼를 재생 버퍼로 복사한다.
+///
+/// - Parameters:
+///   - userdata: 사용하지 않음.
+///   - queue: 대상 `AudioQueueRef`.
+///   - buffer: 채워서 다시 큐에 넣을 `AudioQueueBufferRef`.
+static void
+macaudio_callback(void *userdata, AudioQueueRef queue, AudioQueueBufferRef buffer)
+{
+	UINT8	*dst;
+	UINT	remain;
+	struct sndbuf *sndbuf;
+
+	(void)userdata;
+	if ((buffer == NULL) || (buffer->mAudioData == NULL)) {
+		return;
+	}
+	dst = (UINT8 *)buffer->mAudioData;
+	remain = s_macAudioFrameBytes;
+	memset(dst, 0, remain);
+
+	macaudio_lock();
+	while (remain > 0) {
+		UINT copyBytes;
+		UINT masterVolume;
+		const SINT16 *srcSamples;
+
+		sndbuf = SNDBUF_FILLED_QUEUE_FIRST();
+		if (sndbuf == NULL) {
+			break;
+		}
+		copyBytes = (sndbuf->remain < remain) ? sndbuf->remain : remain;
+		srcSamples = (const SINT16 *)(sndbuf->buf + (sndbuf->size - sndbuf->remain));
+		masterVolume = np2cfg.vol_master;
+		if (masterVolume >= 100) {
+			memcpy(dst, srcSamples, copyBytes);
+		} else if (masterVolume > 0) {
+			UINT sampleCount = copyBytes / sizeof(SINT16);
+			SINT16 *dstSamples = (SINT16 *)dst;
+			for (UINT sampleIndex = 0; sampleIndex < sampleCount; sampleIndex++) {
+				dstSamples[sampleIndex] = (SINT16)(((SINT32)srcSamples[sampleIndex] * (SINT32)masterVolume) / 100);
+			}
+		}
+		dst += copyBytes;
+		remain -= copyBytes;
+		sndbuf->remain -= copyBytes;
+		if (sndbuf->remain == 0) {
+			SNDBUF_FILLED_QUEUE_REMOVE_HEAD();
+			SNDBUF_FREELIST_INSERT_HEAD(sndbuf);
+		}
+	}
+	macaudio_unlock();
+
+	buffer->mAudioDataByteSize = s_macAudioFrameBytes;
+	AudioQueueEnqueueBuffer(queue, buffer, 0, NULL);
+}
+
+/// AudioToolbox `AudioQueue` 를 생성하고 무음 버퍼 3개를 사전 적재한다.
+///
+/// - Parameters:
+///   - rate: 샘플링 레이트(Hz).
+///   - samples: 1 버퍼당 스테레오 프레임 수.
+/// - Returns: 초기화에 성공하면 `SUCCESS`, 실패 시 `FAILURE`.
+static BRESULT
+macaudio_init(UINT rate, UINT samples)
+{
+	AudioStreamBasicDescription	format;
+	UINT	index;
+
+	ZeroMemory(&format, sizeof(format));
+	format.mSampleRate = (Float64)rate;
+	format.mFormatID = kAudioFormatLinearPCM;
+	format.mFormatFlags = kAudioFormatFlagIsSignedInteger | kAudioFormatFlagIsPacked;
+	format.mChannelsPerFrame = 2;
+	format.mBitsPerChannel = 16;
+	format.mBytesPerFrame = 2 * sizeof(SINT16);
+	format.mFramesPerPacket = 1;
+	format.mBytesPerPacket = format.mBytesPerFrame;
+
+	if (AudioQueueNewOutput(&format, macaudio_callback, NULL, NULL, NULL, 0, &s_macAudioQueue) != noErr) {
+		fprintf(stderr, "Error: AudioQueueNewOutput failed\n");
+		s_macAudioQueue = NULL;
+		return FAILURE;
+	}
+	s_macAudioFrameBytes = samples * format.mBytesPerFrame;
+	for (index = 0; index < MACAUDIO_NQUEUEBUF; index++) {
+		if (AudioQueueAllocateBuffer(s_macAudioQueue, s_macAudioFrameBytes, &s_macAudioBuffers[index]) != noErr) {
+			fprintf(stderr, "Error: AudioQueueAllocateBuffer failed\n");
+			AudioQueueDispose(s_macAudioQueue, true);
+			s_macAudioQueue = NULL;
+			return FAILURE;
+		}
+		memset(s_macAudioBuffers[index]->mAudioData, 0, s_macAudioFrameBytes);
+		s_macAudioBuffers[index]->mAudioDataByteSize = s_macAudioFrameBytes;
+		AudioQueueEnqueueBuffer(s_macAudioQueue, s_macAudioBuffers[index], 0, NULL);
+	}
+	return SUCCESS;
+}
+
+/// 진행 중인 `AudioQueue` 콜백이 종료될 때까지 동기 정지한 뒤 자원을 해제한다.
+///
+/// - Returns: 항상 `SUCCESS`.
+/// - Note: `macaudio_lock()` 을 잡은 상태에서 호출하면 콜백 종료 대기와 데드락이 발생하므로 락 없이 호출한다.
+static BRESULT
+macaudio_term(void)
+{
+	if (s_macAudioQueue != NULL) {
+		AudioQueueStop(s_macAudioQueue, true);
+		AudioQueueDispose(s_macAudioQueue, true);
+		s_macAudioQueue = NULL;
+	}
+	s_macAudioFrameBytes = 0;
+	return SUCCESS;
+}
+
+/// `AudioQueue` 오디오 재생을 시작하거나 재개한다.
+static void
+macaudio_play(void)
+{
+	if (s_macAudioQueue != NULL) {
+		AudioQueueStart(s_macAudioQueue, NULL);
+	}
+}
+
+/// `AudioQueue` 오디오 재생을 일시 정지한다.
+static void
+macaudio_stop(void)
+{
+	if (s_macAudioQueue != NULL) {
+		AudioQueuePause(s_macAudioQueue);
+	}
+}
+
+/// `snddrv` 드라이버 테이블에 AudioToolbox macOS 네이티브 백엔드를 등록한다.
+///
+/// - Returns: 항상 `SUCCESS`.
+static BRESULT
+macaudio_setup(void)
+{
+	snddrv.drvinit = macaudio_init;
+	snddrv.drvterm = macaudio_term;
+	snddrv.drvlock = macaudio_lock;
+	snddrv.drvunlock = macaudio_unlock;
+	snddrv.sndplay = macaudio_play;
+	snddrv.sndstop = macaudio_stop;
+	snddrv.pcmload = nosound_pcmload;
+	snddrv.pcmdestroy = nosound_pcmdestroy;
+	snddrv.pcmplay = nosound_pcmplay;
+	snddrv.pcmstop = nosound_pcmstop;
+	snddrv.pcmvolume = nosound_pcmvolume;
+	return SUCCESS;
+}
+#endif	/* NP2_MACOS_NATIVE */
 
 #endif	/* !NOSOUND */

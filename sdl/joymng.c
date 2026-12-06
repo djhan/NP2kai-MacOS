@@ -72,7 +72,301 @@ BYTE joymng_getstat(void) {
 
 }
 
-#else	/* __LIBRETRO__ */
+#elif defined(NP2_MACOS_NATIVE)
+
+#include <np2.h>
+#include <joymng.h>
+#include <keystat.h>
+#include "macjoy.h"
+
+enum {
+	STICK_THRESHOLD	= 16000,
+	MOUSE_DEADZONE	= 6000
+};
+
+static UINT8	s_slotDown[JOYMNG_SLOTS];
+static UINT8	s_slotAction[JOYMNG_SLOTS];
+static UINT32	s_mouseTick = 0;
+static float	s_mouseAccumX = 0.0f;
+static float	s_mouseAccumY = 0.0f;
+static void		(*s_pressHook)(int slot) = NULL;
+static UINT8	s_activeCursorKeyBits = 0;
+static BOOL		s_paused = FALSE;
+
+static const UINT8 s_cursorKeyCodes[4] = { 0x3a, 0x3d, 0x3b, 0x3c };
+
+/// 활성 패드가 사용 가능한 상태인지 반환한다.
+static BOOL isPadActive(void) {
+
+	return (macjoy_isconnected() && np2oscfg.PADENABLE && !s_paused) ? TRUE : FALSE;
+}
+
+/// 지정한 슬롯의 눌림/뗌 상태를 PC-98 키 또는 내부 상태에 반영한다.
+///
+/// - Parameters:
+///   - slot: 버튼 슬롯 인덱스 (`0` ~ `JOYMNG_SLOTS - 1`).
+///   - down: 눌렸으면 `TRUE`, 떼었으면 `FALSE`.
+static void setButtonSlot(int slot, BOOL down) {
+
+	UINT8	action;
+
+	if ((slot < 0) || (slot >= JOYMNG_SLOTS) || (s_slotDown[slot] == (UINT8)down)) {
+		return;
+	}
+	if (down) {
+		if (s_paused) {
+			if (s_pressHook != NULL) {
+				s_pressHook(slot);
+			}
+			return;
+		}
+		if (!np2oscfg.PADENABLE) {
+			return;
+		}
+		action = np2oscfg.PADMAP[slot];
+		s_slotDown[slot] = 1;
+		s_slotAction[slot] = action;
+		if (action < 0x80) {
+			keystat_keydown(action);
+		}
+	} else {
+		action = s_slotAction[slot];
+		s_slotDown[slot] = 0;
+		s_slotAction[slot] = JOYACT_NONE;
+		if (action < 0x80) {
+			keystat_keyup(action);
+		}
+	}
+}
+
+/// 스틱 기울기를 상하좌우 4방향 비트 마스크(bit0=상, bit1=하, bit2=좌, bit3=우)로 변환한다.
+///
+/// - Parameters:
+///   - stickIndex: `0` (왼쪽 스틱) 또는 `1` (오른쪽 스틱).
+/// - Returns: 방향 비트 마스크.
+static UINT8 readStickDirection(int stickIndex) {
+
+	UINT8	direction = 0;
+	int		axisX = macjoy_getaxis((stickIndex * 2) + 0);
+	int		axisY = macjoy_getaxis((stickIndex * 2) + 1);
+
+	if (axisY <= -STICK_THRESHOLD) {
+		direction |= 0x01;
+	}
+	if (axisY >= STICK_THRESHOLD) {
+		direction |= 0x02;
+	}
+	if (axisX <= -STICK_THRESHOLD) {
+		direction |= 0x04;
+	}
+	if (axisX >= STICK_THRESHOLD) {
+		direction |= 0x08;
+	}
+	return direction;
+}
+
+/// `JOYSTICK_CURSOR` 모드로 설정된 스틱 입력을 PC-98 방향키 누름/뗌으로 갱신한다.
+///
+/// - Parameters:
+///   - forceOff: `TRUE` 이면 모든 방향키를 해제한다.
+static void updateCursorKeys(BOOL forceOff) {
+
+	UINT8	nextKeys = 0;
+	UINT8	changedKeys;
+
+	if ((!forceOff) && (isPadActive())) {
+		for (int stickIndex = 0; stickIndex < 2; stickIndex++) {
+			if (np2oscfg.PADSTICK[stickIndex] == JOYSTICK_CURSOR) {
+				nextKeys |= readStickDirection(stickIndex);
+			}
+		}
+	}
+	changedKeys = nextKeys ^ s_activeCursorKeyBits;
+	s_activeCursorKeyBits = nextKeys;
+	for (int bitIndex = 0; bitIndex < 4; bitIndex++) {
+		if (changedKeys & (1 << bitIndex)) {
+			if (nextKeys & (1 << bitIndex)) {
+				keystat_keydown(s_cursorKeyCodes[bitIndex]);
+			} else {
+				keystat_keyup(s_cursorKeyCodes[bitIndex]);
+			}
+		}
+	}
+}
+
+/// 게임패드 매니저와 백엔드를 초기화한다.
+void joymng_initialize(void) {
+
+	for (int slot = 0; slot < JOYMNG_SLOTS; slot++) {
+		s_slotDown[slot] = 0;
+		s_slotAction[slot] = JOYACT_NONE;
+	}
+	s_activeCursorKeyBits = 0;
+	s_paused = FALSE;
+	macjoy_initialize();
+}
+
+/// 게임패드 입력을 해제하고 백엔드를 종료한다.
+void joymng_deinitialize(void) {
+
+	joymng_releaseall();
+	macjoy_deinitialize();
+}
+
+/// 프레임 시작 시 조이스틱 상태 동기화 훅.
+void joymng_sync(void) {
+}
+
+/// 게임패드 사용 가능 여부를 반환한다.
+REG8 joymng_available(void) {
+
+	return isPadActive() ? (REG8)1 : (REG8)0;
+}
+
+/// 백엔드(`macjoy.m`) 폴링을 수행해 버튼/축 변화를 반영한다.
+void joymng_poll(void) {
+
+	macjoy_poll();
+}
+
+/// 백엔드로부터 버튼 슬롯 상태 변화를 전달받는다.
+void joymng_padbutton(int slot, BOOL down) {
+
+	setButtonSlot(slot, down);
+}
+
+/// 백엔드로부터 스틱 축 변화를 전달받아 커서 키를 갱신한다.
+void joymng_padaxis(void) {
+
+	updateCursorKeys(FALSE);
+}
+
+/// 백엔드로부터 활성 패드 분리 알림을 받아 눌린 입력을 모두 해제한다.
+void joymng_padremoved(void) {
+
+	joymng_releaseall();
+}
+
+/// 현재 눌려 있는 모든 게임패드 버튼 및 스틱 커서 키를 해제한다.
+void joymng_releaseall(void) {
+
+	for (int slot = 0; slot < JOYMNG_SLOTS; slot++) {
+		setButtonSlot(slot, FALSE);
+	}
+	updateCursorKeys(TRUE);
+}
+
+/// PC-98 조이스틱 포트 1의 상태를 반환한다 (0 비트가 눌림).
+REG8 joymng_getstat(void) {
+
+	UINT8	stat = 0xff;
+
+	if (!isPadActive()) {
+		return stat;
+	}
+	for (int slot = 0; slot < JOYMNG_SLOTS; slot++) {
+		if ((s_slotDown[slot]) && (s_slotAction[slot] >= JOYACT_UP) && (s_slotAction[slot] <= JOYACT_TRG2)) {
+			stat &= (UINT8)~(1 << (s_slotAction[slot] - JOYACT_UP));
+		}
+	}
+	for (int stickIndex = 0; stickIndex < 2; stickIndex++) {
+		if (np2oscfg.PADSTICK[stickIndex] == JOYSTICK_JOY) {
+			stat &= (UINT8)~readStickDirection(stickIndex);
+		}
+	}
+	return stat;
+}
+
+/// 스틱 축 값을 1ms당 마우스 이동 속도(카운트)로 변환한다.
+static float calcStickMouseSpeed(int axisValue) {
+
+	float	ratio;
+	int		speedSetting;
+
+	if ((axisValue > -MOUSE_DEADZONE) && (axisValue < MOUSE_DEADZONE)) {
+		return 0.0f;
+	}
+	ratio = (float)((axisValue < 0) ? (-axisValue - MOUSE_DEADZONE) : (axisValue - MOUSE_DEADZONE))
+			/ (float)(32768 - MOUSE_DEADZONE);
+	speedSetting = np2oscfg.PADMSPD;
+	if (speedSetting < 1) {
+		speedSetting = 1;
+	} else if (speedSetting > JOYMNG_MSPDMAX) {
+		speedSetting = JOYMNG_MSPDMAX;
+	}
+	ratio = ratio * ratio * 0.05f * (float)speedSetting;
+	return (axisValue < 0) ? -ratio : ratio;
+}
+
+/// 마우스 에뮬레이션용 아날로그 스틱 이동량 및 버튼 상태를 반환한다.
+UINT8 joymng_getmouse(SINT16 *x, SINT16 *y) {
+
+	UINT8	buttons = 0xff;
+	UINT32	now;
+	UINT32	elapsed;
+	int		deltaX;
+	int		deltaY;
+
+	*x = 0;
+	*y = 0;
+	now = GETTICK();
+	elapsed = now - s_mouseTick;
+	s_mouseTick = now;
+	if (!isPadActive()) {
+		s_mouseAccumX = 0.0f;
+		s_mouseAccumY = 0.0f;
+		return buttons;
+	}
+	if (elapsed > 50) {
+		elapsed = 50;
+	}
+	for (int stickIndex = 0; stickIndex < 2; stickIndex++) {
+		if (np2oscfg.PADSTICK[stickIndex] == JOYSTICK_MOUSE) {
+			s_mouseAccumX += calcStickMouseSpeed(macjoy_getaxis((stickIndex * 2) + 0)) * (float)elapsed;
+			s_mouseAccumY += calcStickMouseSpeed(macjoy_getaxis((stickIndex * 2) + 1)) * (float)elapsed;
+		}
+	}
+	deltaX = (int)s_mouseAccumX;
+	deltaY = (int)s_mouseAccumY;
+	s_mouseAccumX -= (float)deltaX;
+	s_mouseAccumY -= (float)deltaY;
+	*x = (SINT16)deltaX;
+	*y = (SINT16)deltaY;
+
+	for (int slot = 0; slot < JOYMNG_SLOTS; slot++) {
+		if (s_slotDown[slot]) {
+			if (s_slotAction[slot] == JOYACT_MOUSEL) {
+				buttons &= (UINT8)~0x80;
+			} else if (s_slotAction[slot] == JOYACT_MOUSER) {
+				buttons &= (UINT8)~0x20;
+			}
+		}
+	}
+	return buttons;
+}
+
+/// 현재 활성 게임패드의 이름을 반환한다.
+const char *joymng_padname(void) {
+
+	return macjoy_name();
+}
+
+/// 설정 화면 등에서 버튼 입력 감지를 위한 콜백 훅을 등록한다.
+void joymng_setpresshook(void (*hook)(int slot)) {
+
+	s_pressHook = hook;
+}
+
+/// 모달 대화상자 표시 중 게임패드 입력을 일시 중지하거나 재개한다.
+void joymng_setpaused(BOOL paused) {
+
+	s_paused = paused ? TRUE : FALSE;
+	if (s_paused) {
+		joymng_releaseall();
+	}
+}
+
+#else	/* !__LIBRETRO__ && !NP2_MACOS_NATIVE */
 
 #if defined(SUPPORT_JOYSTICK)
 
