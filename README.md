@@ -1,4 +1,4 @@
-# Neko Project kai for MacOS 0.1
+# Neko Project II kai for MacOS
 
 <p align="center">
  <img src = "./nekomimi_icon.png" width = 256 height = 256>
