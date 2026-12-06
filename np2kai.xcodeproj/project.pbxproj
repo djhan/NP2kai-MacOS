@@ -3569,6 +3569,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 0.1;
 				OTHER_CFLAGS = (
 					"-Wno-implicit-function-declaration",
 					"-Wno-incompatible-pointer-types",
@@ -3576,7 +3577,7 @@
 					"-Wno-int-conversion",
 				);
 				OTHER_CPLUSPLUSFLAGS = "-fno-sized-deallocation";
-				PRODUCT_BUNDLE_IDENTIFIER = jp.ne.yui.np2kai;
+				PRODUCT_BUNDLE_IDENTIFIER = djhan.np2kai;
 				PRODUCT_NAME = np2kai;
 				SWIFT_VERSION = 5.0;
 				WRAPPER_EXTENSION = app;
@@ -3781,6 +3782,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.2;
+				MARKETING_VERSION = 0.1;
 				OTHER_CFLAGS = (
 					"-Wno-implicit-function-declaration",
 					"-Wno-incompatible-pointer-types",
@@ -3788,7 +3790,7 @@
 					"-Wno-int-conversion",
 				);
 				OTHER_CPLUSPLUSFLAGS = "-fno-sized-deallocation";
-				PRODUCT_BUNDLE_IDENTIFIER = jp.ne.yui.np2kai;
+				PRODUCT_BUNDLE_IDENTIFIER = djhan.np2kai;
 				PRODUCT_NAME = np2kai;
 				SWIFT_VERSION = 5.0;
 				WRAPPER_EXTENSION = app;

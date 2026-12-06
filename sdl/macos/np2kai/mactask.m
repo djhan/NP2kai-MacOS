@@ -131,6 +131,13 @@ static void handleKeyDown(NSEvent *event) {
 			mousemng_toggle(MOUSEPROC_SYSTEM);
 		}
 	} else {
+		NSEventModifierFlags modifierFlags = event.modifierFlags;
+		BOOL isLeftShiftDown = (modifierFlags & NX_DEVICELSHIFTKEYMASK) ? TRUE : FALSE;
+		BOOL isRightShiftDown = (modifierFlags & NX_DEVICERSHIFTKEYMASK) ? TRUE : FALSE;
+		if ((!isLeftShiftDown) && (!isRightShiftDown) && (modifierFlags & NSEventModifierFlagShift)) {
+			isLeftShiftDown = TRUE;
+		}
+		sdlkbd_sync_shift(isLeftShiftDown, isRightShiftDown);
 		sdlkbd_keydown(keyCode);
 	}
 }

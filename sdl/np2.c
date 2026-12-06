@@ -140,7 +140,8 @@ NP2OSCFG np2oscfg = {
 	NP2_MIDI_OFF,		/* MIDIMODE */
 	"",			/* MIDIOUT */
 	0,			/* SLANGON */
-	""			/* SLANGSHD */
+	"",			/* SLANGSHD */
+	1			/* MACKBD */
 #endif
 };
 static	UINT		framecnt;

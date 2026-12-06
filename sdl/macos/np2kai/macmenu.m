@@ -64,6 +64,7 @@ enum {
 	MID_MAC_SCANLINE_75,
 	MID_MAC_SMOOTH,
 	MID_MAC_MOUSE_CAPTURE,
+	MID_MAC_KBD_LAYOUT,
 	MID_MAC_PAD_OPT,
 	MID_MAC_F12_MOUSE,
 	MID_MAC_F12_COPY,
@@ -309,6 +310,7 @@ static BOOL isMenuItemChecked(MACMENUID menuIdentifier) {
 		case MID_JASTSND:		return ((np2oscfg.jastsnd & 1) != 0);
 		case MID_SEEKSND:		return (np2cfg.MOTOR != 0);
 		case MID_MAC_MOUSE_CAPTURE:	return (mousemng_iscaptured() != 0);
+		case MID_MAC_KBD_LAYOUT:	return (np2oscfg.MACKBD != 0);
 		case MID_S98LOGGING:	return (s98logging || S98_isopened()) ? YES : NO;
 		case MID_HF_ENABLE:		return (hf_enable == 1);
 		case MID_JOYX:			return ((np2cfg.BTN_MODE & 1) != 0);
@@ -918,6 +920,7 @@ static NSMenuItem *buildDeviceMenu(void) {
 				   MID_MAC_MOUSE_CAPTURE,
 				   @"m",
 				   (NSEventModifierFlagCommand | NSEventModifierFlagOption));
+	addCommandItem(menu, @"Use Mac Keyboard Layout", MID_MAC_KBD_LAYOUT, @"", 0);
 	addCommandItem(menu, @"Gamepad Option…", MID_MAC_PAD_OPT, @"", 0);
 
 	/* MIDI */
@@ -1361,6 +1364,13 @@ void macmenu_exec(MACMENUID menuIdentifier) {
 		case MID_MAC_MOUSE_CAPTURE:
 			mousemng_toggle(MOUSEPROC_SYSTEM);
 			return;
+
+		case MID_MAC_KBD_LAYOUT:
+			np2oscfg.MACKBD ^= 1;
+			keystat_allrelease();
+			sdlkbd_reset();
+			updateFlags |= SYS_UPDATEOSCFG;
+			break;
 
 		case MID_MAC_PAD_OPT:
 			macdlg_pad();

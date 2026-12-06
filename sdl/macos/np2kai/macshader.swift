@@ -26,6 +26,12 @@ private final class MacShaderManager {
         "mipmap_input"
     ]
 
+    /// PC-98 400라인 프로그레시브 화면을 480i 인터레이스로 오인식하지 않도록 비활성화할 쉐이더 파라미터 목록.
+    private static let interlaceParameterNames: [String] = [
+        "interlace_detect",
+        "interlace_detect_toggle"
+    ]
+
     private init() {
         let options = ShaderCompilerOptions()
         // Metal 4.0 이상(macOS 27.2 SDK)에서 Compiled.LanguageVersion 예외를 피하기 위해 MSL 2.4를 명시한다.
@@ -244,6 +250,7 @@ private final class MacShaderManager {
             }
 
             try chain.setShader(fromURL: loadableURL, options: compilerOptions)
+            applyProgressiveDisplayDefaults(to: chain)
             activeRelativePath = trimmedPath
             return nil
         } catch {
@@ -257,6 +264,16 @@ private final class MacShaderManager {
     func unloadPreset() {
         filterChain?.hasShader = false
         activeRelativePath = nil
+    }
+
+    /// PC-98 프로그레시브(640×400 / WAB) 출력에서 인터레이스 자동 감지(200/480i 격행·밥 디인터레이싱)로 인한
+    /// 세로 해상도 저하와 프레임 떨림을 방지하기 위해 인터레이스 파라미터를 `0.0`으로 고정한다.
+    ///
+    /// - Parameter chain: 방금 쉐이더를 로드한 `FilterChain` 인스턴스.
+    private func applyProgressiveDisplayDefaults(to chain: FilterChain) {
+        for parameterName in Self.interlaceParameterNames {
+            chain.setValue(0.0, forParameterName: parameterName)
+        }
     }
 
     /// 현재 유효한 Slang 쉐이더가 로드되어 있는지 반환한다.

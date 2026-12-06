@@ -23,6 +23,7 @@ void sdlkbd_keydown(UINT key);
 void sdlkbd_keyup(UINT key);
 #if defined(NP2_MACOS_NATIVE)
 void sdlkbd_resetf12(void);
+void sdlkbd_sync_shift(BOOL isLeftShiftDown, BOOL isRightShiftDown);
 #endif
 #endif	/* __LIBRETRO__ */
 #endif

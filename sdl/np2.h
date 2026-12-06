@@ -147,6 +147,7 @@ typedef struct {
 	char	MIDIOUT[128];
 	UINT8	SLANGON;
 	char	SLANGSHD[MAX_PATH];
+	UINT8	MACKBD;
 #endif
 } NP2OSCFG;
 

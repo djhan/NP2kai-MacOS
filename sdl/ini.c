@@ -968,6 +968,7 @@ static const INITBL iniitem[] = {
 	{OEMTEXT("MidiOut_"), INITYPE_STR,	np2oscfg.MIDIOUT,	sizeof(np2oscfg.MIDIOUT)},
 	{OEMTEXT("SlangOn_"), INITYPE_BOOL,	&np2oscfg.SLANGON,	0},
 	{OEMTEXT("SlangShd"), INITYPE_STR,	np2oscfg.SLANGSHD,	sizeof(np2oscfg.SLANGSHD)},
+	{OEMTEXT("MacKbd__"), INITYPE_BOOL,	&np2oscfg.MACKBD,	0},
 #endif
 };
 

@@ -201,3 +201,6 @@ filter_linear11 = "true"
 scale_type11 = "viewport"
 mipmap_input11 = "true"
 wrap_mode11 = "clamp_to_edge"
+
+parameters = "interlace_detect_toggle"
+interlace_detect_toggle = "0.000000"
