@@ -6,6 +6,8 @@
 #include "compiler.h"
 #include "macscrdlg.h"
 #include "macmodal.h"
+#include "macscrn.h"
+#include "macshader.h"
 #include <common/strres.h>
 #include "np2.h"
 #include "sysmng.h"
@@ -44,7 +46,32 @@
 @property (strong) NSSlider *scanlineRatioSlider;
 @property (strong) NSTextField *scanlineRatioLabel;
 @property (strong) NSButton *smoothCheckbox;
+
+@property (strong) NSButton *slangEnableCheckbox;
+@property (strong) NSPopUpButton *slangShaderPopup;
+@property (strong) NSTextField *slangStatusLabel;
+@property (copy) NSArray<NSString *> *slangPresets;
+@property (assign) BOOL initialSlangEnabled;
+@property (copy) NSString *initialSlangPreset;
+@property (assign) BOOL slangPreviewModified;
 @end
+
+/// `macshader_enumerate_presets()` 콜백 컨텍스트용 열거 헬퍼.
+///
+/// - Parameters:
+///   - relativePath: 열거된 프리셋 상대 경로(UTF-8).
+///   - context: `__bridge` 로 전달된 `NSMutableArray<NSString *> *`.
+static void collectShaderPresetCallback(const char *relativePath, void *context) {
+
+	if ((relativePath == NULL) || (context == NULL)) {
+		return;
+	}
+	NSMutableArray<NSString *> *collectedPaths = (__bridge NSMutableArray<NSString *> *)context;
+	NSString *pathString = [NSString stringWithUTF8String:relativePath];
+	if (pathString != nil) {
+		[collectedPaths addObject:pathString];
+	}
+}
 
 @implementation NP2ScreenDialogController
 
@@ -57,6 +84,15 @@
 	if (self == nil) {
 		return nil;
 	}
+
+	_initialSlangEnabled = (np2oscfg.SLANGON != 0) ? YES : NO;
+	_initialSlangPreset = (np2oscfg.SLANGSHD[0] != '\0')
+		? [NSString stringWithUTF8String:np2oscfg.SLANGSHD]
+		: @"";
+	if (_initialSlangPreset == nil) {
+		_initialSlangPreset = @"";
+	}
+	_slangPreviewModified = NO;
 
 	NSFont *numericFont = [NSFont monospacedDigitSystemFontOfSize:[NSFont systemFontSize] weight:NSFontWeightRegular];
 
@@ -298,6 +334,49 @@
 
 - (NSTabViewItem *)createShadersTabWithNumericFont:(NSFont *)numericFont {
 
+	macshader_ensure_default_shaders();
+	NSMutableArray<NSString *> *presetList = [NSMutableArray array];
+	macshader_enumerate_presets(collectShaderPresetCallback, (__bridge void *)presetList);
+	_slangPresets = [presetList copy];
+
+	_slangEnableCheckbox = macmodal_create_checkbox(@"Enable Slang Shader",
+												   _initialSlangEnabled,
+												   self,
+												   @selector(slangOptionChanged:));
+
+	NSPopUpButton *shaderPopup = [[NSPopUpButton alloc] initWithFrame:NSZeroRect pullsDown:NO];
+	[shaderPopup setControlSize:NSControlSizeRegular];
+	shaderPopup.target = self;
+	shaderPopup.action = @selector(slangOptionChanged:);
+	[shaderPopup.widthAnchor constraintGreaterThanOrEqualToConstant:260.0].active = YES;
+
+	if (_slangPresets.count > 0) {
+		NSInteger selectedIndex = 0;
+		for (NSInteger index = 0; index < (NSInteger)_slangPresets.count; index++) {
+			NSString *relativePath = _slangPresets[(NSUInteger)index];
+			NSString *displayTitle = [relativePath stringByDeletingPathExtension];
+			[shaderPopup addItemWithTitle:displayTitle];
+			NSMenuItem *addedItem = [shaderPopup lastItem];
+			addedItem.representedObject = relativePath;
+			if ([relativePath isEqualToString:_initialSlangPreset]) {
+				selectedIndex = index;
+			}
+		}
+		[shaderPopup selectItemAtIndex:selectedIndex];
+	} else {
+		[shaderPopup addItemWithTitle:@"(No shaders found)"];
+		shaderPopup.lastItem.enabled = NO;
+	}
+	_slangShaderPopup = shaderPopup;
+
+	NSTextField *statusLabel = macmodal_create_label(@"",
+													 NSTextAlignmentLeft,
+													 [NSFont systemFontOfSize:[NSFont smallSystemFontSize]]);
+	statusLabel.textColor = [NSColor secondaryLabelColor];
+	statusLabel.lineBreakMode = NSLineBreakByTruncatingTail;
+	[statusLabel.widthAnchor constraintLessThanOrEqualToConstant:280.0].active = YES;
+	_slangStatusLabel = statusLabel;
+
 	_scanlineCheckbox = macmodal_create_checkbox(@"Scanlines", (np2oscfg.SCANLINE & 1) != 0, nil, nil);
 
 	NSSlider *scanSlider = nil;
@@ -315,17 +394,97 @@
 	_smoothCheckbox = macmodal_create_checkbox(@"Smooth (Sharp Bilinear)", (np2oscfg.SMOOTH & 1) != 0, nil, nil);
 
 	NSGridView *gridView = macmodal_create_form_grid();
-	macmodal_grid_add_section_header(gridView, @"Scanlines");
+	macmodal_grid_add_section_header(gridView, @"Slang Shader");
+	[gridView addRowWithViews:@[NSGridCell.emptyContentView, _slangEnableCheckbox]];
+	[gridView addRowWithViews:@[macmodal_create_label(@"Shader:", NSTextAlignmentRight, nil), _slangShaderPopup]];
+	[gridView addRowWithViews:@[NSGridCell.emptyContentView, _slangStatusLabel]];
+	macmodal_grid_add_separator(gridView);
+	macmodal_grid_add_section_header(gridView, @"Built-in Scanlines");
 	[gridView addRowWithViews:@[NSGridCell.emptyContentView, _scanlineCheckbox]];
 	[gridView addRowWithViews:@[macmodal_create_label(@"Ratio:", NSTextAlignmentRight, nil), scanControls]];
 	macmodal_grid_add_separator(gridView);
-	macmodal_grid_add_section_header(gridView, @"Filtering");
+	macmodal_grid_add_section_header(gridView, @"Built-in Filtering");
 	[gridView addRowWithViews:@[NSGridCell.emptyContentView, _smoothCheckbox]];
+
+	[self updateShaderControlStates];
 
 	NSTabViewItem *tabItem = [[NSTabViewItem alloc] initWithIdentifier:@"shaders"];
 	tabItem.label = @"Shaders";
 	tabItem.view = macmodal_wrap_tab_content(gridView, NSEdgeInsetsMake(16.0, 18.0, 16.0, 18.0));
 	return tabItem;
+}
+
+/// Slang 쉐이더 ON/OFF 상태에 맞춰 팝업 메뉴와 내장 필터 컨트롤의 활성 상태를 동기화한다.
+- (void)updateShaderControlStates {
+
+	BOOL slangEnabled = (_slangEnableCheckbox.state == NSControlStateValueOn);
+	_slangShaderPopup.enabled = slangEnabled && (_slangPresets.count > 0);
+	_scanlineCheckbox.enabled = !slangEnabled;
+	_scanlineRatioSlider.enabled = !slangEnabled;
+	_smoothCheckbox.enabled = !slangEnabled;
+}
+
+/// 현재 팝업 메뉴에서 선택된 `.slangp` 상대 경로를 반환한다.
+///
+/// - Returns: 선택된 프리셋 상대 경로 문자열. 선택 가능한 프리셋이 없으면 `nil`.
+- (NSString *)selectedSlangPresetPath {
+
+	id representedObject = _slangShaderPopup.selectedItem.representedObject;
+	if ([representedObject isKindOfClass:[NSString class]]) {
+		return (NSString *)representedObject;
+	}
+	return nil;
+}
+
+/// Slang 쉐이더 체크박스 또는 팝업 메뉴 변경 시 즉시 화면에 반영한다.
+///
+/// - Parameters:
+///   - sender: 이벤트를 발생시킨 컨트롤.
+- (void)slangOptionChanged:(id)sender {
+
+	(void)sender;
+	[self updateShaderControlStates];
+
+	BOOL slangEnabled = (_slangEnableCheckbox.state == NSControlStateValueOn);
+	NSString *selectedPath = [self selectedSlangPresetPath];
+	const char *pathUTF8 = (selectedPath != nil) ? selectedPath.UTF8String : NULL;
+	char errorMessage[512];
+
+	_slangPreviewModified = YES;
+	if (slangEnabled && ((pathUTF8 == NULL) || (pathUTF8[0] == '\0'))) {
+		macscrn_apply_slang_shader(FALSE, NULL, NULL, 0);
+		_slangStatusLabel.textColor = [NSColor systemRedColor];
+		_slangStatusLabel.stringValue = @"No shader preset available.";
+		_slangStatusLabel.toolTip = _slangStatusLabel.stringValue;
+		return;
+	}
+
+	BOOL applied = macscrn_apply_slang_shader(slangEnabled ? TRUE : FALSE,
+											  pathUTF8,
+											  errorMessage,
+											  sizeof(errorMessage));
+	if (applied) {
+		_slangStatusLabel.textColor = [NSColor secondaryLabelColor];
+		_slangStatusLabel.stringValue = @"";
+		_slangStatusLabel.toolTip = nil;
+	} else {
+		NSString *errorText = (errorMessage[0] != '\0')
+			? [NSString stringWithUTF8String:errorMessage]
+			: @"Failed to compile Slang shader.";
+		_slangStatusLabel.textColor = [NSColor systemRedColor];
+		_slangStatusLabel.stringValue = (errorText != nil) ? errorText : @"Failed to compile Slang shader.";
+		_slangStatusLabel.toolTip = _slangStatusLabel.stringValue;
+	}
+}
+
+/// 모달 취소 시 대화상자 진입 전의 Slang 쉐이더 상태로 화면을 되돌린다.
+- (void)revertSlangShaderIfNeeded {
+
+	if (!_slangPreviewModified) {
+		return;
+	}
+	const char *initialPath = (_initialSlangPreset.length > 0) ? _initialSlangPreset.UTF8String : NULL;
+	macscrn_apply_slang_shader(_initialSlangEnabled ? TRUE : FALSE, initialPath, NULL, 0);
 }
 
 - (void)refreshValueLabels {
@@ -433,6 +592,21 @@
 		shouldRedraw = TRUE;
 	}
 
+	UINT8 targetSlangOn = (_slangEnableCheckbox.state == NSControlStateValueOn) ? 1 : 0;
+	if (np2oscfg.SLANGON != targetSlangOn) {
+		np2oscfg.SLANGON = targetSlangOn;
+		updateFlags |= SYS_UPDATEOSCFG;
+		shouldRedraw = TRUE;
+	}
+
+	NSString *selectedPreset = [self selectedSlangPresetPath];
+	const char *targetPresetUTF8 = (selectedPreset != nil) ? selectedPreset.UTF8String : "";
+	if ((targetPresetUTF8 != NULL) && (strcmp(np2oscfg.SLANGSHD, targetPresetUTF8) != 0)) {
+		milstr_ncpy(np2oscfg.SLANGSHD, targetPresetUTF8, sizeof(np2oscfg.SLANGSHD));
+		updateFlags |= SYS_UPDATEOSCFG;
+		shouldRedraw = TRUE;
+	}
+
 	if (shouldRedraw) {
 		updateFlags |= SYS_UPDATECFG;
 	}
@@ -507,6 +681,9 @@ void macdlg_screen(void) {
 	NP2ScreenDialogController *controller = [[NP2ScreenDialogController alloc] init];
 	if (macmodal_run_panel(controller.panel) == NSModalResponseOK) {
 		shouldRedrawScreen = [controller applyConfiguration];
+	} else {
+		[controller revertSlangShaderIfNeeded];
+		shouldRedrawScreen = controller.slangPreviewModified ? TRUE : FALSE;
 	}
 	macmodal_leave(shouldRedrawScreen);
 }

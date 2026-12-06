@@ -449,6 +449,11 @@ BOOL macprefs_get_support_path(char *outPath, int bufferSize, const char *fileNa
 	}
 }
 
+BOOL macprefs_get_shaders_dir(char *outPath, int bufferSize) {
+
+	return macprefs_get_support_path(outPath, bufferSize, "shaders");
+}
+
 BOOL macprefs_load_window_rect(double *originX, double *originY, double *width, double *height) {
 
 	if ((originX == NULL) || (originY == NULL) || (width == NULL) || (height == NULL)) {

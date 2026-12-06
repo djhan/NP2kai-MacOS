@@ -557,6 +557,15 @@ static NSString *displayBasenameForPath(const OEMCHAR *path) {
 	if ((menuIdentifier == MID_MAC_WINX1) || (menuIdentifier == MID_MAC_WINX2)) {
 		return (scrnmng_isfullscreen() == 0);
 	}
+	if ((menuIdentifier == MID_MAC_SCANLINE) ||
+		(menuIdentifier == MID_MAC_SCANLINE_25) ||
+		(menuIdentifier == MID_MAC_SCANLINE_50) ||
+		(menuIdentifier == MID_MAC_SCANLINE_75) ||
+		(menuIdentifier == MID_MAC_SMOOTH)) {
+		if (np2oscfg.SLANGON != 0) {
+			return NO;
+		}
+	}
 	if ((menuIdentifier == MID_MAC_SCANLINE_25) ||
 		(menuIdentifier == MID_MAC_SCANLINE_50) ||
 		(menuIdentifier == MID_MAC_SCANLINE_75)) {

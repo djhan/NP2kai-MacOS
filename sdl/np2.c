@@ -138,7 +138,9 @@ NP2OSCFG np2oscfg = {
 	1,			/* WINSCALE */
 	50,			/* SCANPCT */
 	NP2_MIDI_OFF,		/* MIDIMODE */
-	""			/* MIDIOUT */
+	"",			/* MIDIOUT */
+	0,			/* SLANGON */
+	""			/* SLANGSHD */
 #endif
 };
 static	UINT		framecnt;

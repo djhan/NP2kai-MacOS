@@ -57,6 +57,17 @@ BOOL macprefs_get_support_dir(char *outPath, int bufferSize);
 /// - Returns: 경로 구성 및 복사에 성공하면 `TRUE`, 인자가 잘못되었거나 버퍼가 부족하면 `FALSE`.
 BOOL macprefs_get_support_path(char *outPath, int bufferSize, const char *fileName);
 
+/// macOS 표준 Application Support 아래 `np2kai/shaders` 디렉터리 경로를 버퍼에 복사한다.
+///
+/// - Parameters:
+///   - outPath: UTF-8 경로 문자열을 저장할 버퍼.
+///   - bufferSize: `outPath` 버퍼 크기(바이트).
+/// - Returns: 경로 구성 및 복사에 성공하면 `TRUE`, 버퍼 부족 등 실패 시 `FALSE`.
+///
+/// - Note: 상위 `np2kai` 디렉터리는 생성하지만 `shaders` 폴더 자체는 미리 생성하지 않는다.
+///   (`macshader_ensure_default_shaders()`가 폴더 미존재 여부를 판별해 기본 쉐이더를 설치한다.)
+BOOL macprefs_get_shaders_dir(char *outPath, int bufferSize);
+
 /// `NSUserDefaults`에서 저장된 메인 창 콘텐츠 영역의 스크린 좌표와 크기를 읽어온다.
 ///
 /// - Parameters:

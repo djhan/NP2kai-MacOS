@@ -28,6 +28,7 @@
 #include "macmodal.h"
 #include "macprefs.h"
 #include "macscrn.h"
+#include "macshader.h"
 #include "mactask.h"
 
 /// 동시에 GPU 에 넘겨 둘 수 있는 프레임 수. 텍스처 링 길이와 같다.
@@ -450,7 +451,25 @@ static BOOL createMetalResources(int width, int height) {
 	}
 	s_inflightSemaphore = dispatch_semaphore_create(MACSCRN_INFLIGHT);
 	buildConversionTable();
+	if (!macshader_initialize((__bridge void *)s_device)) {
+		fprintf(stderr, "Warning: Slang shader FilterChain initialization failed\n");
+	}
+	macshader_ensure_default_shaders();
 	return YES;
+}
+
+/// GPU 에 제출된 모든 in-flight 프레임이 완료될 때까지 대기한다.
+static void drainInflightFrames(void) {
+
+	if (s_inflightSemaphore == nil) {
+		return;
+	}
+	for (int index = 0; index < MACSCRN_INFLIGHT; index++) {
+		dispatch_semaphore_wait(s_inflightSemaphore, DISPATCH_TIME_FOREVER);
+	}
+	for (int index = 0; index < MACSCRN_INFLIGHT; index++) {
+		dispatch_semaphore_signal(s_inflightSemaphore);
+	}
 }
 
 /// 원본 종횡비를 유지한 레터박스 보정 뷰포트 영역을 계산한다.
@@ -503,6 +522,12 @@ static void presentFrame(void) {
 			return;
 		}
 
+		BOOL useSlangShader = macshader_is_active() ? TRUE : FALSE;
+		if (useSlangShader) {
+			/* FilterChain 패스별 단일 유니폼 버퍼와 중간 렌더타깃의 CPU/GPU 경합을 방지한다 */
+			drainInflightFrames();
+		}
+
 		dispatch_semaphore_wait(s_inflightSemaphore, DISPATCH_TIME_FOREVER);
 		id<CAMetalDrawable> drawable = [metalLayer nextDrawable];
 		if (drawable == nil) {
@@ -513,8 +538,18 @@ static void presentFrame(void) {
 		id<MTLTexture> texture = s_textures[s_textureIndex];
 
 		if (scrnmng.bpp == 32) {
-			/* 32bpp XRGB8888 (B,G,R,X) 은 BGRA8Unorm 텍스처로 무변환 업로드하고 셰이더에서 알파를 1.0 고정한다 */
-			uploadBytes = s_pixels;
+			if (useSlangShader) {
+				/* XRGB8888 의 미정의 알파 바이트를 0xFF 로 채워 Slang 셰이더의 알파 샘플링 오류를 방지한다 */
+				int pixelCount = width * height;
+				const UINT32 *sourcePixels = (const UINT32 *)s_pixels;
+				for (int index = 0; index < pixelCount; index++) {
+					s_convertBuffer[index] = sourcePixels[index] | 0xff000000u;
+				}
+				uploadBytes = s_convertBuffer;
+			} else {
+				/* 32bpp XRGB8888 (B,G,R,X) 은 BGRA8Unorm 텍스처로 무변환 업로드하고 셰이더에서 알파를 1.0 고정한다 */
+				uploadBytes = s_pixels;
+			}
 		} else {
 			int pixelCount = width * height;
 			const UINT16 *sourcePixels = (const UINT16 *)s_pixels;
@@ -529,26 +564,6 @@ static void presentFrame(void) {
 					 withBytes:uploadBytes
 				   bytesPerRow:(NSUInteger)width * sizeof(UINT32)];
 
-		calcViewRect(drawableSize.width, drawableSize.height, &viewRect);
-		ZeroMemory(&params, sizeof(params));
-		params.sourceSize[0] = (float)width;
-		params.sourceSize[1] = (float)height;
-		params.viewOrigin[0] = (float)viewRect.origin.x;
-		params.viewOrigin[1] = (float)viewRect.origin.y;
-		params.viewSize[0] = (float)viewRect.size.width;
-		params.viewSize[1] = (float)viewRect.size.height;
-
-		BOOL scanlineVisible = (np2oscfg.SCANLINE != 0) && (np2oscfg.SCANPCT > 0) &&
-							   (viewRect.size.height >= (height * 2));
-		if (np2oscfg.SMOOTH != 0) {
-			params.prescale[0] = (float)MAX(1, (int)viewRect.size.width / width);
-			params.prescale[1] = (float)MAX(1, (int)viewRect.size.height / height);
-			params.verticalNearest = scanlineVisible ? 1.0f : 0.0f;
-		}
-		if (scanlineVisible) {
-			params.scanlineStrength = (float)MIN(np2oscfg.SCANPCT, 100) / 100.0f;
-		}
-
 		MTLRenderPassDescriptor *passDescriptor = [MTLRenderPassDescriptor renderPassDescriptor];
 		passDescriptor.colorAttachments[0].texture = drawable.texture;
 		passDescriptor.colorAttachments[0].loadAction = MTLLoadActionClear;
@@ -556,14 +571,47 @@ static void presentFrame(void) {
 		passDescriptor.colorAttachments[0].clearColor = MTLClearColorMake(0.0, 0.0, 0.0, 1.0);
 
 		id<MTLCommandBuffer> commandBuffer = [s_commandQueue commandBuffer];
-		id<MTLRenderCommandEncoder> encoder = [commandBuffer renderCommandEncoderWithDescriptor:passDescriptor];
-		[encoder setRenderPipelineState:s_pipeline];
-		[encoder setViewport:(MTLViewport){viewRect.origin.x, viewRect.origin.y,
-											viewRect.size.width, viewRect.size.height, 0.0, 1.0}];
-		[encoder setFragmentTexture:texture atIndex:0];
-		[encoder setFragmentBytes:&params length:sizeof(params) atIndex:0];
-		[encoder drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
-		[encoder endEncoding];
+		BOOL renderedWithSlang = FALSE;
+		if (useSlangShader) {
+			renderedWithSlang = macshader_render((__bridge void *)texture,
+												 width,
+												 height,
+												 drawableSize.width,
+												 drawableSize.height,
+												 (__bridge void *)commandBuffer,
+												 (__bridge void *)passDescriptor) ? TRUE : FALSE;
+		}
+
+		if (!renderedWithSlang) {
+			calcViewRect(drawableSize.width, drawableSize.height, &viewRect);
+			ZeroMemory(&params, sizeof(params));
+			params.sourceSize[0] = (float)width;
+			params.sourceSize[1] = (float)height;
+			params.viewOrigin[0] = (float)viewRect.origin.x;
+			params.viewOrigin[1] = (float)viewRect.origin.y;
+			params.viewSize[0] = (float)viewRect.size.width;
+			params.viewSize[1] = (float)viewRect.size.height;
+
+			BOOL scanlineVisible = (np2oscfg.SCANLINE != 0) && (np2oscfg.SCANPCT > 0) &&
+								   (viewRect.size.height >= (height * 2));
+			if (np2oscfg.SMOOTH != 0) {
+				params.prescale[0] = (float)MAX(1, (int)viewRect.size.width / width);
+				params.prescale[1] = (float)MAX(1, (int)viewRect.size.height / height);
+				params.verticalNearest = scanlineVisible ? 1.0f : 0.0f;
+			}
+			if (scanlineVisible) {
+				params.scanlineStrength = (float)MIN(np2oscfg.SCANPCT, 100) / 100.0f;
+			}
+
+			id<MTLRenderCommandEncoder> encoder = [commandBuffer renderCommandEncoderWithDescriptor:passDescriptor];
+			[encoder setRenderPipelineState:s_pipeline];
+			[encoder setViewport:(MTLViewport){viewRect.origin.x, viewRect.origin.y,
+												viewRect.size.width, viewRect.size.height, 0.0, 1.0}];
+			[encoder setFragmentTexture:texture atIndex:0];
+			[encoder setFragmentBytes:&params length:sizeof(params) atIndex:0];
+			[encoder drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
+			[encoder endEncoding];
+		}
 
 		dispatch_semaphore_t semaphore = s_inflightSemaphore;
 		[commandBuffer addCompletedHandler:^(id<MTLCommandBuffer> buffer) {
@@ -874,6 +922,14 @@ BRESULT scrnmng_create(UINT8 mode) {
 	scrnmng.enable = TRUE;
 	s_locked = FALSE;
 
+	if ((np2oscfg.SLANGON != 0) && (np2oscfg.SLANGSHD[0] != '\0')) {
+		char shaderError[256];
+		if (!macshader_load_preset(np2oscfg.SLANGSHD, shaderError, sizeof(shaderError))) {
+			fprintf(stderr, "Warning: Failed to load Slang shader '%s': %s\n",
+					np2oscfg.SLANGSHD, shaderError);
+		}
+	}
+
 	if (mode & SCRNMODE_FULLSCREEN) {
 		scrnmng_setfullscreen(TRUE);
 	}
@@ -908,6 +964,7 @@ void scrnmng_destroy(void) {
 		}
 		s_inflightSemaphore = nil;
 	}
+	macshader_shutdown();
 	s_pipeline = nil;
 	s_commandQueue = nil;
 	s_device = nil;
@@ -1129,4 +1186,30 @@ BOOL macscrn_window_to_logical(NSPoint locationInWindow, int *logicalX, int *log
 	*logicalY = (int)MIN(MAX(floor(logicalCoordY), 0.0), (double)(scrnmng.height - 1));
 	return ((logicalCoordX >= 0.0) && (logicalCoordX < scrnmng.width) &&
 			(logicalCoordY >= 0.0) && (logicalCoordY < scrnmng.height)) ? YES : NO;
+}
+
+BOOL macscrn_apply_slang_shader(BOOL enabled,
+								const char *relativePath,
+								char *errorBuffer,
+								size_t errorBufferSize) {
+
+	if ((errorBuffer != NULL) && (errorBufferSize > 0)) {
+		errorBuffer[0] = '\0';
+	}
+	drainInflightFrames();
+
+	if ((!enabled) || (relativePath == NULL) || (relativePath[0] == '\0')) {
+		macshader_unload();
+		presentFrame();
+		return TRUE;
+	}
+
+	bool loaded = macshader_load_preset(relativePath, errorBuffer, errorBufferSize);
+	presentFrame();
+	return loaded ? TRUE : FALSE;
+}
+
+BOOL macscrn_is_slang_shader_active(void) {
+
+	return macshader_is_active() ? TRUE : FALSE;
 }

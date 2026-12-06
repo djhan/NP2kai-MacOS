@@ -45,6 +45,24 @@ extern "C" {
 /// - Returns: 창이 있어 좌표를 구했으면 `TRUE`.
 BOOL macscrn_content_center(double *globalX, double *globalY);
 
+/// Slang 쉐이더 활성 여부와 프리셋을 실시간으로 적용하고 메인 창 화면을 즉시 갱신한다.
+///
+/// - Parameters:
+///   - enabled: Slang 쉐이더를 활성화하려면 `TRUE`, 내장 1-pass 렌더러로 되돌리려면 `FALSE`.
+///   - relativePath: `shaders` 디렉터리 기준 `.slangp` 상대 경로 (`enabled == FALSE` 이면 `NULL` 허용).
+///   - errorBuffer: 컴파일/로드 실패 시 오류 메시지를 기록할 UTF-8 버퍼 (`NULL` 허용).
+///   - errorBufferSize: `errorBuffer` 크기(바이트).
+/// - Returns: 요청한 상태로 적용에 성공하면 `TRUE`, 실패해 내장 렌더러로 폴백하면 `FALSE`.
+BOOL macscrn_apply_slang_shader(BOOL enabled,
+								const char *relativePath,
+								char *errorBuffer,
+								size_t errorBufferSize);
+
+/// 현재 Slang 쉐이더가 로드되어 렌더링에 사용 중인지 반환한다.
+///
+/// - Returns: Slang 쉐이더가 활성 상태이면 `TRUE`.
+BOOL macscrn_is_slang_shader_active(void);
+
 #ifdef __cplusplus
 }
 #endif
