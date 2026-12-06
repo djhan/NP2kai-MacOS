@@ -76,6 +76,10 @@ enum {
 	MID_MAC_MIDI_APPLY,
 	MID_MAC_IDE4OPEN,
 	MID_MAC_IDE4EJECT,
+#if defined(SUPPORT_IDEIO)
+	MID_MAC_IDE_BIOS,
+	MID_MAC_AUTO_IDE_BIOS,
+#endif
 	MID_MAC_MIDI_CORE_BASE	= 0x1100
 };
 
@@ -322,6 +326,10 @@ static BOOL isMenuItemChecked(MACMENUID menuIdentifier) {
 		case MID_SKIP16MBMEMCHK:	return (np2cfg.memchkmx != 0);
 #if defined(SUPPORT_FAST_MEMORYCHECK)
 		case MID_FASTMEMCHK:	return (np2cfg.memcheckspeed > 1);
+#endif
+#if defined(SUPPORT_IDEIO)
+		case MID_MAC_IDE_BIOS:		return (np2cfg.idebios != 0);
+		case MID_MAC_AUTO_IDE_BIOS:	return (np2cfg.autoidebios != 0);
 #endif
 		default:
 			break;
@@ -573,6 +581,11 @@ static NSString *displayBasenameForPath(const OEMCHAR *path) {
 		(menuIdentifier == MID_MAC_SCANLINE_75)) {
 		return (np2oscfg.SCANLINE != 0);
 	}
+#if defined(SUPPORT_IDEIO)
+	if (menuIdentifier == MID_MAC_AUTO_IDE_BIOS) {
+		return (np2cfg.idebios != 0);
+	}
+#endif
 
 	for (size_t index = 0; index < NELEMENTS(s_fddMenuEntries); index++) {
 		if (s_fddMenuEntries[index].ejectId == menuIdentifier) {
@@ -771,6 +784,12 @@ static NSMenuItem *buildDiskMenu(void) {
 		}
 #endif
 	}
+
+#if defined(SUPPORT_IDEIO)
+	[menu addItem:[NSMenuItem separatorItem]];
+	addCommandItem(menu, @"Use IDE BIOS", MID_MAC_IDE_BIOS, @"", 0);
+	addCommandItem(menu, @"Auto-disable IDE BIOS", MID_MAC_AUTO_IDE_BIOS, @"", 0);
+#endif
 
 	[rootItem setSubmenu:menu];
 	return rootItem;
@@ -1458,6 +1477,28 @@ void macmenu_exec(MACMENUID menuIdentifier) {
 		case MID_ABOUT:
 			macdlg_about();
 			return;
+
+#if defined(SUPPORT_IDEIO)
+		case MID_MAC_IDE_BIOS:
+			np2cfg.idebios ^= 1;
+			sysmng_update(SYS_UPDATECFG);
+			macmodal_show_timed_alert(
+				NSLocalizedString(@"alert.reset_required.message",
+								  @"The changed setting will take effect after a reset."),
+				@"",
+				5.0);
+			return;
+
+		case MID_MAC_AUTO_IDE_BIOS:
+			np2cfg.autoidebios ^= 1;
+			sysmng_update(SYS_UPDATECFG);
+			macmodal_show_timed_alert(
+				NSLocalizedString(@"alert.reset_required.message",
+								  @"The changed setting will take effect after a reset."),
+				@"",
+				5.0);
+			return;
+#endif
 
 		default:
 			break;

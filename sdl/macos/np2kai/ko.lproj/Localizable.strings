@@ -1,0 +1,3 @@
+/* Alert shown when a setting requires a machine reset to take effect. */
+"alert.reset_required.message" = "변경된 값은 리셋 후 적용됩니다.";
+"alert.ok" = "확인";

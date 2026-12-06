@@ -91,6 +91,24 @@ NSPanel *macmodal_create_panel(NSString *title, NSSize contentSize);
 /// - Returns: `[NSApp runModalForWindow:]` 종료 코드 (`NSModalResponseOK` / `NSModalResponseCancel`).
 NSInteger macmodal_run_panel(NSPanel *panel);
 
+/// 지정한 시간 후 자동으로 닫히는 정보성 `NSAlert`를 모달로 표시한다.
+///
+/// - Parameters:
+///   - messageText: 알림 주 제목 문자열. `nil`이면 기본 앱 이름을 사용한다.
+///   - informativeText: 보조 안내 문자열. `nil`이면 빈 문자열을 사용한다.
+///   - timeoutSeconds: 자동 닫힘 대기 시간(초). `0` 이하이면 자동 닫힘 타이머를 설정하지 않는다.
+///
+/// # 예제
+/// ```objc
+/// macmodal_show_timed_alert(
+///     NSLocalizedString(@"alert.reset_required.message", @""),
+///     @"",
+///     5.0);
+/// ```
+void macmodal_show_timed_alert(NSString *messageText,
+							   NSString *informativeText,
+							   NSTimeInterval timeoutSeconds);
+
 /// 체크박스 버튼(`NSButtonTypeSwitch`)을 생성한다.
 NSButton *macmodal_create_checkbox(NSString *title, BOOL isChecked, id target, SEL action);
 

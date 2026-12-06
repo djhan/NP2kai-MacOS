@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A10000010000000000000001 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A10000010000000000000002 /* Localizable.strings */; };
 		008B2008CF1C312293F5EB16 /* sxsihdd.c in Sources */ = {isa = PBXBuildFile; fileRef = E3CC9385701B1343F7635FCD /* sxsihdd.c */; };
 		0130529BA814D4D3352FF4B7 /* segments.c in Sources */ = {isa = PBXBuildFile; fileRef = 9044B92E65F6585D1DE835CB /* segments.c */; };
 		01466192FB9738C31C2E59C6 /* pic.c in Sources */ = {isa = PBXBuildFile; fileRef = 1FA85A6486BC953E04BBFFD0 /* pic.c */; };
@@ -1467,6 +1468,11 @@
 		FEF46AAFA53668BA2CC9AF7D /* macfilesel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = macfilesel.m; path = sdl/macos/np2kai/macfilesel.m; sourceTree = SOURCE_ROOT; };
 		FF0748179825DB4478C8C40C /* i64_to_extF80.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = i64_to_extF80.c; path = i386c/ia32/instructions/fpu/softfloat3/i64_to_extF80.c; sourceTree = SOURCE_ROOT; };
 		FF7E8455DA756D01BB9FB469 /* milstr.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = milstr.c; path = common/milstr.c; sourceTree = SOURCE_ROOT; };
+		A10000010000000000000003 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = sdl/macos/np2kai/en.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		A10000010000000000000004 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = sdl/macos/np2kai/ja.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		A10000010000000000000005 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = sdl/macos/np2kai/ko.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		A10000010000000000000006 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "sdl/macos/np2kai/zh-Hant.lproj/Localizable.strings"; sourceTree = SOURCE_ROOT; };
+		A10000010000000000000007 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "sdl/macos/np2kai/zh-Hans.lproj/Localizable.strings"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -2401,6 +2407,7 @@
 				6218D593E281EA34FA46E3C4 /* newdiskdlg.m */,
 				0A35F16975FFB5EC74781B81 /* np2.icns */,
 				748F76FFFBA75580FFF025DA /* np2kai-Info.plist */,
+				A10000010000000000000002 /* Localizable.strings */,
 			);
 			name = np2kai;
 			sourceTree = "<group>";
@@ -2617,6 +2624,10 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				ja,
+				ko,
+				"zh-Hans",
+				"zh-Hant",
 				Base,
 			);
 			mainGroup = 7617EFEE6C3EA6D4D159F7E3;
@@ -2709,6 +2720,7 @@
 			files = (
 				52D79A7D1942186467581C22 /* np2.icns in Resources */,
 				09C112D293D71A7F23E2C540 /* shaders in Resources */,
+				A10000010000000000000001 /* Localizable.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3401,6 +3413,21 @@
 			targetProxy = B603B3F9CE92555BD4846C42 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		A10000010000000000000002 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A10000010000000000000003 /* en */,
+				A10000010000000000000004 /* ja */,
+				A10000010000000000000005 /* ko */,
+				A10000010000000000000006 /* zh-Hant */,
+				A10000010000000000000007 /* zh-Hans */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		4203A6DDA0C53FC541AF2B4C /* Release */ = {

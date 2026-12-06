@@ -247,7 +247,11 @@ NP2CFG np2cfg = {
     {OEMTEXT(""), OEMTEXT(""), OEMTEXT(""), OEMTEXT("")},
     {SXSIDEV_HDD, SXSIDEV_HDD, SXSIDEV_CDROM, SXSIDEV_HDD},
     {OEMTEXT(""), OEMTEXT(""), OEMTEXT(""), OEMTEXT("")},
+#if defined(NP2_MACOS_NATIVE)
+    0,
+#else
     1,
+#endif
     1,
     0,
     0,

@@ -227,6 +227,53 @@ int macdlg_mbox(const OEMCHAR *message, const OEMCHAR *title, UINT type) {
 	}
 }
 
+void macmodal_show_timed_alert(NSString *messageText,
+							   NSString *informativeText,
+							   NSTimeInterval timeoutSeconds) {
+
+	if (!macmodal_enter()) {
+		return;
+	}
+
+	@autoreleasepool {
+		NSAlert *alert = [[NSAlert alloc] init];
+		alert.alertStyle = NSAlertStyleInformational;
+		alert.messageText = (messageText != nil) ? messageText : @"Neko Project II kai";
+		alert.informativeText = (informativeText != nil) ? informativeText : @"";
+
+		NSString *confirmTitle = NSLocalizedString(@"alert.ok", @"OK");
+		NSButton *dismissButton = [alert addButtonWithTitle:confirmTitle];
+		alert.window.collectionBehavior =
+			NSWindowCollectionBehaviorMoveToActiveSpace | NSWindowCollectionBehaviorFullScreenAuxiliary;
+
+		__block BOOL isModalFinished = NO;
+		NSTimer *autoCloseTimer = nil;
+		if (timeoutSeconds > 0.0) {
+			__weak NSButton *weakDismissButton = dismissButton;
+			autoCloseTimer = [NSTimer timerWithTimeInterval:timeoutSeconds
+													repeats:NO
+													  block:^(NSTimer *timer) {
+				(void)timer;
+				if (!isModalFinished) {
+					NSButton *button = weakDismissButton;
+					if (button != nil) {
+						[button performClick:nil];
+					} else {
+						[NSApp abortModal];
+					}
+				}
+			}];
+			[[NSRunLoop currentRunLoop] addTimer:autoCloseTimer forMode:NSRunLoopCommonModes];
+		}
+
+		[alert runModal];
+		isModalFinished = YES;
+		[autoCloseTimer invalidate];
+	}
+
+	macmodal_leave(FALSE);
+}
+
 void macdlg_about(void) {
 
 	mousemng_setcapture(FALSE);
