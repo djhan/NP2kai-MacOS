@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10000010000000000000001 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A10000010000000000000002 /* Localizable.strings */; };
 		008B2008CF1C312293F5EB16 /* sxsihdd.c in Sources */ = {isa = PBXBuildFile; fileRef = E3CC9385701B1343F7635FCD /* sxsihdd.c */; };
 		0130529BA814D4D3352FF4B7 /* segments.c in Sources */ = {isa = PBXBuildFile; fileRef = 9044B92E65F6585D1DE835CB /* segments.c */; };
 		01466192FB9738C31C2E59C6 /* pic.c in Sources */ = {isa = PBXBuildFile; fileRef = 1FA85A6486BC953E04BBFFD0 /* pic.c */; };
@@ -446,6 +445,7 @@
 		9F8ABF3B0D23727D231A4C96 /* scsicmd.c in Sources */ = {isa = PBXBuildFile; fileRef = 3A51DCEF3CF5083F2B608D26 /* scsicmd.c */; };
 		9FAFECE818B3C80B0BEEB495 /* s_add256M.c in Sources */ = {isa = PBXBuildFile; fileRef = 748F782E38D7DBAF7E7714DD /* s_add256M.c */; };
 		9FE6FEFAAD9347383B0239B4 /* f32_to_f16.c in Sources */ = {isa = PBXBuildFile; fileRef = BA655ACF314754C327B253E7 /* f32_to_f16.c */; };
+		A10000010000000000000001 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A10000010000000000000002 /* Localizable.strings */; };
 		A116245616ECE31274AC2DBD /* hostdrvnt.c in Sources */ = {isa = PBXBuildFile; fileRef = EB84F068DFA2767965F7A951 /* hostdrvnt.c */; };
 		A21A79ADDFA8712F775944C2 /* wab.c in Sources */ = {isa = PBXBuildFile; fileRef = 892D898CDF04DE3AC59332FD /* wab.c */; };
 		A22384B85754D3EBD60EF219 /* ui64_to_f32.c in Sources */ = {isa = PBXBuildFile; fileRef = CAD732851E9327256E078CD1 /* ui64_to_f32.c */; };
@@ -635,6 +635,7 @@
 		EE15781FDDD7E674710DEF37 /* s_normSubnormalF128Sig.c in Sources */ = {isa = PBXBuildFile; fileRef = B6A48B8C9636588A53D4B563 /* s_normSubnormalF128Sig.c */; };
 		EE258C9B09FE83C0FC666F6F /* board26k.c in Sources */ = {isa = PBXBuildFile; fileRef = B4EBAE097BA660FEEC27D690 /* board26k.c */; };
 		EE6E21A3F62CBC7A5295DFF6 /* s_roundPackToF128.c in Sources */ = {isa = PBXBuildFile; fileRef = 2EC940DBFC1775971A99887B /* s_roundPackToF128.c */; };
+		EEB2A96130C54D390019E8A1 /* Nekomimi.icon in Resources */ = {isa = PBXBuildFile; fileRef = EEB2A96030C54D390019E8A1 /* Nekomimi.icon */; };
 		EF1385242BC38EB5BA6B8AFC /* s_commonNaNToF64UI.c in Sources */ = {isa = PBXBuildFile; fileRef = C0A22A7A0A74206106C6FF98 /* s_commonNaNToF64UI.c */; };
 		EF13ED1AA542D1EEC942B8DE /* fmgen_fmgen.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D50E9F30ABE0E3236916E13D /* fmgen_fmgen.cpp */; };
 		EF14B4ECC0CDCC9339E40598 /* s_add128.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B8F8B891C3EDFD439F1055E /* s_add128.c */; };
@@ -1217,6 +1218,11 @@
 		9ED28C0A0BACDCBC57771C70 /* s_shortShiftRightJam64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_shortShiftRightJam64.c; path = i386c/ia32/instructions/fpu/softfloat3/s_shortShiftRightJam64.c; sourceTree = SOURCE_ROOT; };
 		9F9005C7BC6889B9B4A1879D /* i64_to_f128.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = i64_to_f128.c; path = i386c/ia32/instructions/fpu/softfloat3/i64_to_f128.c; sourceTree = SOURCE_ROOT; };
 		A0F6A5EB301A48129DD23486 /* f128_mulAdd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_mulAdd.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_mulAdd.c; sourceTree = SOURCE_ROOT; };
+		A10000010000000000000003 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = sdl/macos/np2kai/en.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		A10000010000000000000004 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = sdl/macos/np2kai/ja.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		A10000010000000000000005 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = sdl/macos/np2kai/ko.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		A10000010000000000000006 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "sdl/macos/np2kai/zh-Hant.lproj/Localizable.strings"; sourceTree = SOURCE_ROOT; };
+		A10000010000000000000007 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "sdl/macos/np2kai/zh-Hans.lproj/Localizable.strings"; sourceTree = SOURCE_ROOT; };
 		A1E641FD785DAE0D1B9D30E2 /* ui64_to_f128M.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ui64_to_f128M.c; path = i386c/ia32/instructions/fpu/softfloat3/ui64_to_f128M.c; sourceTree = SOURCE_ROOT; };
 		A21CA84A49BB9FD1CEFCE37F /* makegrph.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = makegrph.c; path = vram/makegrph.c; sourceTree = SOURCE_ROOT; };
 		A2F63A9F31EBBA01C6B33FC1 /* s_shiftRightJam128.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_shiftRightJam128.c; path = i386c/ia32/instructions/fpu/softfloat3/s_shiftRightJam128.c; sourceTree = SOURCE_ROOT; };
@@ -1406,6 +1412,7 @@
 		ED140CA082D11565E83C6E7F /* crtc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = crtc.c; path = io/crtc.c; sourceTree = SOURCE_ROOT; };
 		EDFA4C26D74FFF860AD25565 /* oplgeng.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = oplgeng.c; path = sound/oplgeng.c; sourceTree = SOURCE_ROOT; };
 		EE064418598576EC8CD94495 /* cbusbridge.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cbusbridge.c; path = io/pci/cbusbridge.c; sourceTree = SOURCE_ROOT; };
+		EEB2A96030C54D390019E8A1 /* Nekomimi.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = Nekomimi.icon; sourceTree = "<group>"; };
 		EECBA8F93689B43081E11EC3 /* extF80_le_quiet.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_le_quiet.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_le_quiet.c; sourceTree = SOURCE_ROOT; };
 		EF186A842C68C9822344D2BE /* f32_rem.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_rem.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_rem.c; sourceTree = SOURCE_ROOT; };
 		EF378B975021E9168B4B24B3 /* ui32_to_f128.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ui32_to_f128.c; path = i386c/ia32/instructions/fpu/softfloat3/ui32_to_f128.c; sourceTree = SOURCE_ROOT; };
@@ -1468,11 +1475,6 @@
 		FEF46AAFA53668BA2CC9AF7D /* macfilesel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = macfilesel.m; path = sdl/macos/np2kai/macfilesel.m; sourceTree = SOURCE_ROOT; };
 		FF0748179825DB4478C8C40C /* i64_to_extF80.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = i64_to_extF80.c; path = i386c/ia32/instructions/fpu/softfloat3/i64_to_extF80.c; sourceTree = SOURCE_ROOT; };
 		FF7E8455DA756D01BB9FB469 /* milstr.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = milstr.c; path = common/milstr.c; sourceTree = SOURCE_ROOT; };
-		A10000010000000000000003 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = sdl/macos/np2kai/en.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
-		A10000010000000000000004 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = sdl/macos/np2kai/ja.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
-		A10000010000000000000005 /* ko */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ko; path = sdl/macos/np2kai/ko.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
-		A10000010000000000000006 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "sdl/macos/np2kai/zh-Hant.lproj/Localizable.strings"; sourceTree = SOURCE_ROOT; };
-		A10000010000000000000007 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "sdl/macos/np2kai/zh-Hans.lproj/Localizable.strings"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -2165,6 +2167,7 @@
 				463F097E777C2FD2A13427BD /* OpenEmuShaders */,
 				F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */,
 				0B03332A480319ACB36EF24D /* Frameworks */,
+				EEB2A96030C54D390019E8A1 /* Nekomimi.icon */,
 				8C1969BC5989E871C77EB3CC /* Products */,
 			);
 			sourceTree = "<group>";
@@ -2719,6 +2722,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				52D79A7D1942186467581C22 /* np2.icns in Resources */,
+				EEB2A96130C54D390019E8A1 /* Nekomimi.icon in Resources */,
 				09C112D293D71A7F23E2C540 /* shaders in Resources */,
 				A10000010000000000000001 /* Localizable.strings in Resources */,
 			);
@@ -3480,6 +3484,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Nekomimi;
 				CODE_SIGN_IDENTITY = "-";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
@@ -3692,6 +3697,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = Nekomimi;
 				CODE_SIGN_IDENTITY = "-";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
