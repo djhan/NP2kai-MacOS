@@ -785,10 +785,10 @@
 
 /* Begin PBXFileReference section */
 		006272BEA2ABCDDF29FEDA76 /* paging.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = paging.c; path = i386c/ia32/paging.c; sourceTree = SOURCE_ROOT; };
-		00CEEFD8819F13AB9D52F2C9 /* ShaderPassCompiler+Reflection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ShaderPassCompiler+Reflection.swift"; path = "../OpenEmu-Shaders/Source/ShaderPassCompiler+Reflection.swift"; sourceTree = SOURCE_ROOT; };
+		00CEEFD8819F13AB9D52F2C9 /* ShaderPassCompiler+Reflection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ShaderPassCompiler+Reflection.swift"; path = "third_party/OpenEmu-Shaders/Source/ShaderPassCompiler+Reflection.swift"; sourceTree = SOURCE_ROOT; };
 		015FDCC0B4267952F3FFE872 /* hostdrvwincompat.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = hostdrvwincompat.c; path = generic/hostdrvwincompat.c; sourceTree = SOURCE_ROOT; };
 		01940B7303CC79E350B9542B /* f128M_to_i64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_to_i64.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_to_i64.c; sourceTree = SOURCE_ROOT; };
-		01FD20122A6C06D9A8492979 /* Screenshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Screenshot.swift; path = "../OpenEmu-Shaders/Source/Screenshot.swift"; sourceTree = SOURCE_ROOT; };
+		01FD20122A6C06D9A8492979 /* Screenshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Screenshot.swift; path = "third_party/OpenEmu-Shaders/Source/Screenshot.swift"; sourceTree = SOURCE_ROOT; };
 		0207659AFEF8A91263CB3F3E /* sxsihdd_nvl.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = sxsihdd_nvl.c; path = fdd/sxsihdd_nvl.c; sourceTree = SOURCE_ROOT; };
 		023A7F48964D088084DE5E43 /* psggenc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = psggenc.c; path = sound/psggenc.c; sourceTree = SOURCE_ROOT; };
 		024A799EBA2A073A8E856F44 /* extF80_to_ui64_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_to_ui64_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_to_ui64_r_minMag.c; sourceTree = SOURCE_ROOT; };
@@ -811,12 +811,12 @@
 		0A9DF3F6F4B2F4C23952E1D7 /* s_subMagsF64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_subMagsF64.c; path = i386c/ia32/instructions/fpu/softfloat3/s_subMagsF64.c; sourceTree = SOURCE_ROOT; };
 		0AF0BBA455B4BD684729418E /* s_mul64To128.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_mul64To128.c; path = i386c/ia32/instructions/fpu/softfloat3/s_mul64To128.c; sourceTree = SOURCE_ROOT; };
 		0B050BC748828F2396294FC8 /* extF80_to_ui32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_to_ui32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_to_ui32_r_minMag.c; sourceTree = SOURCE_ROOT; };
-		0B3758D72EE9E79725781ECB /* CompilerEnums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CompilerEnums.swift; path = "../OpenEmu-Shaders/Source/CompilerEnums.swift"; sourceTree = SOURCE_ROOT; };
+		0B3758D72EE9E79725781ECB /* CompilerEnums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CompilerEnums.swift; path = "third_party/OpenEmu-Shaders/Source/CompilerEnums.swift"; sourceTree = SOURCE_ROOT; };
 		0B85BEB5C3AC91F5020F074C /* extF80M_to_ui64_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80M_to_ui64_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80M_to_ui64_r_minMag.c; sourceTree = SOURCE_ROOT; };
 		0BB5A53357DE6E79642BAA36 /* unasm.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = unasm.c; path = generic/unasm.c; sourceTree = SOURCE_ROOT; };
 		0BCB07570D35F9860BD7C6EE /* f128M_to_ui32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_to_ui32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_to_ui32_r_minMag.c; sourceTree = SOURCE_ROOT; };
 		0BE46C5DCDBAC95260CE1CF3 /* ui32_to_extF80M.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ui32_to_extF80M.c; path = i386c/ia32/instructions/fpu/softfloat3/ui32_to_extF80M.c; sourceTree = SOURCE_ROOT; };
-		0C11A6594AA46BF575CC16A1 /* FilterChain+Shader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FilterChain+Shader.swift"; path = "../OpenEmu-Shaders/Source/FilterChain+Shader.swift"; sourceTree = SOURCE_ROOT; };
+		0C11A6594AA46BF575CC16A1 /* FilterChain+Shader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FilterChain+Shader.swift"; path = "third_party/OpenEmu-Shaders/Source/FilterChain+Shader.swift"; sourceTree = SOURCE_ROOT; };
 		0C497E3BADD2D6FC130DB623 /* sxsibios.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = sxsibios.c; path = bios/sxsibios.c; sourceTree = SOURCE_ROOT; };
 		0C5244C8E16C4A4AAEC0F515 /* gcircle.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = gcircle.c; path = lio/gcircle.c; sourceTree = SOURCE_ROOT; };
 		0CC1B996131F553879F18186 /* dipswbmp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = dipswbmp.c; path = generic/dipswbmp.c; sourceTree = SOURCE_ROOT; };
@@ -836,7 +836,7 @@
 		11BCC5D5B71D35877C9D4122 /* fontpc88.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fontpc88.c; path = font/fontpc88.c; sourceTree = SOURCE_ROOT; };
 		1344B38B721972677643B30F /* calendar.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = calendar.c; sourceTree = SOURCE_ROOT; };
 		13F9C07BB6526E1743975D20 /* cirrus_vga.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cirrus_vga.c; path = wab/cirrus_vga.c; sourceTree = SOURCE_ROOT; };
-		14079BB0F12D3DCFE745F74D /* ShaderParameter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderParameter.swift; path = "../OpenEmu-Shaders/Source/ShaderParameter.swift"; sourceTree = SOURCE_ROOT; };
+		14079BB0F12D3DCFE745F74D /* ShaderParameter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderParameter.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderParameter.swift"; sourceTree = SOURCE_ROOT; };
 		141C4B7B5EF27A697C2373B2 /* s_propagateNaNF16UI.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_propagateNaNF16UI.c; path = i386c/ia32/instructions/fpu/softfloat3/s_propagateNaNF16UI.c; sourceTree = SOURCE_ROOT; };
 		1420F4E312D89A3D263B5A03 /* cpumem.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cpumem.c; path = i386c/cpumem.c; sourceTree = SOURCE_ROOT; };
 		1467F157903C3E648227D88A /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
@@ -861,7 +861,7 @@
 		1AE902A20D527AE97D1F2793 /* fdd_vfdd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fdd_vfdd.c; path = diskimage/fd/fdd_vfdd.c; sourceTree = SOURCE_ROOT; };
 		1B4A19EA5246C7F7844DCCB1 /* fpu.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fpu.c; path = i386c/ia32/instructions/fpu.c; sourceTree = SOURCE_ROOT; };
 		1BF026D2385F074E75ABEBA5 /* f16_to_extF80M.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_to_extF80M.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_to_extF80M.c; sourceTree = SOURCE_ROOT; };
-		1C5D766992C26E2F320009FE /* Logging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Logging.swift; path = "../OpenEmu-Shaders/Source/Logging.swift"; sourceTree = SOURCE_ROOT; };
+		1C5D766992C26E2F320009FE /* Logging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Logging.swift; path = "third_party/OpenEmu-Shaders/Source/Logging.swift"; sourceTree = SOURCE_ROOT; };
 		1C5F3B3D95DC93E80926306A /* s_roundPackToF16.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_roundPackToF16.c; path = i386c/ia32/instructions/fpu/softfloat3/s_roundPackToF16.c; sourceTree = SOURCE_ROOT; };
 		1C68EE664B46A0FCC7F402A7 /* f128_to_extF80.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_to_extF80.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_to_extF80.c; sourceTree = SOURCE_ROOT; };
 		1C8FD4A0BDB9029AD2CA227C /* f128_eq_signaling.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_eq_signaling.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_eq_signaling.c; sourceTree = SOURCE_ROOT; };
@@ -937,7 +937,7 @@
 		39E612ED1D38C8A6A519E853 /* bios1f.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = bios1f.c; path = bios/bios1f.c; sourceTree = SOURCE_ROOT; };
 		3A51DCEF3CF5083F2B608D26 /* scsicmd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = scsicmd.c; path = cbus/scsicmd.c; sourceTree = SOURCE_ROOT; };
 		3AD4E763F52BDC0F31FD912E /* f64_to_f128M.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f64_to_f128M.c; path = i386c/ia32/instructions/fpu/softfloat3/f64_to_f128M.c; sourceTree = SOURCE_ROOT; };
-		3B047C60CC3CA7D46531B617 /* ShaderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderModel.swift; path = "../OpenEmu-Shaders/Source/ShaderModel.swift"; sourceTree = SOURCE_ROOT; };
+		3B047C60CC3CA7D46531B617 /* ShaderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderModel.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderModel.swift"; sourceTree = SOURCE_ROOT; };
 		3B26B47C739DE5B1B29048F7 /* cdd_iso.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cdd_iso.c; path = diskimage/cd/cdd_iso.c; sourceTree = SOURCE_ROOT; };
 		3B4E41A8529FA7361BD92329 /* macscrdlg.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = macscrdlg.h; path = sdl/macos/np2kai/macscrdlg.h; sourceTree = SOURCE_ROOT; };
 		3B5F78C90811266DE356BA80 /* s_eq128.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_eq128.c; path = i386c/ia32/instructions/fpu/softfloat3/s_eq128.c; sourceTree = SOURCE_ROOT; };
@@ -964,7 +964,7 @@
 		442DF7D6369A5CFFB3D50A22 /* f16_to_i32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_to_i32.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_to_i32.c; sourceTree = SOURCE_ROOT; };
 		447F37F628AADBBC926786F5 /* s_roundToUI64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_roundToUI64.c; path = i386c/ia32/instructions/fpu/softfloat3/s_roundToUI64.c; sourceTree = SOURCE_ROOT; };
 		44EE308B8F092419F944974E /* utf8ucs4.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = utf8ucs4.c; path = codecnv/utf8ucs4.c; sourceTree = SOURCE_ROOT; };
-		44EF0D04A882CD6232A90943 /* ShaderPassCompiler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderPassCompiler.swift; path = "../OpenEmu-Shaders/Source/ShaderPassCompiler.swift"; sourceTree = SOURCE_ROOT; };
+		44EF0D04A882CD6232A90943 /* ShaderPassCompiler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderPassCompiler.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderPassCompiler.swift"; sourceTree = SOURCE_ROOT; };
 		457C8F807297AF0565238FF7 /* fontmng.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fontmng.c; path = sdl/fontmng.c; sourceTree = SOURCE_ROOT; };
 		45AD930973C62EDEE09ED3F0 /* s_approxRecip32_1.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_approxRecip32_1.c; path = i386c/ia32/instructions/fpu/softfloat3/s_approxRecip32_1.c; sourceTree = SOURCE_ROOT; };
 		4617022F291CA279F93C85CC /* bios12.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = bios12.c; path = bios/bios12.c; sourceTree = SOURCE_ROOT; };
@@ -991,7 +991,7 @@
 		4DAD1072D52D6D2441B43900 /* f128M_to_ui64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_to_ui64.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_to_ui64.c; sourceTree = SOURCE_ROOT; };
 		4E5994BF4CF1BD17642DBD50 /* gdc_pset.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = gdc_pset.c; path = io/gdc_pset.c; sourceTree = SOURCE_ROOT; };
 		4E6945F30175373A6C34A90E /* lio.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = lio.c; path = lio/lio.c; sourceTree = SOURCE_ROOT; };
-		4F26FA37717531E2B823B8E7 /* String+Version.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "String+Version.swift"; path = "../OpenEmu-Shaders/Source/String+Version.swift"; sourceTree = SOURCE_ROOT; };
+		4F26FA37717531E2B823B8E7 /* String+Version.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "String+Version.swift"; path = "third_party/OpenEmu-Shaders/Source/String+Version.swift"; sourceTree = SOURCE_ROOT; };
 		4F9333BAC4FDCC8130DD8879 /* f32_to_i64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_i64.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_i64.c; sourceTree = SOURCE_ROOT; };
 		4FBEC033011B888BF3F56E95 /* f128_div.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_div.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_div.c; sourceTree = SOURCE_ROOT; };
 		4FE10F570ECBDB0BF2983AA2 /* extF80_to_i32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_to_i32.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_to_i32.c; sourceTree = SOURCE_ROOT; };
@@ -999,7 +999,7 @@
 		50144AB100AC5A89E8E6F00C /* f32_to_f128M.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_f128M.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_f128M.c; sourceTree = SOURCE_ROOT; };
 		504C5DEFE36274562A221844 /* f32_to_i32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_i32.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_i32.c; sourceTree = SOURCE_ROOT; };
 		50D64BB57AB7E7E6A2439E25 /* extF80_to_i64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_to_i64.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_to_i64.c; sourceTree = SOURCE_ROOT; };
-		51FDB6A8CADDDCC511249285 /* ShaderPassBindings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderPassBindings.swift; path = "../OpenEmu-Shaders/Source/ShaderPassBindings.swift"; sourceTree = SOURCE_ROOT; };
+		51FDB6A8CADDDCC511249285 /* ShaderPassBindings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderPassBindings.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderPassBindings.swift"; sourceTree = SOURCE_ROOT; };
 		5208B937B015C3A8A3413D07 /* tcswap16.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = tcswap16.c; path = codecnv/tcswap16.c; sourceTree = SOURCE_ROOT; };
 		534C3C828265ED1F8EFD59FB /* s_f64UIToCommonNaN.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_f64UIToCommonNaN.c; path = i386c/ia32/instructions/fpu/softfloat3/s_f64UIToCommonNaN.c; sourceTree = SOURCE_ROOT; };
 		534DB6205F7136EA4CD93BED /* fpemul_softfloat3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = fpemul_softfloat3.cpp; path = i386c/ia32/instructions/fpu/fpemul_softfloat3.cpp; sourceTree = SOURCE_ROOT; };
@@ -1118,7 +1118,7 @@
 		7E8A14418B6F346C1800D2A4 /* gline.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = gline.c; path = lio/gline.c; sourceTree = SOURCE_ROOT; };
 		7EB5806F91BB587B6E59C3EF /* psggeng.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = psggeng.c; path = sound/psggeng.c; sourceTree = SOURCE_ROOT; };
 		7EC67D12793EA57613A706F9 /* s_roundToI16.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_roundToI16.c; path = i386c/ia32/instructions/fpu/softfloat3/s_roundToI16.c; sourceTree = SOURCE_ROOT; };
-		7ED013C18CA84EA94AECF864 /* OpenEmuShaders.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OpenEmuShaders.h; path = "../OpenEmu-Shaders/OpenEmuShaders/OpenEmuShaders.h"; sourceTree = SOURCE_ROOT; };
+		7ED013C18CA84EA94AECF864 /* OpenEmuShaders.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OpenEmuShaders.h; path = "third_party/OpenEmu-Shaders/OpenEmuShaders/OpenEmuShaders.h"; sourceTree = SOURCE_ROOT; };
 		7F1070A5FC2CD82C2385C44D /* sdraw.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = sdraw.c; path = vram/sdraw.c; sourceTree = SOURCE_ROOT; };
 		7F664BB91CEA244D1412F12C /* fontfm7.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fontfm7.c; path = font/fontfm7.c; sourceTree = SOURCE_ROOT; };
 		7F9955DB1DCFF6E21484DC0C /* s_mul64ByShifted32To128.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_mul64ByShifted32To128.c; path = i386c/ia32/instructions/fpu/softfloat3/s_mul64ByShifted32To128.c; sourceTree = SOURCE_ROOT; };
@@ -1131,7 +1131,7 @@
 		822395F45F5E06294ABB1C22 /* cdd_mds.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cdd_mds.c; path = diskimage/cd/cdd_mds.c; sourceTree = SOURCE_ROOT; };
 		823F0F0828A8DF7B3A9C9180 /* f16_add.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_add.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_add.c; sourceTree = SOURCE_ROOT; };
 		8280425F0A2862476E3EA756 /* bios0c.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = bios0c.c; path = bios/bios0c.c; sourceTree = SOURCE_ROOT; };
-		82B81B59C5BB59552AB1E94E /* SourceParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SourceParser.swift; path = "../OpenEmu-Shaders/Source/SourceParser.swift"; sourceTree = SOURCE_ROOT; };
+		82B81B59C5BB59552AB1E94E /* SourceParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SourceParser.swift; path = "third_party/OpenEmu-Shaders/Source/SourceParser.swift"; sourceTree = SOURCE_ROOT; };
 		82D3AE9C7C5E8F7DF3C242EA /* macshader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = macshader.h; path = sdl/macos/np2kai/macshader.h; sourceTree = SOURCE_ROOT; };
 		83045193F212715383979442 /* debugsnapshot.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = debugsnapshot.c; sourceTree = SOURCE_ROOT; };
 		838ECCFEA38FA95FFC4885CA /* ucs4utf8.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ucs4utf8.c; path = codecnv/ucs4utf8.c; sourceTree = SOURCE_ROOT; };
@@ -1151,14 +1151,14 @@
 		870C1CB88C605A71EDDB5F7C /* ui64_to_f64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ui64_to_f64.c; path = i386c/ia32/instructions/fpu/softfloat3/ui64_to_f64.c; sourceTree = SOURCE_ROOT; };
 		87A3D6DBAA5C3F883E905A40 /* scrnsave.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = scrnsave.c; path = vram/scrnsave.c; sourceTree = SOURCE_ROOT; };
 		87C4D9E5BFED3963E60AAC8F /* ymzadpcmg.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ymzadpcmg.c; path = sound/ymzadpcmg.c; sourceTree = SOURCE_ROOT; };
-		881233F8702B5BB711A2AB7F /* CompiledShader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CompiledShader.swift; path = "../OpenEmu-Shaders/Source/CompiledShader.swift"; sourceTree = SOURCE_ROOT; };
+		881233F8702B5BB711A2AB7F /* CompiledShader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CompiledShader.swift; path = "third_party/OpenEmu-Shaders/Source/CompiledShader.swift"; sourceTree = SOURCE_ROOT; };
 		881F8C96ED266AC92C8CAA2D /* f32_eq_signaling.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_eq_signaling.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_eq_signaling.c; sourceTree = SOURCE_ROOT; };
 		88F9083241CB9A91D80D40F2 /* cdd_cue.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cdd_cue.c; path = diskimage/cd/cdd_cue.c; sourceTree = SOURCE_ROOT; };
 		88FC9555A67F5425ADCB4CDC /* task.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = task.c; path = i386c/ia32/task.c; sourceTree = SOURCE_ROOT; };
 		892D898CDF04DE3AC59332FD /* wab.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = wab.c; path = wab/wab.c; sourceTree = SOURCE_ROOT; };
 		89770EEF8746E60F40B85CF5 /* extF80M_lt_quiet.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80M_lt_quiet.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80M_lt_quiet.c; sourceTree = SOURCE_ROOT; };
 		898B5DB37E3D40B50D7E9655 /* s_commonNaNToF16UI.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_commonNaNToF16UI.c; path = i386c/ia32/instructions/fpu/softfloat3/s_commonNaNToF16UI.c; sourceTree = SOURCE_ROOT; };
-		89EC4D3818CA4EC775566111 /* ShaderCompilerOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderCompilerOptions.swift; path = "../OpenEmu-Shaders/Source/ShaderCompilerOptions.swift"; sourceTree = SOURCE_ROOT; };
+		89EC4D3818CA4EC775566111 /* ShaderCompilerOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderCompilerOptions.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderCompilerOptions.swift"; sourceTree = SOURCE_ROOT; };
 		89EDF692AD890AC9B02BFD03 /* f64_rem.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f64_rem.c; path = i386c/ia32/instructions/fpu/softfloat3/f64_rem.c; sourceTree = SOURCE_ROOT; };
 		8A47F20BC07FEA8FEA5FA48E /* f32_to_ui32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_ui32.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_ui32.c; sourceTree = SOURCE_ROOT; };
 		8A80B393878BF2DC4A263937 /* fdd320.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fdd320.c; path = io/fdd320.c; sourceTree = SOURCE_ROOT; };
@@ -1170,7 +1170,7 @@
 		8CEFBF8932990074612F28DE /* s_propagateNaNExtF80UI.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_propagateNaNExtF80UI.c; path = i386c/ia32/instructions/fpu/softfloat3/s_propagateNaNExtF80UI.c; sourceTree = SOURCE_ROOT; };
 		8D1211DD94B43B90B0A32EE3 /* f64_to_extF80.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f64_to_extF80.c; path = i386c/ia32/instructions/fpu/softfloat3/f64_to_extF80.c; sourceTree = SOURCE_ROOT; };
 		8D17FB29A5F2E650260FBCDC /* f32_sqrt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_sqrt.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_sqrt.c; sourceTree = SOURCE_ROOT; };
-		8D63C8AE57868BC31F6C3B7F /* ShaderPassSemantics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderPassSemantics.swift; path = "../OpenEmu-Shaders/Source/ShaderPassSemantics.swift"; sourceTree = SOURCE_ROOT; };
+		8D63C8AE57868BC31F6C3B7F /* ShaderPassSemantics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderPassSemantics.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderPassSemantics.swift"; sourceTree = SOURCE_ROOT; };
 		8D6598EF3E05F8427904842E /* extF80_to_f32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_to_f32.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_to_f32.c; sourceTree = SOURCE_ROOT; };
 		8D6CE9994C5FF83FB1C1256D /* fdd_bkdsk.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fdd_bkdsk.c; path = diskimage/fd/fdd_bkdsk.c; sourceTree = SOURCE_ROOT; };
 		8DCAC05815D28C19B03EDBE3 /* f32_to_i64_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_i64_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_i64_r_minMag.c; sourceTree = SOURCE_ROOT; };
@@ -1186,7 +1186,7 @@
 		910DD2E89671A13A85EAE9D4 /* extF80M_to_i64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80M_to_i64.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80M_to_i64.c; sourceTree = SOURCE_ROOT; };
 		9111CFC171206D5668F52139 /* textfile.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = textfile.c; path = common/textfile.c; sourceTree = SOURCE_ROOT; };
 		91883F53D999E320B87FCEAD /* disasm.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = disasm.c; path = i386c/ia32/disasm.c; sourceTree = SOURCE_ROOT; };
-		91B14068126F8DDCF7211DE2 /* SlangCompiler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SlangCompiler.swift; path = "../OpenEmu-Shaders/Source/SlangCompiler.swift"; sourceTree = SOURCE_ROOT; };
+		91B14068126F8DDCF7211DE2 /* SlangCompiler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SlangCompiler.swift; path = "third_party/OpenEmu-Shaders/Source/SlangCompiler.swift"; sourceTree = SOURCE_ROOT; };
 		9225E9DA8BFCD5585D93C238 /* ucs2sjis.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ucs2sjis.c; path = codecnv/ucs2sjis.c; sourceTree = SOURCE_ROOT; };
 		924E7E935F55047A6DD69B3C /* fontdata.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fontdata.c; path = font/fontdata.c; sourceTree = SOURCE_ROOT; };
 		92A08199A0C81C270BA4C5FE /* cpu_io.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cpu_io.c; path = i386c/ia32/cpu_io.c; sourceTree = SOURCE_ROOT; };
@@ -1198,7 +1198,7 @@
 		943B76A5E78BA16F40D81707 /* debugsub386.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = debugsub386.c; sourceTree = SOURCE_ROOT; };
 		947F59AF4DF7D30BA6089919 /* fmgen_opna.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = fmgen_opna.cpp; path = sound/fmgen/fmgen_opna.cpp; sourceTree = SOURCE_ROOT; };
 		94A326147D47B2E335B70DC1 /* f32_to_f128.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_f128.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_f128.c; sourceTree = SOURCE_ROOT; };
-		94D5C5DAAB35AAA5971F6A28 /* Matrix.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Matrix.swift; path = "../OpenEmu-Shaders/Source/Matrix.swift"; sourceTree = SOURCE_ROOT; };
+		94D5C5DAAB35AAA5971F6A28 /* Matrix.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Matrix.swift; path = "third_party/OpenEmu-Shaders/Source/Matrix.swift"; sourceTree = SOURCE_ROOT; };
 		962003B47ACA197A4AAE4A0B /* getogg.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = getogg.c; path = sound/getsnd/getogg.c; sourceTree = SOURCE_ROOT; };
 		96F585AE8EBAE1D9A44118DA /* tgui9680.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = tgui9680.c; path = wab/tgui9680.c; sourceTree = SOURCE_ROOT; };
 		9707D164C68914A423BF484B /* cddfile.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cddfile.c; path = diskimage/cddfile.c; sourceTree = SOURCE_ROOT; };
@@ -1233,7 +1233,7 @@
 		A466F202E0DCB3F199935618 /* nevent.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = nevent.c; sourceTree = SOURCE_ROOT; };
 		A4BA9A22125E29F758A2BED7 /* macprefs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = macprefs.h; path = sdl/macos/np2kai/macprefs.h; sourceTree = SOURCE_ROOT; };
 		A503236C8837A6237D98FA81 /* dipsw.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = dipsw.c; path = io/dipsw.c; sourceTree = SOURCE_ROOT; };
-		A6181C6B14193CC49C84664E /* CompiledShaderContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CompiledShaderContainer.swift; path = "../OpenEmu-Shaders/Source/CompiledShaderContainer.swift"; sourceTree = SOURCE_ROOT; };
+		A6181C6B14193CC49C84664E /* CompiledShaderContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CompiledShaderContainer.swift; path = "third_party/OpenEmu-Shaders/Source/CompiledShaderContainer.swift"; sourceTree = SOURCE_ROOT; };
 		A6F0931FA619FB89AD042391 /* s_roundPackToF64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_roundPackToF64.c; path = i386c/ia32/instructions/fpu/softfloat3/s_roundPackToF64.c; sourceTree = SOURCE_ROOT; };
 		A795857955F3B1FD9724A661 /* string_inst.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = string_inst.c; path = i386c/ia32/instructions/string_inst.c; sourceTree = SOURCE_ROOT; };
 		A7C6C743AFAD74E9FB9DFC57 /* fmgen_fmgwrap.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = fmgen_fmgwrap.cpp; path = sound/fmgen/fmgen_fmgwrap.cpp; sourceTree = SOURCE_ROOT; };
@@ -1248,7 +1248,7 @@
 		AA91EED5B0FDD51E4727B135 /* sjisucs2.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = sjisucs2.c; path = codecnv/sjisucs2.c; sourceTree = SOURCE_ROOT; };
 		AAD72FA759E38A1DB88B059C /* s_shiftRightJam256M.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_shiftRightJam256M.c; path = i386c/ia32/instructions/fpu/softfloat3/s_shiftRightJam256M.c; sourceTree = SOURCE_ROOT; };
 		AB09B10F72716BAB99E49A7A /* f64_to_ui32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f64_to_ui32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f64_to_ui32_r_minMag.c; sourceTree = SOURCE_ROOT; };
-		ABAC3A5CD4115C7B50EA99B0 /* Converters.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; name = Converters.metal; path = "../OpenEmu-Shaders/Source/Converters.metal"; sourceTree = SOURCE_ROOT; };
+		ABAC3A5CD4115C7B50EA99B0 /* Converters.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; name = Converters.metal; path = "third_party/OpenEmu-Shaders/Source/Converters.metal"; sourceTree = SOURCE_ROOT; };
 		ABF4A5E2480545844351F518 /* CoreMIDI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMIDI.framework; path = System/Library/Frameworks/CoreMIDI.framework; sourceTree = SDKROOT; };
 		ACFC426EDAFDB3FD45DCC41C /* extF80_le.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_le.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_le.c; sourceTree = SOURCE_ROOT; };
 		AD8D578D24DA7217770758C9 /* opngenc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = opngenc.c; path = sound/opngenc.c; sourceTree = SOURCE_ROOT; };
@@ -1286,7 +1286,7 @@
 		B8D87CCBCA2E75B53B1A5B9C /* f64_isSignalingNaN.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f64_isSignalingNaN.c; path = i386c/ia32/instructions/fpu/softfloat3/f64_isSignalingNaN.c; sourceTree = SOURCE_ROOT; };
 		B8EF26C57A6F7DF482F1C631 /* ymfm_pcm.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = ymfm_pcm.cpp; path = sound/mamebsd/ymfm_pcm.cpp; sourceTree = SOURCE_ROOT; };
 		B933061208EFC347698C4243 /* f128_to_i64_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_to_i64_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_to_i64_r_minMag.c; sourceTree = SOURCE_ROOT; };
-		BA3A598F8DE65E1AE4BE8F75 /* MTLPixelConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MTLPixelConverter.swift; path = "../OpenEmu-Shaders/Source/MTLPixelConverter.swift"; sourceTree = SOURCE_ROOT; };
+		BA3A598F8DE65E1AE4BE8F75 /* MTLPixelConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MTLPixelConverter.swift; path = "third_party/OpenEmu-Shaders/Source/MTLPixelConverter.swift"; sourceTree = SOURCE_ROOT; };
 		BA655ACF314754C327B253E7 /* f32_to_f16.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_f16.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_f16.c; sourceTree = SOURCE_ROOT; };
 		BA9E19DABA14FA2A521C591F /* macmidi.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = macmidi.m; path = sdl/macos/np2kai/macmidi.m; sourceTree = SOURCE_ROOT; };
 		BB68BB92C483FB29FB6D1B17 /* ymfm_opn.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = ymfm_opn.cpp; path = sound/mamebsd/ymfm_opn.cpp; sourceTree = SOURCE_ROOT; };
@@ -1300,7 +1300,7 @@
 		BE684E093AF6C21C67645ABC /* macpaddlg.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = macpaddlg.m; path = sdl/macos/np2kai/macpaddlg.m; sourceTree = SOURCE_ROOT; };
 		BF9BE7B096299878B6F0578A /* f128M_to_i64_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_to_i64_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_to_i64_r_minMag.c; sourceTree = SOURCE_ROOT; };
 		BFA60898C46AD363A640D5CE /* s_approxRecipSqrt_1Ks.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_approxRecipSqrt_1Ks.c; path = i386c/ia32/instructions/fpu/softfloat3/s_approxRecipSqrt_1Ks.c; sourceTree = SOURCE_ROOT; };
-		BFBA16B9293E6017A3FAEA32 /* FileCompiledShaderContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FileCompiledShaderContainer.swift; path = "../OpenEmu-Shaders/Source/FileCompiledShaderContainer.swift"; sourceTree = SOURCE_ROOT; };
+		BFBA16B9293E6017A3FAEA32 /* FileCompiledShaderContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FileCompiledShaderContainer.swift; path = "third_party/OpenEmu-Shaders/Source/FileCompiledShaderContainer.swift"; sourceTree = SOURCE_ROOT; };
 		C03D8C66664F93F6B362B5F6 /* extF80M_add.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80M_add.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80M_add.c; sourceTree = SOURCE_ROOT; };
 		C0A22A7A0A74206106C6FF98 /* s_commonNaNToF64UI.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_commonNaNToF64UI.c; path = i386c/ia32/instructions/fpu/softfloat3/s_commonNaNToF64UI.c; sourceTree = SOURCE_ROOT; };
 		C0B7A7171ABA34E320B4AAB7 /* f16_eq.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_eq.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_eq.c; sourceTree = SOURCE_ROOT; };
@@ -1313,15 +1313,15 @@
 		C3C395339B4C49CFCFC8FA76 /* extF80M_lt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80M_lt.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80M_lt.c; sourceTree = SOURCE_ROOT; };
 		C43764999425AD2A2904FB5A /* np2sysp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = np2sysp.c; path = io/np2sysp.c; sourceTree = SOURCE_ROOT; };
 		C45AD9B3118E34AC0FB040EA /* f128_to_i32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_to_i32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_to_i32_r_minMag.c; sourceTree = SOURCE_ROOT; };
-		C48F1EB23E6DA023C5CF30FF /* ShaderReflection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderReflection.swift; path = "../OpenEmu-Shaders/Source/ShaderReflection.swift"; sourceTree = SOURCE_ROOT; };
-		C58F506369FB63602E97B5C0 /* Scanner+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Scanner+Extensions.swift"; path = "../OpenEmu-Shaders/Source/Scanner+Extensions.swift"; sourceTree = SOURCE_ROOT; };
+		C48F1EB23E6DA023C5CF30FF /* ShaderReflection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderReflection.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderReflection.swift"; sourceTree = SOURCE_ROOT; };
+		C58F506369FB63602E97B5C0 /* Scanner+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Scanner+Extensions.swift"; path = "third_party/OpenEmu-Shaders/Source/Scanner+Extensions.swift"; sourceTree = SOURCE_ROOT; };
 		C62AD55133C91501F3A04922 /* adpcmg.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = adpcmg.c; path = sound/adpcmg.c; sourceTree = SOURCE_ROOT; };
 		C6EA580CF9E4C55D8157874E /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = sdl/macos/np2kai/main.m; sourceTree = SOURCE_ROOT; };
 		C7057C86FA5DD5B1F99E76FC /* fpemul_dosbox.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fpemul_dosbox.c; path = i386c/ia32/instructions/fpu/fpemul_dosbox.c; sourceTree = SOURCE_ROOT; };
 		C70D461F3337B394D5A0CB25 /* f128_roundToInt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_roundToInt.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_roundToInt.c; sourceTree = SOURCE_ROOT; };
 		C72B29EF3E4B5E9F86B30B06 /* strres.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = strres.c; path = common/strres.c; sourceTree = SOURCE_ROOT; };
 		C73B70E66C44879DAD55FD5F /* softfloat_state.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = softfloat_state.c; path = i386c/ia32/instructions/fpu/softfloat3/softfloat_state.c; sourceTree = SOURCE_ROOT; };
-		C9222C9C912475F9E8974CC8 /* FilterChain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FilterChain.swift; path = "../OpenEmu-Shaders/Source/FilterChain.swift"; sourceTree = SOURCE_ROOT; };
+		C9222C9C912475F9E8974CC8 /* FilterChain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FilterChain.swift; path = "third_party/OpenEmu-Shaders/Source/FilterChain.swift"; sourceTree = SOURCE_ROOT; };
 		C9C0090AE46B25C7C7D09214 /* s_propagateNaNF64UI.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_propagateNaNF64UI.c; path = i386c/ia32/instructions/fpu/softfloat3/s_propagateNaNF64UI.c; sourceTree = SOURCE_ROOT; };
 		C9C2372E9E7721980484AD73 /* s_countLeadingZeros16.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_countLeadingZeros16.c; path = i386c/ia32/instructions/fpu/softfloat3/s_countLeadingZeros16.c; sourceTree = SOURCE_ROOT; };
 		CAD732851E9327256E078CD1 /* ui64_to_f32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ui64_to_f32.c; path = i386c/ia32/instructions/fpu/softfloat3/ui64_to_f32.c; sourceTree = SOURCE_ROOT; };
@@ -1335,7 +1335,7 @@
 		CEA21BCB9741AEC61DED93DE /* f16_sqrt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_sqrt.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_sqrt.c; sourceTree = SOURCE_ROOT; };
 		CF09BB6D4DA8A3ABEDF6CD63 /* s_countLeadingZeros64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_countLeadingZeros64.c; path = i386c/ia32/instructions/fpu/softfloat3/s_countLeadingZeros64.c; sourceTree = SOURCE_ROOT; };
 		CF638A7D738C4A79EF479113 /* ui32_to_f16.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ui32_to_f16.c; path = i386c/ia32/instructions/fpu/softfloat3/ui32_to_f16.c; sourceTree = SOURCE_ROOT; };
-		CF6AEF464F70DE4D366E1707 /* ShaderPassCompiler+Compiled.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ShaderPassCompiler+Compiled.swift"; path = "../OpenEmu-Shaders/Source/ShaderPassCompiler+Compiled.swift"; sourceTree = SOURCE_ROOT; };
+		CF6AEF464F70DE4D366E1707 /* ShaderPassCompiler+Compiled.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ShaderPassCompiler+Compiled.swift"; path = "third_party/OpenEmu-Shaders/Source/ShaderPassCompiler+Compiled.swift"; sourceTree = SOURCE_ROOT; };
 		CFA3561DBCCE3E00B20805FD /* commng.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = commng.c; path = sdl/commng.c; sourceTree = SOURCE_ROOT; };
 		CFD91BD3381B3F99395936D3 /* f32_roundToInt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_roundToInt.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_roundToInt.c; sourceTree = SOURCE_ROOT; };
 		CFE90DCEC0AAE2F3FB5C0F9A /* s_countLeadingZeros32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_countLeadingZeros32.c; path = i386c/ia32/instructions/fpu/softfloat3/s_countLeadingZeros32.c; sourceTree = SOURCE_ROOT; };
@@ -1362,7 +1362,7 @@
 		D809EB7B723A74B0A2416183 /* debug.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = debug.c; path = i386c/ia32/debug.c; sourceTree = SOURCE_ROOT; };
 		D8152A249ED1E3D8159DDE8F /* bios19.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = bios19.c; path = bios/bios19.c; sourceTree = SOURCE_ROOT; };
 		D8A040C6E1238C44BA624A08 /* extF80_add.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_add.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_add.c; sourceTree = SOURCE_ROOT; };
-		D8C09256AF373A54090D0A88 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Config.swift; path = "../OpenEmu-Shaders/Source/Config.swift"; sourceTree = SOURCE_ROOT; };
+		D8C09256AF373A54090D0A88 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Config.swift; path = "third_party/OpenEmu-Shaders/Source/Config.swift"; sourceTree = SOURCE_ROOT; };
 		D8EF5F1B23998A28067BCED3 /* beepc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = beepc.c; path = sound/beepc.c; sourceTree = SOURCE_ROOT; };
 		DA8BE138C04A34299A2D7A5A /* f128M_to_f64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_to_f64.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_to_f64.c; sourceTree = SOURCE_ROOT; };
 		DAE50D7A6C102628E8F6260E /* f16_to_ui32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_to_ui32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_to_ui32_r_minMag.c; sourceTree = SOURCE_ROOT; };
@@ -1374,7 +1374,7 @@
 		DD3040AD2E4E81E93AF3DE88 /* extF80M_isSignalingNaN.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80M_isSignalingNaN.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80M_isSignalingNaN.c; sourceTree = SOURCE_ROOT; };
 		DD496BA7DDA9620485FED0F8 /* boardso.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = boardso.c; path = cbus/boardso.c; sourceTree = SOURCE_ROOT; };
 		DDC04D5A1FF90BAC1907E09A /* groups.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = groups.c; path = i386c/ia32/groups.c; sourceTree = SOURCE_ROOT; };
-		DEAB3F45A4651D525959AF41 /* PixelBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PixelBuffer.swift; path = "../OpenEmu-Shaders/Source/PixelBuffer.swift"; sourceTree = SOURCE_ROOT; };
+		DEAB3F45A4651D525959AF41 /* PixelBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PixelBuffer.swift; path = "third_party/OpenEmu-Shaders/Source/PixelBuffer.swift"; sourceTree = SOURCE_ROOT; };
 		DF3E264F0C697CFF6CBD985F /* wavefile.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = wavefile.c; path = common/wavefile.c; sourceTree = SOURCE_ROOT; };
 		DF537B1E8FE1402D06A9D02E /* extF80_to_i32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_to_i32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_to_i32_r_minMag.c; sourceTree = SOURCE_ROOT; };
 		DFAED3E103C281AC75461583 /* tms3631g.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = tms3631g.c; path = sound/tms3631g.c; sourceTree = SOURCE_ROOT; };
@@ -1449,9 +1449,9 @@
 		F81595D09060600CF79152ED /* pcmmix.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = pcmmix.c; path = sound/pcmmix.c; sourceTree = SOURCE_ROOT; };
 		F82F542A5FC5CBA237D5EE4B /* opntimer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = opntimer.c; path = sound/opntimer.c; sourceTree = SOURCE_ROOT; };
 		F838386903449EEE2D1A68BF /* bmsio.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = bmsio.c; path = io/bmsio.c; sourceTree = SOURCE_ROOT; };
-		F84185B6E6B14C0606DDAD8E /* Shaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; name = Shaders.metal; path = "../OpenEmu-Shaders/Source/Shaders.metal"; sourceTree = SOURCE_ROOT; };
+		F84185B6E6B14C0606DDAD8E /* Shaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; name = Shaders.metal; path = "third_party/OpenEmu-Shaders/Source/Shaders.metal"; sourceTree = SOURCE_ROOT; };
 		F858F6D3E6B42F5A66CF7CD1 /* f32_to_i32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_i32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_i32_r_minMag.c; sourceTree = SOURCE_ROOT; };
-		F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = SPIRV.xcodeproj; path = "../OpenEmu-Shaders/3rdparty/SPIRV/SPIRV.xcodeproj"; sourceTree = SOURCE_ROOT; };
+		F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = SPIRV.xcodeproj; path = "third_party/OpenEmu-Shaders/3rdparty/SPIRV/SPIRV.xcodeproj"; sourceTree = SOURCE_ROOT; };
 		F91808236077014FC994B4BE /* f128M_rem.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_rem.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_rem.c; sourceTree = SOURCE_ROOT; };
 		F92A22788E30E6A9C7EB981E /* cdd_ccd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cdd_ccd.c; path = diskimage/cd/cdd_ccd.c; sourceTree = SOURCE_ROOT; };
 		F930F69C510DA2FD7B856862 /* f16_div.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_div.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_div.c; sourceTree = SOURCE_ROOT; };
@@ -1471,7 +1471,7 @@
 		FE6BAD4E01776C0149D8E876 /* f128M_eq_signaling.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_eq_signaling.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_eq_signaling.c; sourceTree = SOURCE_ROOT; };
 		FE7B363C490EA5596A860708 /* egc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = egc.c; path = io/egc.c; sourceTree = SOURCE_ROOT; };
 		FE98F4E59194C5C9FE3EE6E9 /* i64_to_f64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = i64_to_f64.c; path = i386c/ia32/instructions/fpu/softfloat3/i64_to_f64.c; sourceTree = SOURCE_ROOT; };
-		FEA4AA56E25278561411E9D2 /* SlangShader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SlangShader.swift; path = "../OpenEmu-Shaders/Source/SlangShader.swift"; sourceTree = SOURCE_ROOT; };
+		FEA4AA56E25278561411E9D2 /* SlangShader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SlangShader.swift; path = "third_party/OpenEmu-Shaders/Source/SlangShader.swift"; sourceTree = SOURCE_ROOT; };
 		FEF46AAFA53668BA2CC9AF7D /* macfilesel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = macfilesel.m; path = sdl/macos/np2kai/macfilesel.m; sourceTree = SOURCE_ROOT; };
 		FF0748179825DB4478C8C40C /* i64_to_extF80.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = i64_to_extF80.c; path = i386c/ia32/instructions/fpu/softfloat3/i64_to_extF80.c; sourceTree = SOURCE_ROOT; };
 		FF7E8455DA756D01BB9FB469 /* milstr.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = milstr.c; path = common/milstr.c; sourceTree = SOURCE_ROOT; };

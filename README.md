@@ -21,7 +21,7 @@ MacOS 27.2 이상에서 실행 가능합니다.
 ## 사용법
 
 ### 실행
-이 프로젝트를 clone 한 다음, xcode 에서 프로젝트 파일을 열고 빌드하면 됩니다. 또는 릴리즈된 앱을 다운로드받아 더블클릭해서 실행해도 됩니다. 어느 쪽이 좋냐고요? 동전 던지기로 결정하세요. 
+이 프로젝트를 서브모듈 포함(`git clone --recursive`)으로 clone 한 다음(이미 clone 했다면 `git submodule update --init --recursive` 실행), xcode 에서 프로젝트 파일을 열고 빌드하면 됩니다. 또는 릴리즈된 앱을 다운로드받아 더블클릭해서 실행해도 됩니다. 어느 쪽이 좋냐고요? 동전 던지기로 결정하세요. 
 
 ### bios 와 폰트
 앱을 실행할 때, 폰트가 정상적으로 표시되지 않는 등 문제가 발생할 수 있습니다. 
@@ -76,7 +76,7 @@ Runs on macOS 27.2 or later.
 
 ### Running
 
-Clone this project, open the project file in Xcode, and build it. Alternatively, download a released app and double-click to run it. Which one is better? Flip a coin to decide.
+Clone this project with submodules (`git clone --recursive`) — or run `git submodule update --init --recursive` if already cloned — then open the project file in Xcode and build it. Alternatively, download a released app and double-click to run it. Which one is better? Flip a coin to decide.
 
 ### BIOS and Fonts
 
@@ -137,7 +137,7 @@ macOS 27.2 以降で動作します。
 
 ### 実行
 
-このプロジェクトをcloneしたあと、Xcodeでプロジェクトファイルを開いてビルドすればOKです。または、リリースされているアプリをダウンロードしてダブルクリックで実行しても構いません。どちらが良いかって？コイントスで決めてください。
+このプロジェクトをサブモジュール込み（`git clone --recursive`）でcloneしたあと（すでにclone済みの場合は `git submodule update --init --recursive` を実行）、Xcodeでプロジェクトファイルを開いてビルドすればOKです。または、リリースされているアプリをダウンロードしてダブルクリックで実行しても構いません。どちらが良いかって？コイントスで決めてください。
 
 ### BIOSとフォント
 

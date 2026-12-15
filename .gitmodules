@@ -11,3 +11,6 @@
 [submodule "cmake/sdl2-cmake-modules"]
 	path = cmake/sdl2-cmake-modules
 	url = https://github.com/aminosbh/sdl2-cmake-modules.git
+[submodule "third_party/OpenEmu-Shaders"]
+	path = third_party/OpenEmu-Shaders
+	url = https://github.com/OpenEmu/OpenEmu-Shaders.git
