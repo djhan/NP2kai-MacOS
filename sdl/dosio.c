@@ -589,10 +589,14 @@ short file_delete_c(const OEMCHAR *path) {
 	return(file_delete(curpath));
 }
 
+/// 경로가 curpath 버퍼에 복사된 뒤 파일 속성을 조회한다.
+/// upstream `a14bb65`에서 `file_attr(curpath)` 대신 `file_attr_c(path)` 를
+/// 호출하게 되면서 자기 자신을 재호출하는 무한 재귀가 발생했고,
+/// `file_delete_c` 와 동일한 패턴으로 되돌렸다.
 short file_attr_c(const OEMCHAR *path) {
 
 	file_cpyname(curfilep, path, NELEMENTS(curpath) - (UINT)(curfilep - curpath));
-	return(file_attr_c(curpath));
+	return(file_attr(curpath));
 }
 
 #if defined(_WINDOWS) && !defined(__LIBRETRO__)

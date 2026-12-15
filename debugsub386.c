@@ -83,15 +83,31 @@ static const OEMCHAR str_picstat[] = 									\
 					OEMTEXT(CRLITERAL);
 
 
+/// EFLAGS 값을 `flagstr[][2]` (0: 클리어 / 1: 설정 레이블) 표를 순회하며
+/// 문자열로 조합한다.
+/// upstream `a14bb65`에서 이 함수가 `debugsub_flags(CPU_FLAG)` 를 직접
+/// 호출하는 무한 재귀로 망가졌었고, 초기 커밋 `1528c89` 의 원본 구현으로
+/// 복원했다.
 const OEMCHAR *debugsub_flags(UINT16 flag) {
 
-static OEMCHAR	work[256];
+static OEMCHAR	work[128];
+	int			i;
+	UINT16		bit;
 
-	OEMSPRINTF(work, str_register,	CPU_EAX, CPU_EBX, CPU_ECX, CPU_EDX,
-									CPU_ESP, CPU_EBP, CPU_ESI, CPU_EDI,
-									CPU_DS, CPU_ES, CPU_SS, CPU_CS, CPU_EIP);
-	milstr_ncat(work, debugsub_flags(CPU_FLAG), NELEMENTS(work));
-	milstr_ncat(work, CRCONST, NELEMENTS(work));
+	work[0] = 0;
+	for (i=0, bit=0x8000; bit; i++, bit>>=1) {
+		if (flagstr[i][0]) {
+			if (flag & bit) {
+				milstr_ncat(work, flagstr[i][1], NELEMENTS(work));
+			}
+			else {
+				milstr_ncat(work, flagstr[i][0], NELEMENTS(work));
+			}
+			if (bit != 1) {
+				milstr_ncat(work, str_space, NELEMENTS(work));
+			}
+		}
+	}
 	return(work);
 }
 

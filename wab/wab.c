@@ -1018,6 +1018,15 @@ BRESULT np2wab_getbmp(BMPFILE *lpbf, BMPINFO *lpbi, UINT8 **lplppal, UINT8 **lpl
 	int			bufWidth;
 	int			bufHeight;
 
+	// -Wuninitialized 対策: lpbits は NP2_WIN ブランチ(CreateDIBSection)でのみ
+	// 代入され、macOS 等の #else では未代入のままになる。
+	// np2wab_reset は curWidth/curHeight を 640/480 (WAB_RESERVED_WIDTH/HEIGHT)に
+	// 設定し、wndWidth/wndHeight も 640/480 なので、下のコピーループは実際に
+	// 実行される。明示的に NULL で初期化し、#else ブランチにガードを適用して
+	// 未初期化警告と NULL 参照の両方を防ぐ。
+	// (参考: AZO234/NP2kai wx_alpha 上位にも同じ問題が存在する)
+	lpbits = NULL;
+
 	// 24bit固定
 	bd.width = np2wab.wndWidth;
 	bd.height = np2wab.wndHeight;
@@ -1056,7 +1065,13 @@ BRESULT np2wab_getbmp(BMPFILE *lpbf, BMPINFO *lpbi, UINT8 **lplppal, UINT8 **lpl
 #elif defined(NP2_X)
 	buf = (UINT8*)(gdk_pixbuf_get_pixels(np2wabwnd.pPixbuf)) + (np2wab.wndHeight - 1) * WAB_MAX_WIDTH*bd.bpp/8;
 #else
-	buf = (UINT8*)(lpbits) + (bufHeight - bd.height) * bufWidth * bd.bpp/8;
+	// -Wuninitialized 対策: lpbits は WIN パスの CreateDIBSection でのみ設定され、
+	// macOS 等では NULL のまま。NULL からの buf 算出をスキップする。
+	if (lpbits) {
+		buf = (UINT8*)(lpbits) + (bufHeight - bd.height) * bufWidth * bd.bpp/8;
+	} else {
+		buf = NULL;
+	}
 #endif
 	do {
 #if defined(NP2_WIN)
@@ -1068,14 +1083,19 @@ BRESULT np2wab_getbmp(BMPFILE *lpbf, BMPINFO *lpbi, UINT8 **lplppal, UINT8 **lpl
 		dstpix += align;
 		buf -= bufWidth * bd.bpp/8;
 #else
-		int i;
-		for(i = 0; i < np2wab.wndWidth; i++) {
-			((UINT8*)dstpix)[i * 3    ] = ((UINT8*)buf)[i * 4    ];
-			((UINT8*)dstpix)[i * 3 + 1] = ((UINT8*)buf)[i * 4 + 1];
-			((UINT8*)dstpix)[i * 3 + 2] = ((UINT8*)buf)[i * 4 + 2];
+		// -Wuninitialized/NULL参照 対策: lpbits は WIN パスでのみ設定され、
+		// macOS 等では NULL のまま。curWidth/curHeight が 640/480 なので
+		// ループ本体は実際に実行されるため、NULL 参照を避けてコピーをスキップする。
+		if (lpbits) {
+			int i;
+			for(i = 0; i < np2wab.wndWidth; i++) {
+				((UINT8*)dstpix)[i * 3    ] = ((UINT8*)buf)[i * 4    ];
+				((UINT8*)dstpix)[i * 3 + 1] = ((UINT8*)buf)[i * 4 + 1];
+				((UINT8*)dstpix)[i * 3 + 2] = ((UINT8*)buf)[i * 4 + 2];
+			}
+			dstpix += np2wab.wndWidth*3;
+			buf -= np2wab.wndWidth*4;
 		}
-		dstpix += np2wab.wndWidth*3;
-		buf -= np2wab.wndWidth*4;
 #endif
 	} while(--bd.height);
 #if defined(NP2_WIN)

@@ -176,3 +176,9 @@ MacのAudio MIDI設定で接続されているMIDI機器がある場合、`Devic
 ### その他
 
 AIがなかったらここまで作れなかったと思います。気になることがあれば、私に聞く代わりにAIに聞いてみてください（ニッコリ）。
+
+## Change Log
+
+- 2026-12-15: Xcode 27.2 기준 potential-bug 경고 4건 수정 (`wab.c` `-Wuninitialized`, `videofilter.c`/`sxsi.c` `-Wreturn-type` ×3). 상세는 [Docs](Docs/potential_bug_warnings_fix.md) 참조.
+- 2026-12-15: `sdl/dosio.c`의 `file_attr_c()` 무한 재귀 및 `debugsub386.c`의 `debugsub_flags()` 손상(업스트림 회귀) 수정. 빌드 경고 감소를 위해 `CLANG_WARN_STRICT_PROTOTYPES = NO` 설정 적용.
+- 이전 변경 이력은 [history.md](history.md) 참고.

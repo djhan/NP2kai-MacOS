@@ -166,6 +166,11 @@ static uint32_t XYZtoRGB_d(uint8_t* pu8R, uint8_t* pu8G, uint8_t* pu8B, const ui
 	*pu8R = (2370674 * u8X -  900040 * u8Y -  470633 * u8Z) / 1000000;
 	*pu8G = (1425303 * u8Y -  513885 * u8X +   88581 * u8Z) / 1000000;
 	*pu8B = (   5298 * u8X -   14684 * u8Y + 1009396 * u8Z) / 1000000;
+
+	// 本来は変換結果の XYZ パック値を返すべきだが、呼び出し側
+	// XYZtoRGB は戻り値を使わない。-Wreturn-type 警告を解消するため
+	// 0 を返す(参考: AZO234/NP2kai wx_alpha 上位にも同じ欠落がある)
+	return 0;
 }
 
 static uint32_t XYZtoRGB(const uint32_t u32XYZ) {

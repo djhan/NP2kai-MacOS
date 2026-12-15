@@ -517,6 +517,11 @@ BRESULT sxsi_state_save(const OEMCHAR *ext) {
 
 		sxsi++;
 	}
+
+	// -Wreturn-type 対策: ループを抜けた後の暗黙な fall-through を防ぐため、
+	// 正常終了時は SUCCESS を返す。
+	// (参考: AZO234/NP2kai wx_alpha 上位にも同じ問題が存在する)
+	return SUCCESS;
 }
 
 static int str_get_mem_size(const OEMCHAR *str)
@@ -610,5 +615,10 @@ BRESULT sxsi_state_load(const OEMCHAR *ext)
 
 		sxsi++;
 	}
+
+	// -Wreturn-type 対策: ループを抜けた後の暗黙な fall-through を防ぐため、
+	// 正常終了時は SUCCESS を返す。
+	// (参考: AZO234/NP2kai wx_alpha 上位にも同じ問題が存在する)
+	return SUCCESS;
 }
 
