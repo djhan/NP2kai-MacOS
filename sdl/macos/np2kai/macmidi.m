@@ -1,6 +1,6 @@
 /**
  * @file	macmidi.m
- * @brief	macOS CoreMIDI 및 Apple 내장 DLS 신디사이저 기반 MIDI 출력 백엔드 구현
+ * @brief	macOS CoreMIDI, Apple 내장 DLS 신디사이저 및 Nuked SC-55 기반 MIDI 출력 백엔드 구현
  */
 
 #include "compiler.h"
@@ -15,6 +15,7 @@
 #include "np2.h"
 #include "sysmng.h"
 #include "macmidi.h"
+#import "macsc55.h"
 
 extern COMMNG cm_mpu98;
 #if defined(SUPPORT_SMPU98)
@@ -86,6 +87,9 @@ static char				s_pendingMidiOut[128] = "";
 @class NP2MacMidiBackend;
 /// 공유 Apple DLS Synth 백엔드. 리셋·스테이트 로드 시 불필요한 재생성을 피한다.
 static NP2MacMidiBackend *s_sharedDlsBackend = nil;
+/// 공유 Nuked SC-55 백엔드. 리셋·스테이트 로드 시 불필요한 ROM 재로드 및 웜업을 피한다.
+static NP2MacMidiBackend *s_sharedSc55Backend = nil;
+static BOOL s_isSc55Restoring = FALSE;
 
 /// Apple DLS Synth (`AVAudioEngine`) 또는 CoreMIDI 출력 엔드포인트 상태를 보유하는 객체.
 @interface NP2MacMidiBackend : NSObject
@@ -324,6 +328,37 @@ static void releaseSharedDlsBackend(void) {
 	}
 }
 
+/// 공유 Nuked SC-55 백엔드를 반환한다 (미생성 시 초기화하고 저장된 ROM이 있으면 자동 시작한다).
+///
+/// - Returns: 공유 SC-55 `NP2MacMidiBackend`.
+static NP2MacMidiBackend *acquireSharedSc55Backend(void) {
+
+	if (s_sharedSc55Backend == nil) {
+		NP2MacMidiBackend *backend = [[NP2MacMidiBackend alloc] init];
+		backend.mode = NP2_MIDI_SC55;
+		s_sharedSc55Backend = backend;
+	}
+	if ((!macsc55_is_running()) && (!s_isSc55Restoring) && macsc55_has_saved_rom_folder()) {
+		s_isSc55Restoring = TRUE;
+		macsc55_restore_and_start(^(NSError *error) {
+			s_isSc55Restoring = FALSE;
+			if ((error != nil) && (np2oscfg.MIDIMODE == NP2_MIDI_SC55)) {
+				macsc55_show_error_alert(error.localizedDescription);
+			}
+		});
+	}
+	return s_sharedSc55Backend;
+}
+
+/// 공유 Nuked SC-55 백엔드를 정지하고 해제한다.
+static void releaseSharedSc55Backend(void) {
+
+	s_isSc55Restoring = FALSE;
+	macsc55_close_volume_panel();
+	macsc55_stop();
+	s_sharedSc55Backend = nil;
+}
+
 /// 지정한 장치 이름에 연결된 CoreMIDI 백엔드를 생성한다.
 ///
 /// - Parameters:
@@ -383,6 +418,9 @@ static void sendShortMessage(NP2MacMidiBackend *backend, UINT8 status, UINT8 dat
 		} else {
 			[backend.dlsSynth sendMIDIEvent:status data1:data1 data2:data2];
 		}
+	} else if (backend.mode == NP2_MIDI_SC55) {
+		UINT8 messageBytes[3] = { status, data1, data2 };
+		macsc55_send_bytes(messageBytes, isTwoBytes ? 2u : 3u);
 	} else if ((backend.mode == NP2_MIDI_COREMIDI) &&
 			   (backend.destinationEndpoint != 0) &&
 			   (s_midiOutputPort != 0)) {
@@ -472,6 +510,8 @@ static void sendSysExMessage(NP2MacMidiBackend *backend, const UINT8 *bytes, UIN
 			NSData *sysexData = [NSData dataWithBytes:bytes length:length];
 			[backend.dlsSynth sendMIDISysExEvent:sysexData];
 		}
+	} else if (backend.mode == NP2_MIDI_SC55) {
+		macsc55_send_bytes(bytes, (size_t)length);
 	} else if ((backend.mode == NP2_MIDI_COREMIDI) &&
 			   (backend.destinationEndpoint != 0) &&
 			   (s_midiOutputPort != 0)) {
@@ -809,7 +849,7 @@ static void midirelease(COMMNG self) {
 			NP2MacMidiBackend *backend = (NP2MacMidiBackend *)CFBridgingRelease(midi->backendRef);
 			midi->backendRef = NULL;
 			sendAllChannelsOff(backend);
-			if (backend != s_sharedDlsBackend) {
+			if ((backend != s_sharedDlsBackend) && (backend != s_sharedSc55Backend)) {
 				[backend shutdown];
 			}
 		}
@@ -853,10 +893,21 @@ void macmidi_initialize(void) {
 	}
 	s_midiCtrlIndex[32] = 1;
 	ensureCoreMidiClient();
+	macsc55_initialize();
+	macsc55_set_failure_handler(^(NSString *message) {
+		if (np2oscfg.MIDIMODE == NP2_MIDI_SC55) {
+			macmidi_stage_selection(NP2_MIDI_OFF, "");
+			macmidi_apply_pending();
+			sysmng_update(SYS_UPDATEOSCFG);
+		}
+		macsc55_show_error_alert(message);
+	});
 }
 
 void macmidi_deinitialize(void) {
 
+	releaseSharedSc55Backend();
+	macsc55_deinitialize();
 	releaseSharedDlsBackend();
 	if (s_midiOutputPort != 0) {
 		MIDIPortDispose(s_midiOutputPort);
@@ -878,6 +929,8 @@ COMMNG macmidi_create(void) {
 	@autoreleasepool {
 		if (np2oscfg.MIDIMODE == NP2_MIDI_APPLE_DLS) {
 			backend = acquireSharedDlsBackend();
+		} else if (np2oscfg.MIDIMODE == NP2_MIDI_SC55) {
+			backend = acquireSharedSc55Backend();
 		} else if (np2oscfg.MIDIMODE == NP2_MIDI_COREMIDI) {
 			backend = createCoreMidiBackend(np2oscfg.MIDIOUT);
 			if (backend == nil) {
@@ -892,7 +945,7 @@ COMMNG macmidi_create(void) {
 
 		COMMNG ret = (COMMNG)_MALLOC(sizeof(_COMMNG) + sizeof(_MACMIDI), "MACMIDI");
 		if (ret == NULL) {
-			if (backend != s_sharedDlsBackend) {
+			if ((backend != s_sharedDlsBackend) && (backend != s_sharedSc55Backend)) {
 				[backend shutdown];
 			}
 			return NULL;
@@ -948,6 +1001,9 @@ void macmidi_apply_pending(void) {
 #endif
 	if (np2oscfg.MIDIMODE != NP2_MIDI_APPLE_DLS) {
 		releaseSharedDlsBackend();
+	}
+	if (np2oscfg.MIDIMODE != NP2_MIDI_SC55) {
+		releaseSharedSc55Backend();
 	}
 }
 

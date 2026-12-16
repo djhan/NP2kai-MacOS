@@ -1,3 +1,21 @@
 /* Alert shown when a setting requires a machine reset to take effect. */
 "alert.reset_required.message" = "The changed setting will take effect after a reset.";
 "alert.ok" = "OK";
+
+/* SC-55 Internal MIDI */
+"sc55.alert.title" = "SC-55 Internal MIDI";
+"sc55.rom_panel.title" = "Choose SC-55 ROM Folder";
+"sc55.rom_panel.message" = "Select a folder containing original SC-55 mk1 ROMs: sc55_rom1.bin, sc55_rom2.bin, sc55_waverom1.bin - sc55_waverom3.bin (mkII is not supported).";
+"sc55.error.select_folder" = "Please choose an SC-55 ROM folder.";
+"sc55.error.invalid_size" = "%@: invalid ROM size (required: %@ bytes).";
+"sc55.error.empty_rom" = "%@: empty or invalid ROM file.";
+"sc55.error.load_failed" = "Failed to load SC-55 ROMs.";
+"sc55.error.buffer_failed" = "Failed to allocate SC-55 audio buffers.";
+"sc55.error.init_failed" = "Failed to initialize SC-55 synthesizer.";
+"sc55.error.startup_failed" = "Failed to boot SC-55 firmware. Please verify the ROM set.";
+"sc55.error.render_failed" = "SC-55 synthesis stopped unexpectedly. Please verify the ROM set.";
+"sc55.error.midi_overflow" = "SC-55 MIDI input buffer overflowed. Please reselect the MIDI output device.";
+"sc55.volume.title" = "SC-55 Volume";
+"sc55.volume.label" = "SC-55 Volume";
+"sc55.volume.hint" = "0% mutes, 100% is full volume";
+"sc55.volume.accessibility" = "SC-55 volume (percent)";

@@ -1,6 +1,6 @@
 /**
  * @file	macmidi.h
- * @brief	macOS CoreMIDI 및 Apple 내장 DLS 신디사이저 기반 MIDI 출력 백엔드 인터페이스
+ * @brief	macOS CoreMIDI, Apple 내장 DLS 신디사이저 및 Nuked SC-55 기반 MIDI 출력 백엔드 인터페이스
  */
 
 #pragma once
@@ -30,7 +30,7 @@ COMMNG macmidi_create(void);
 /// 메뉴에서 선택한 MIDI 출력 모드 및 장치를 다음 안전 지점까지 대기시킨다.
 ///
 /// - Parameters:
-///   - midiMode: 선택된 출력 모드 (`NP2_MIDI_OFF`, `NP2_MIDI_APPLE_DLS`, `NP2_MIDI_COREMIDI`).
+///   - midiMode: 선택된 출력 모드 (`NP2_MIDI_OFF`, `NP2_MIDI_APPLE_DLS`, `NP2_MIDI_COREMIDI`, `NP2_MIDI_SC55`).
 ///   - deviceName: `NP2_MIDI_COREMIDI` 일 때 연결할 출력 장치 표시 이름 (`NULL` 허용).
 void macmidi_stage_selection(UINT8 midiMode, const char *deviceName);
 

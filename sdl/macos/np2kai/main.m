@@ -7,6 +7,7 @@
 #include "np2.h"
 #include "dosio.h"
 #include "soundmng.h"
+#import "macsc55.h"
 #include <pccore.h>
 #include <io/iocore.h>
 #include <io/serial.h>
@@ -39,6 +40,7 @@
 	smpu98_midipanic();
 #endif
 	pc9861k_midipanic();
+	macsc55_stop();
 	np2_exitsave();
 	return NSTerminateNow;
 }

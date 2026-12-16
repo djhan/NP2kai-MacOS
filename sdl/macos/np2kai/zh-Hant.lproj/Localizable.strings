@@ -1,3 +1,21 @@
 /* Alert shown when a setting requires a machine reset to take effect. */
 "alert.reset_required.message" = "變更的設定將在重設後生效。";
 "alert.ok" = "好";
+
+/* SC-55 Internal MIDI */
+"sc55.alert.title" = "SC-55 內建 MIDI";
+"sc55.rom_panel.title" = "選擇 SC-55 ROM 資料夾";
+"sc55.rom_panel.message" = "請選擇包含初代 SC-55 mk1 ROM 的資料夾：sc55_rom1.bin、sc55_rom2.bin、sc55_waverom1.bin 至 sc55_waverom3.bin（不支援 mkII）。";
+"sc55.error.select_folder" = "請選擇 SC-55 ROM 資料夾。";
+"sc55.error.invalid_size" = "%@: ROM 大小無效（需要：%@ 位元組）。";
+"sc55.error.empty_rom" = "%@: 空檔案或無效的 ROM 檔案。";
+"sc55.error.load_failed" = "載入 SC-55 ROM 失敗。";
+"sc55.error.buffer_failed" = "無法配置 SC-55 音訊緩衝區。";
+"sc55.error.init_failed" = "初始化 SC-55 合成器失敗。";
+"sc55.error.startup_failed" = "啟動 SC-55 韌體失敗。請檢查 ROM 檔案組。";
+"sc55.error.render_failed" = "SC-55 合成意外停止。請檢查 ROM 檔案組。";
+"sc55.error.midi_overflow" = "SC-55 MIDI 輸入緩衝區溢位。請重新選擇 MIDI 輸出裝置。";
+"sc55.volume.title" = "SC-55 音量";
+"sc55.volume.label" = "SC-55 音量";
+"sc55.volume.hint" = "0% 為靜音，100% 為原始音量";
+"sc55.volume.accessibility" = "SC-55 音量（百分比）";

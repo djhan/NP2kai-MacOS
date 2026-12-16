@@ -7,6 +7,7 @@
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
 #import <objc/runtime.h>
 #include "macmodal.h"
+#import "macsc55.h"
 #include "scrnmng.h"
 #include <vram/scrndraw.h>
 #include "soundmng.h"
@@ -77,6 +78,7 @@ BOOL macmodal_enter(void) {
 	keystat_allrelease();
 	joymng_setpaused(TRUE);
 	soundmng_stop();
+	macsc55_set_paused(TRUE);
 	return TRUE;
 }
 
@@ -90,6 +92,7 @@ void macmodal_leave(BOOL shouldRedrawScreen) {
 	joymng_setpaused(FALSE);
 	timing_reset();
 	soundmng_play();
+	macsc55_set_paused(FALSE);
 	if (shouldRedrawScreen) {
 		scrndraw_redraw();
 	}

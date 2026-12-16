@@ -1,3 +1,21 @@
 /* Alert shown when a setting requires a machine reset to take effect. */
 "alert.reset_required.message" = "変更された設定はリセット後に適用されます。";
 "alert.ok" = "OK";
+
+/* SC-55 Internal MIDI */
+"sc55.alert.title" = "SC-55 Internal MIDI";
+"sc55.rom_panel.title" = "SC-55 ROM Folder";
+"sc55.rom_panel.message" = "初代SC-55のROMを選択: sc55_rom1.bin、sc55_rom2.bin、sc55_waverom1.bin〜sc55_waverom3.bin（mkIIは非対応）";
+"sc55.error.select_folder" = "SC-55 ROMフォルダーを選択してください。";
+"sc55.error.invalid_size" = "%@: ROMサイズが正しくありません（必要: %@ bytes）。";
+"sc55.error.empty_rom" = "%@: 空または無効なROMです。";
+"sc55.error.load_failed" = "SC-55 ROMの読み込みに失敗しました。";
+"sc55.error.buffer_failed" = "SC-55音声バッファを確保できませんでした。";
+"sc55.error.init_failed" = "SC-55の初期化に失敗しました。";
+"sc55.error.startup_failed" = "SC-55の起動に失敗しました。ROMセットを確認してください。";
+"sc55.error.render_failed" = "SC-55音源の処理が停止しました。ROMセットを確認してください。";
+"sc55.error.midi_overflow" = "SC-55のMIDI入力が処理上限を超えました。音源を再選択してください。";
+"sc55.volume.title" = "SC-55 Volume";
+"sc55.volume.label" = "SC-55の音量";
+"sc55.volume.hint" = "0%で消音・100%で元の音量";
+"sc55.volume.accessibility" = "SC-55音量（パーセント）";

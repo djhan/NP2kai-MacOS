@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A20000020000000000000002 /* macsc55.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000002 /* macsc55.m */; };
+		A20000020000000000000008 /* mcu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000008 /* mcu.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
+		A2000002000000000000000A /* mcu_interrupt.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000000A /* mcu_interrupt.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
+		A2000002000000000000000C /* mcu_opcodes.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000000C /* mcu_opcodes.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
+		A2000002000000000000000E /* mcu_timer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000000E /* mcu_timer.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
+		A20000020000000000000010 /* pcm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000010 /* pcm.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
+		A20000020000000000000012 /* submcu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000012 /* submcu.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
 		008B2008CF1C312293F5EB16 /* sxsihdd.c in Sources */ = {isa = PBXBuildFile; fileRef = E3CC9385701B1343F7635FCD /* sxsihdd.c */; };
 		0130529BA814D4D3352FF4B7 /* segments.c in Sources */ = {isa = PBXBuildFile; fileRef = 9044B92E65F6585D1DE835CB /* segments.c */; };
 		01466192FB9738C31C2E59C6 /* pic.c in Sources */ = {isa = PBXBuildFile; fileRef = 1FA85A6486BC953E04BBFFD0 /* pic.c */; };
@@ -784,6 +791,24 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		A20000010000000000000001 /* macsc55.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = macsc55.h; path = sdl/macos/np2kai/macsc55.h; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000002 /* macsc55.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = macsc55.m; path = sdl/macos/np2kai/macsc55.m; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000003 /* SC55Bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = SC55Bridge.h; path = "third_party/nuked-sc55/SC55Bridge.h"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000004 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; name = LICENSE; path = "third_party/nuked-sc55/LICENSE"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000005 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = "third_party/nuked-sc55/README.md"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000006 /* lcd.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = lcd.h; path = "third_party/nuked-sc55/core/lcd.h"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000007 /* mcu.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = mcu.h; path = "third_party/nuked-sc55/core/mcu.h"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000008 /* mcu.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mcu.cpp; path = "third_party/nuked-sc55/core/mcu.cpp"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000009 /* mcu_interrupt.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = mcu_interrupt.h; path = "third_party/nuked-sc55/core/mcu_interrupt.h"; sourceTree = SOURCE_ROOT; };
+		A2000001000000000000000A /* mcu_interrupt.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mcu_interrupt.cpp; path = "third_party/nuked-sc55/core/mcu_interrupt.cpp"; sourceTree = SOURCE_ROOT; };
+		A2000001000000000000000B /* mcu_opcodes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = mcu_opcodes.h; path = "third_party/nuked-sc55/core/mcu_opcodes.h"; sourceTree = SOURCE_ROOT; };
+		A2000001000000000000000C /* mcu_opcodes.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mcu_opcodes.cpp; path = "third_party/nuked-sc55/core/mcu_opcodes.cpp"; sourceTree = SOURCE_ROOT; };
+		A2000001000000000000000D /* mcu_timer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = mcu_timer.h; path = "third_party/nuked-sc55/core/mcu_timer.h"; sourceTree = SOURCE_ROOT; };
+		A2000001000000000000000E /* mcu_timer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mcu_timer.cpp; path = "third_party/nuked-sc55/core/mcu_timer.cpp"; sourceTree = SOURCE_ROOT; };
+		A2000001000000000000000F /* pcm.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = pcm.h; path = "third_party/nuked-sc55/core/pcm.h"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000010 /* pcm.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = pcm.cpp; path = "third_party/nuked-sc55/core/pcm.cpp"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000011 /* submcu.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = submcu.h; path = "third_party/nuked-sc55/core/submcu.h"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000012 /* submcu.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = submcu.cpp; path = "third_party/nuked-sc55/core/submcu.cpp"; sourceTree = SOURCE_ROOT; };
 		006272BEA2ABCDDF29FEDA76 /* paging.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = paging.c; path = i386c/ia32/paging.c; sourceTree = SOURCE_ROOT; };
 		00CEEFD8819F13AB9D52F2C9 /* ShaderPassCompiler+Reflection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ShaderPassCompiler+Reflection.swift"; path = "third_party/OpenEmu-Shaders/Source/ShaderPassCompiler+Reflection.swift"; sourceTree = SOURCE_ROOT; };
 		015FDCC0B4267952F3FFE872 /* hostdrvwincompat.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = hostdrvwincompat.c; path = generic/hostdrvwincompat.c; sourceTree = SOURCE_ROOT; };
@@ -1514,6 +1539,45 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		A20000030000000000000003 /* third_party */ = {
+			isa = PBXGroup;
+			children = (
+				A20000030000000000000001 /* nuked-sc55 */,
+			);
+			name = third_party;
+			sourceTree = "<group>";
+		};
+		A20000030000000000000001 /* nuked-sc55 */ = {
+			isa = PBXGroup;
+			children = (
+				A20000030000000000000002 /* core */,
+				A20000010000000000000004 /* LICENSE */,
+				A20000010000000000000005 /* README.md */,
+				A20000010000000000000003 /* SC55Bridge.h */,
+			);
+			name = "nuked-sc55";
+			sourceTree = "<group>";
+		};
+		A20000030000000000000002 /* core */ = {
+			isa = PBXGroup;
+			children = (
+				A20000010000000000000006 /* lcd.h */,
+				A20000010000000000000007 /* mcu.h */,
+				A20000010000000000000008 /* mcu.cpp */,
+				A20000010000000000000009 /* mcu_interrupt.h */,
+				A2000001000000000000000A /* mcu_interrupt.cpp */,
+				A2000001000000000000000B /* mcu_opcodes.h */,
+				A2000001000000000000000C /* mcu_opcodes.cpp */,
+				A2000001000000000000000D /* mcu_timer.h */,
+				A2000001000000000000000E /* mcu_timer.cpp */,
+				A2000001000000000000000F /* pcm.h */,
+				A20000010000000000000010 /* pcm.cpp */,
+				A20000010000000000000011 /* submcu.h */,
+				A20000010000000000000012 /* submcu.cpp */,
+			);
+			name = core;
+			sourceTree = "<group>";
+		};
 		0125F98BA13C90AECD757D20 /* diskimage */ = {
 			isa = PBXGroup;
 			children = (
@@ -2156,6 +2220,7 @@
 				3359723B81FD4A5A85CC25A7 /* trap */,
 				F735F334E9A71B0F74084AF3 /* vram */,
 				E8B4A9810A71C496B1BDAAB8 /* wab */,
+				A20000030000000000000003 /* third_party */,
 				1344B38B721972677643B30F /* calendar.c */,
 				83045193F212715383979442 /* debugsnapshot.c */,
 				943B76A5E78BA16F40D81707 /* debugsub386.c */,
@@ -2392,6 +2457,8 @@
 				BE684E093AF6C21C67645ABC /* macpaddlg.m */,
 				A4BA9A22125E29F758A2BED7 /* macprefs.h */,
 				5670181AD9CCDEBB5BBFD430 /* macprefs.m */,
+				A20000010000000000000001 /* macsc55.h */,
+				A20000010000000000000002 /* macsc55.m */,
 				3B4E41A8529FA7361BD92329 /* macscrdlg.h */,
 				1053E30201A93137C062BFC2 /* macscrdlg.m */,
 				658A244AFD90886BFEE5670F /* macscrn.h */,
@@ -3382,6 +3449,7 @@
 				F4C0F1EDF407FCAD86626086 /* macmodal.m in Sources */,
 				01F4D44D350DC69F76A6C78D /* macpaddlg.m in Sources */,
 				A8DC927229E74E61CDA2A139 /* macprefs.m in Sources */,
+				A20000020000000000000002 /* macsc55.m in Sources */,
 				5AF4FD4D7C7D535911608E0E /* macscrdlg.m in Sources */,
 				9E8826FA8E63108D30681205 /* macscrn.m in Sources */,
 				0DECA247461DF8B4C61181FD /* macshader.swift in Sources */,
@@ -3390,6 +3458,12 @@
 				8BFFF7CF09C521C33EB96A66 /* macwabdlg.m in Sources */,
 				79604C4972BA5CCF8D5AE30B /* main.m in Sources */,
 				6AE3837E4D458A2983F11BD1 /* newdiskdlg.m in Sources */,
+				A20000020000000000000008 /* mcu.cpp in Sources */,
+				A2000002000000000000000A /* mcu_interrupt.cpp in Sources */,
+				A2000002000000000000000C /* mcu_opcodes.cpp in Sources */,
+				A2000002000000000000000E /* mcu_timer.cpp in Sources */,
+				A20000020000000000000010 /* pcm.cpp in Sources */,
+				A20000020000000000000012 /* submcu.cpp in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3594,6 +3668,7 @@
 					trap,
 					vram,
 					wab,
+					"third_party/nuked-sc55",
 				);
 				INFOPLIST_FILE = "sdl/macos/np2kai/np2kai-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -3808,6 +3883,7 @@
 					trap,
 					vram,
 					wab,
+					"third_party/nuked-sc55",
 				);
 				INFOPLIST_FILE = "sdl/macos/np2kai/np2kai-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (

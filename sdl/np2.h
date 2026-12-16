@@ -155,7 +155,8 @@ typedef struct {
 enum {
 	NP2_MIDI_OFF		= 0,
 	NP2_MIDI_APPLE_DLS	= 1,
-	NP2_MIDI_COREMIDI	= 2
+	NP2_MIDI_COREMIDI	= 2,
+	NP2_MIDI_SC55		= 3
 };
 
 #ifdef __cplusplus

@@ -47,6 +47,7 @@
 #import "macmenu.h"
 #import "macmidi.h"
 #import "macmodal.h"
+#import "macsc55.h"
 #import "macpaddlg.h"
 #import "macscrdlg.h"
 #import "macsnddlg.h"
@@ -73,6 +74,9 @@ enum {
 	MID_MAC_F12_KPCOMMA,
 	MID_MAC_MIDI_OFF,
 	MID_MAC_MIDI_DLS,
+	MID_MAC_MIDI_SC55,
+	MID_MAC_MIDI_SC55_ROM,
+	MID_MAC_MIDI_SC55_VOLUME,
 	MID_MAC_MIDI_APPLY,
 	MID_MAC_IDE4OPEN,
 	MID_MAC_IDE4EJECT,
@@ -401,6 +405,15 @@ static NSString *displayBasenameForPath(const OEMCHAR *path) {
 		enqueueCommand(MID_MAC_MIDI_APPLY);
 		return;
 	}
+	if (tag == MID_MAC_MIDI_SC55) {
+		macmidi_stage_selection(NP2_MIDI_SC55, NULL);
+		enqueueCommand(MID_MAC_MIDI_SC55);
+		return;
+	}
+	if ((tag == MID_MAC_MIDI_SC55_ROM) || (tag == MID_MAC_MIDI_SC55_VOLUME)) {
+		enqueueCommand((MACMENUID)tag);
+		return;
+	}
 	if (tag >= MID_MAC_MIDI_CORE_BASE) {
 		NSString *deviceName = [sender representedObject];
 		const char *utf8Name = (deviceName != nil) ? [deviceName UTF8String] : NULL;
@@ -521,6 +534,30 @@ static NSString *displayBasenameForPath(const OEMCHAR *path) {
 	[dlsItem setState:(np2oscfg.MIDIMODE == NP2_MIDI_APPLE_DLS) ? NSControlStateValueOn : NSControlStateValueOff];
 	[_midiMenu addItem:dlsItem];
 
+	[_midiMenu addItem:[NSMenuItem separatorItem]];
+
+	NSMenuItem *sc55Item = [[NSMenuItem alloc] initWithTitle:@"SC-55"
+													  action:@selector(onMenuItem:)
+											   keyEquivalent:@""];
+	[sc55Item setTarget:self];
+	[sc55Item setTag:MID_MAC_MIDI_SC55];
+	[sc55Item setState:(np2oscfg.MIDIMODE == NP2_MIDI_SC55) ? NSControlStateValueOn : NSControlStateValueOff];
+	[_midiMenu addItem:sc55Item];
+
+	NSMenuItem *sc55RomItem = [[NSMenuItem alloc] initWithTitle:@"Choose SC-55 ROM Folder…"
+														 action:@selector(onMenuItem:)
+												  keyEquivalent:@""];
+	[sc55RomItem setTarget:self];
+	[sc55RomItem setTag:MID_MAC_MIDI_SC55_ROM];
+	[_midiMenu addItem:sc55RomItem];
+
+	NSMenuItem *sc55VolumeItem = [[NSMenuItem alloc] initWithTitle:@"SC-55 Volume…"
+															action:@selector(onMenuItem:)
+													 keyEquivalent:@""];
+	[sc55VolumeItem setTarget:self];
+	[sc55VolumeItem setTag:MID_MAC_MIDI_SC55_VOLUME];
+	[_midiMenu addItem:sc55VolumeItem];
+
 	NSArray<NSString *> *destinations = macmidi_copy_destination_names();
 	if (destinations.count > 0) {
 		[_midiMenu addItem:[NSMenuItem separatorItem]];
@@ -558,6 +595,39 @@ static NSString *displayBasenameForPath(const OEMCHAR *path) {
 - (BOOL)validateMenuItem:(NSMenuItem *)menuItem {
 	NSInteger tag = [menuItem tag];
 	if (tag <= 0) {
+		return YES;
+	}
+
+	if (tag == MID_MAC_MIDI_OFF) {
+		[menuItem setState:(np2oscfg.MIDIMODE == NP2_MIDI_OFF) ? NSControlStateValueOn : NSControlStateValueOff];
+		return YES;
+	}
+	if (tag == MID_MAC_MIDI_DLS) {
+		[menuItem setState:(np2oscfg.MIDIMODE == NP2_MIDI_APPLE_DLS) ? NSControlStateValueOn : NSControlStateValueOff];
+		return YES;
+	}
+	if (tag == MID_MAC_MIDI_SC55) {
+		[menuItem setState:(np2oscfg.MIDIMODE == NP2_MIDI_SC55) ? NSControlStateValueOn : NSControlStateValueOff];
+		return YES;
+	}
+	if (tag == MID_MAC_MIDI_SC55_ROM) {
+		[menuItem setState:NSControlStateValueOff];
+		return YES;
+	}
+	if (tag == MID_MAC_MIDI_SC55_VOLUME) {
+		[menuItem setState:NSControlStateValueOff];
+		return (np2oscfg.MIDIMODE == NP2_MIDI_SC55);
+	}
+	if (tag >= MID_MAC_MIDI_CORE_BASE) {
+		NSString *deviceName = [menuItem representedObject];
+		NSString *currentDevice = (np2oscfg.MIDIOUT[0] != '\0')
+			? [NSString stringWithUTF8String:np2oscfg.MIDIOUT]
+			: nil;
+		BOOL isSelected = ((np2oscfg.MIDIMODE == NP2_MIDI_COREMIDI) &&
+						   (deviceName != nil) &&
+						   (currentDevice != nil) &&
+						   [currentDevice isEqualToString:deviceName]);
+		[menuItem setState:(isSelected ? NSControlStateValueOn : NSControlStateValueOff)];
 		return YES;
 	}
 
@@ -1072,6 +1142,25 @@ static BOOL handleDiskMenuCommand(MACMENUID menuIdentifier) {
 	return FALSE;
 }
 
+/// SC-55 ROM 폴더 선택 패널을 열어 검증·저장하고 성공 시 SC-55 모드를 활성화한다.
+static void chooseSc55RomFolderAndActivate(void) {
+	NSURL *folderURL = macsc55_run_rom_folder_panel();
+	if (folderURL == nil) {
+		return;
+	}
+	macsc55_configure_folder(folderURL, ^(NSError *error) {
+		if (error != nil) {
+			macsc55_show_error_alert(error.localizedDescription);
+			return;
+		}
+		if (np2oscfg.MIDIMODE != NP2_MIDI_SC55) {
+			macmidi_stage_selection(NP2_MIDI_SC55, NULL);
+			macmidi_apply_pending();
+			sysmng_update(SYS_UPDATEOSCFG);
+		}
+	});
+}
+
 void macmenu_exec(MACMENUID menuIdentifier) {
 	UINT updateFlags = 0;
 
@@ -1399,6 +1488,22 @@ void macmenu_exec(MACMENUID menuIdentifier) {
 			macmidi_apply_pending();
 			updateFlags |= SYS_UPDATEOSCFG;
 			break;
+
+		case MID_MAC_MIDI_SC55:
+			macmidi_apply_pending();
+			sysmng_update(SYS_UPDATEOSCFG);
+			if (!macsc55_has_saved_rom_folder()) {
+				chooseSc55RomFolderAndActivate();
+			}
+			return;
+
+		case MID_MAC_MIDI_SC55_ROM:
+			chooseSc55RomFolderAndActivate();
+			return;
+
+		case MID_MAC_MIDI_SC55_VOLUME:
+			macsc55_show_volume_panel();
+			return;
 
 		case MID_MIDIPANIC:
 			rs232c_midipanic();
