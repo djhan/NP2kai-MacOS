@@ -21,7 +21,7 @@ MacOS 27.2 이상에서 실행 가능합니다.
 ## 사용법
 
 ### 실행
-이 프로젝트를 서브모듈 포함(`git clone --recursive`)으로 clone 한 다음(이미 clone 했다면 `git submodule update --init --recursive` 실행), xcode 에서 프로젝트 파일을 열고 빌드하면 됩니다. 또는 릴리즈된 앱을 다운로드받아 더블클릭해서 실행해도 됩니다. 어느 쪽이 좋냐고요? 동전 던지기로 결정하세요. 
+이 프로젝트를 clone(`git clone --recursive`)한 다음(이미 clone 했다면 `git submodule update --init --recursive` 실행), Xcode에서 프로젝트 파일을 열고 빌드하면 됩니다(Slang 쉐이더 프레임워크 `OpenEmuShaders`는 Swift Package로 자동 다운로드됩니다). 또는 릴리즈된 앱을 다운로드받아 더블클릭해서 실행해도 됩니다. 어느 쪽이 좋냐고요? 동전 던지기로 결정하세요.
 
 ### bios 와 폰트
 앱을 실행할 때, 폰트가 정상적으로 표시되지 않는 등 문제가 발생할 수 있습니다. 
@@ -76,7 +76,7 @@ Runs on macOS 27.2 or later.
 
 ### Running
 
-Clone this project with submodules (`git clone --recursive`) — or run `git submodule update --init --recursive` if already cloned — then open the project file in Xcode and build it. Alternatively, download a released app and double-click to run it. Which one is better? Flip a coin to decide.
+Clone this project with submodules (`git clone --recursive`) — or run `git submodule update --init --recursive` if already cloned — then open the project file in Xcode and build it (`OpenEmuShaders` is resolved automatically via Swift Package Manager). Alternatively, download a released app and double-click to run it. Which one is better? Flip a coin to decide.
 
 ### BIOS and Fonts
 
@@ -137,7 +137,7 @@ macOS 27.2 以降で動作します。
 
 ### 実行
 
-このプロジェクトをサブモジュール込み（`git clone --recursive`）でcloneしたあと（すでにclone済みの場合は `git submodule update --init --recursive` を実行）、Xcodeでプロジェクトファイルを開いてビルドすればOKです。または、リリースされているアプリをダウンロードしてダブルクリックで実行しても構いません。どちらが良いかって？コイントスで決めてください。
+このプロジェクトをサブモジュール込み（`git clone --recursive`）でcloneしたあと（すでにclone済みの場合は `git submodule update --init --recursive` を実行）、Xcodeでプロジェクトファイルを開いてビルドすればOKです（`OpenEmuShaders` はSwift Package Manager経由で自動的に取得されます）。または、リリースされているアプリをダウンロードしてダブルクリックで実行しても構いません。どちらが良いかって？コイントスで決めてください。
 
 ### BIOSとフォント
 
@@ -179,6 +179,7 @@ AIがなかったらここまで作れなかったと思います。気になる
 
 ## Change Log
 
+- 2026-12-17: `OpenEmu-Shaders` 포크(`v1.30.1`)로 공백 전용 `#pragma parameter` 설명 및 `parameters` 키 생략 프리셋 오버라이드를 지원하고, `third_party/OpenEmu-Shaders` 서브모듈을 제거해 Remote Swift Package(`XCFramework`) 연동으로 전환. 상세는 [Docs](Docs/openemu_shaders_spm_migration.md) 참조.
 - 2026-12-15: Xcode 27.2 기준 potential-bug 경고 4건 수정 (`wab.c` `-Wuninitialized`, `videofilter.c`/`sxsi.c` `-Wreturn-type` ×3). 상세는 [Docs](Docs/potential_bug_warnings_fix.md) 참조.
 - 2026-12-15: `sdl/dosio.c`의 `file_attr_c()` 무한 재귀 및 `debugsub386.c`의 `debugsub_flags()` 손상(업스트림 회귀) 수정. 빌드 경고 감소를 위해 `CLANG_WARN_STRICT_PROTOTYPES = NO` 설정 적용.
 - 이전 변경 이력은 [history.md](history.md) 참고.

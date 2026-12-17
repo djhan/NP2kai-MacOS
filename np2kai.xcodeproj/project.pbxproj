@@ -26,7 +26,6 @@
 		039AC7C0DADAE65B8882190D /* bios1a.c in Sources */ = {isa = PBXBuildFile; fileRef = F9D78DD76317E45CA379B2A1 /* bios1a.c */; };
 		03B41721A1A7C3CD0D6421E8 /* extF80_lt_quiet.c in Sources */ = {isa = PBXBuildFile; fileRef = 7C2CDD835985C67519D73EB8 /* extF80_lt_quiet.c */; };
 		049A8B75B823A7ED87E3281C /* f16_eq_signaling.c in Sources */ = {isa = PBXBuildFile; fileRef = 0D7A4416160406FA06EB39D2 /* f16_eq_signaling.c */; };
-		04A5BAFE77AA0A9EA85AF33C /* FilterChain+Shader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C11A6594AA46BF575CC16A1 /* FilterChain+Shader.swift */; };
 		05E259288BFEBBA276AADE45 /* s_commonNaNToF128UI.c in Sources */ = {isa = PBXBuildFile; fileRef = 5FD79AC3F40AF27A0BBF754B /* s_commonNaNToF128UI.c */; };
 		05E73338EE7F5C875F3CB265 /* utf8ucs2.c in Sources */ = {isa = PBXBuildFile; fileRef = 043613235F801768FDDEE1C6 /* utf8ucs2.c */; };
 		06A46D09A24DF294F9098C7A /* ucs4utf8.c in Sources */ = {isa = PBXBuildFile; fileRef = 838ECCFEA38FA95FFC4885CA /* ucs4utf8.c */; };
@@ -42,16 +41,13 @@
 		08F75D260A2EF2F34F265CFA /* f128_to_extF80.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C68EE664B46A0FCC7F402A7 /* f128_to_extF80.c */; };
 		08F963634FB11E16DC0E3249 /* pegc.c in Sources */ = {isa = PBXBuildFile; fileRef = 7283B043A0D99F17D3B2BB66 /* pegc.c */; };
 		0956C71CA4B4DE1013D65EE5 /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1467F157903C3E648227D88A /* IOKit.framework */; };
-		096643DE12F1F3A9C222930F /* libCGLSLang.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 148FA03A2A5D3E77F1C8E49E /* libCGLSLang.a */; };
 		09929D690EE0CAB8A2F4E052 /* milstr.c in Sources */ = {isa = PBXBuildFile; fileRef = FF7E8455DA756D01BB9FB469 /* milstr.c */; };
 		09C112D293D71A7F23E2C540 /* shaders in Resources */ = {isa = PBXBuildFile; fileRef = F50693149F5685F89D68E267 /* shaders */; };
 		09D9248450F53E004F1E3DD3 /* extF80_rem.c in Sources */ = {isa = PBXBuildFile; fileRef = DC5CF5F9D5E504C9A8726FD6 /* extF80_rem.c */; };
 		0A745C27EF676BC4E1E7FB21 /* macmenu.m in Sources */ = {isa = PBXBuildFile; fileRef = 118EB5CF0794199B8AF6406C /* macmenu.m */; };
 		0C584BC09F524FFC316EAC54 /* sdrawq16.c in Sources */ = {isa = PBXBuildFile; fileRef = A8BCFC2732A3CB1442CB313E /* sdrawq16.c */; };
 		0CA2CA53E5659BD12E27866C /* s_propagateNaNF128UI.c in Sources */ = {isa = PBXBuildFile; fileRef = 730E33FF9208127FB097EEE1 /* s_propagateNaNF128UI.c */; };
-		0CA489B3EDB6E4EE5E99A275 /* ShaderPassCompiler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44EF0D04A882CD6232A90943 /* ShaderPassCompiler.swift */; };
 		0D01EC0020D05C79A2F60CAF /* vram.c in Sources */ = {isa = PBXBuildFile; fileRef = E6BF7A2B4EE00E1A0129A83C /* vram.c */; };
-		0D831579FFE8FBB742C18E1B /* ShaderPassCompiler+Reflection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00CEEFD8819F13AB9D52F2C9 /* ShaderPassCompiler+Reflection.swift */; };
 		0DBE6405A7294170C7F54E79 /* ia32.c in Sources */ = {isa = PBXBuildFile; fileRef = 706FF90A30142004F156B7BB /* ia32.c */; };
 		0DECA247461DF8B4C61181FD /* macshader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EE0056C5308A1EAFC2BCD79 /* macshader.swift */; };
 		0EA1339B4DE0178717AEB0A7 /* f128_to_i32_r_minMag.c in Sources */ = {isa = PBXBuildFile; fileRef = C45AD9B3118E34AC0FB040EA /* f128_to_i32_r_minMag.c */; };
@@ -63,7 +59,6 @@
 		0FCACEAEE27ABA2F790D8F48 /* gcircle.c in Sources */ = {isa = PBXBuildFile; fileRef = 0C5244C8E16C4A4AAEC0F515 /* gcircle.c */; };
 		1041B4F225B38F287F89640F /* s_addMagsF128.c in Sources */ = {isa = PBXBuildFile; fileRef = 301097D5209E8DB9C5B0D090 /* s_addMagsF128.c */; };
 		104330905BE0029BCFDB6001 /* nevent.c in Sources */ = {isa = PBXBuildFile; fileRef = A466F202E0DCB3F199935618 /* nevent.c */; };
-		107ED33DC3B0C9120F9A8E12 /* ShaderReflection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C48F1EB23E6DA023C5CF30FF /* ShaderReflection.swift */; };
 		10C4B585F6433A1A9F9B758B /* gline.c in Sources */ = {isa = PBXBuildFile; fileRef = 7E8A14418B6F346C1800D2A4 /* gline.c */; };
 		10ECFF264CC75DA09D38C0C2 /* s_addMagsF64.c in Sources */ = {isa = PBXBuildFile; fileRef = 7CD5EB7ACF15044B4356694C /* s_addMagsF64.c */; };
 		11024B80484A17D1A43EF46E /* opntimer.c in Sources */ = {isa = PBXBuildFile; fileRef = F82F542A5FC5CBA237D5EE4B /* opntimer.c */; };
@@ -75,15 +70,12 @@
 		131A9E07C3CAB5D598ECD830 /* f32_to_ui64.c in Sources */ = {isa = PBXBuildFile; fileRef = 61BBDD840E8E4F136F545D0E /* f32_to_ui64.c */; };
 		147559866079ED6CFF010BFE /* opngenc.c in Sources */ = {isa = PBXBuildFile; fileRef = AD8D578D24DA7217770758C9 /* opngenc.c */; };
 		147A2624BAB1ECDCF48A0DCC /* f64_to_ui32.c in Sources */ = {isa = PBXBuildFile; fileRef = E001E791396F92A8BBCB32EC /* f64_to_ui32.c */; };
-		14B84DF9C1DFF72D706AA4D7 /* Scanner+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = C58F506369FB63602E97B5C0 /* Scanner+Extensions.swift */; };
 		15C05E9DE2A2E990474B37E7 /* ui64_to_f128.c in Sources */ = {isa = PBXBuildFile; fileRef = 24417EF8CA283B7A7A4DCCAA /* ui64_to_f128.c */; };
 		15ED683D39969D98F03161C6 /* board118.c in Sources */ = {isa = PBXBuildFile; fileRef = 847269DCDDA0F82AE47365C5 /* board118.c */; };
 		1666CE72EA4339B57E57BB01 /* s_addMagsExtF80.c in Sources */ = {isa = PBXBuildFile; fileRef = 2978A21C39C52456FF294290 /* s_addMagsExtF80.c */; };
 		166D24151B87E178A6EE86BC /* f128_to_i64.c in Sources */ = {isa = PBXBuildFile; fileRef = AF089D6EF4BC7888BBF40D00 /* f128_to_i64.c */; };
 		167E92ACE2C478D104D7FD2F /* joymng.c in Sources */ = {isa = PBXBuildFile; fileRef = 340CEDDBA700644F3C4C5AC2 /* joymng.c */; };
-		16C617590B298F3C223E1E28 /* CoreImage.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B4E17CA76D0811DD1C82328D /* CoreImage.framework */; };
 		17204D9AD763C5D1FCA3A51E /* f32_sub.c in Sources */ = {isa = PBXBuildFile; fileRef = C0ED1D6C8914FE4488D7571A /* f32_sub.c */; };
-		174B0D7C7995101E27B30D47 /* OpenEmuShaders.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F5E8355642BD5EF6DE7D39F3 /* OpenEmuShaders.framework */; };
 		185763B43FA719DEAAF4B37B /* misc_inst.c in Sources */ = {isa = PBXBuildFile; fileRef = 186477D0C71FDDC0B18AA6B7 /* misc_inst.c */; };
 		188C1F34BA070B990C894964 /* softfloat.c in Sources */ = {isa = PBXBuildFile; fileRef = 72FED8BF8EA5769A81AB992F /* softfloat.c */; };
 		191C28AA12F207FF8B2C5AC0 /* soundrom.c in Sources */ = {isa = PBXBuildFile; fileRef = 22B86C73D4C16355CCF31442 /* soundrom.c */; };
@@ -106,7 +98,6 @@
 		1F0848001EFFAC590E510B84 /* psggenc.c in Sources */ = {isa = PBXBuildFile; fileRef = 023A7F48964D088084DE5E43 /* psggenc.c */; };
 		1F9D8C53A0BF8EF814F7D65C /* fdc.c in Sources */ = {isa = PBXBuildFile; fileRef = CDE1B6F17654B4A117D9077D /* fdc.c */; };
 		1FF3DFCFA04AC9922157356B /* boardmo.c in Sources */ = {isa = PBXBuildFile; fileRef = 20E402FABD728724A60B0316 /* boardmo.c */; };
-		2035EB25AC6EB4AFDCDAE69B /* ShaderParameter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14079BB0F12D3DCFE745F74D /* ShaderParameter.swift */; };
 		203958327296F49A4F197AB2 /* parts.c in Sources */ = {isa = PBXBuildFile; fileRef = 86671346C14149BDB1A8C325 /* parts.c */; };
 		2080CF400CFED12BEF4FC555 /* ui32_to_f128M.c in Sources */ = {isa = PBXBuildFile; fileRef = 6FE8C8D8EB61E59BD4312441 /* ui32_to_f128M.c */; };
 		209309D3106F9F3487810D6B /* f16_to_ui32.c in Sources */ = {isa = PBXBuildFile; fileRef = 2B52431655BF19374077BC45 /* f16_to_ui32.c */; };
@@ -188,15 +179,12 @@
 		3CB28F1A1654D4F3F1A6B8B5 /* fmgen_opm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3678A8D779F7CEEE904AC01C /* fmgen_opm.cpp */; };
 		3CB34F76CF42C399D2F55430 /* fontx1.c in Sources */ = {isa = PBXBuildFile; fileRef = 26A34D21F8071B5710579C76 /* fontx1.c */; };
 		3D2028C104747DE40E8FBADF /* cpuio.c in Sources */ = {isa = PBXBuildFile; fileRef = 38D883638791843AE2843B04 /* cpuio.c */; };
-		3DAC1A1B4D23588B7DA3EADC /* PixelBuffer.swift in Sources */ = {isa = PBXBuildFile; fileRef = DEAB3F45A4651D525959AF41 /* PixelBuffer.swift */; };
 		3DF3F10EA764C4C5C4192FC0 /* dmav30.c in Sources */ = {isa = PBXBuildFile; fileRef = E2FBC5AEF8E101E1733BF46E /* dmav30.c */; };
-		3E4F5AC2618A44699BD662AA /* SlangCompiler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91B14068126F8DDCF7211DE2 /* SlangCompiler.swift */; };
 		3E9774460D89A9E3B1515BE5 /* gpaint.c in Sources */ = {isa = PBXBuildFile; fileRef = 1E824164774FF0199B3A1510 /* gpaint.c */; };
 		3F086DD6D5C0969624A967FD /* smpu98.c in Sources */ = {isa = PBXBuildFile; fileRef = 980EEA16602050D3F88404AE /* smpu98.c */; };
 		3F582D2BD39EC9F11CA766E8 /* s_shortShiftLeft128.c in Sources */ = {isa = PBXBuildFile; fileRef = F678EF4F36A0B7BBEF59801B /* s_shortShiftLeft128.c */; };
 		40FE899BD4428926D904724E /* i64_to_f16.c in Sources */ = {isa = PBXBuildFile; fileRef = 646B46A7BA2FFCD6CDAB299E /* i64_to_f16.c */; };
 		4114A5018BC609B1AC66394B /* f32_eq.c in Sources */ = {isa = PBXBuildFile; fileRef = F0688C8CC22A94EF4268D4DD /* f32_eq.c */; };
-		4137BD8813FE2500AE598FA5 /* CompiledShader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 881233F8702B5BB711A2AB7F /* CompiledShader.swift */; };
 		41AA5EBAA0B630CEE059412C /* ct1741c.c in Sources */ = {isa = PBXBuildFile; fileRef = 6975364175AC49D0B5D64098 /* ct1741c.c */; };
 		41C2F5E26D91B74C9D2D5AD9 /* macmidi.m in Sources */ = {isa = PBXBuildFile; fileRef = BA9E19DABA14FA2A521C591F /* macmidi.m */; };
 		420B32EE74A887B0EB5C0F48 /* task.c in Sources */ = {isa = PBXBuildFile; fileRef = 88FC9555A67F5425ADCB4CDC /* task.c */; };
@@ -204,7 +192,6 @@
 		42AA40A2F8A94BE64B8B2E29 /* f64_sub.c in Sources */ = {isa = PBXBuildFile; fileRef = 940F50E549C9EEE6FF711A7B /* f64_sub.c */; };
 		42AF9476F483968C52576C54 /* f64_sqrt.c in Sources */ = {isa = PBXBuildFile; fileRef = 0FAF8F846FD6338E18FB4F94 /* f64_sqrt.c */; };
 		435744E973A045DFD4E983D5 /* s_shortShiftRight128.c in Sources */ = {isa = PBXBuildFile; fileRef = 73335683C038E4C5E4641DE6 /* s_shortShiftRight128.c */; };
-		43C82F550C85C6297CED5BAB /* ShaderPassBindings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51FDB6A8CADDDCC511249285 /* ShaderPassBindings.swift */; };
 		43CA6777CDC2A2B49FFB8602 /* s_shiftRightJam128Extra.c in Sources */ = {isa = PBXBuildFile; fileRef = 6B9DC44178CE085DDA8408BC /* s_shiftRightJam128Extra.c */; };
 		43FC1E2D82F8EAB4FBBCFED7 /* ui64_to_f16.c in Sources */ = {isa = PBXBuildFile; fileRef = 34FF5AAC9071D6C0FE1C70F6 /* ui64_to_f16.c */; };
 		44F3777DD75F67C6E0CDF135 /* keystat.c in Sources */ = {isa = PBXBuildFile; fileRef = 226203A47B58E70BA5758514 /* keystat.c */; };
@@ -283,7 +270,6 @@
 		62D68BEF1E40D41F83ADD87B /* extF80M_le.c in Sources */ = {isa = PBXBuildFile; fileRef = 72AA01682374B49A99FA2B57 /* extF80M_le.c */; };
 		631C0AF4FDC0F30525AB3255 /* fdd_dcp.c in Sources */ = {isa = PBXBuildFile; fileRef = FAF48BB3E805B082F56AAC5E /* fdd_dcp.c */; };
 		635F825C2F034981FD5F6A91 /* f128M_add.c in Sources */ = {isa = PBXBuildFile; fileRef = 85B563E683BE3528AD6D28BD /* f128M_add.c */; };
-		6391BD1B8C865D7D001E58E3 /* ShaderCompilerOptions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89EC4D3818CA4EC775566111 /* ShaderCompilerOptions.swift */; };
 		646B65AE3E940344D9F12C85 /* board86.c in Sources */ = {isa = PBXBuildFile; fileRef = 7391CBC040A557298156C18E /* board86.c */; };
 		64951A907A38812033B05A5E /* f64_add.c in Sources */ = {isa = PBXBuildFile; fileRef = 146ED7B13E6194B91DEC6123 /* f64_add.c */; };
 		650BF2236C3C3C593E04A8DA /* f64_eq.c in Sources */ = {isa = PBXBuildFile; fileRef = 6933FAF3C4CF87A50A77BE64 /* f64_eq.c */; };
@@ -313,7 +299,6 @@
 		6E00524FF8DFE0E045ECEAE7 /* sasiio.c in Sources */ = {isa = PBXBuildFile; fileRef = 6775B64759DC16C7B3C76872 /* sasiio.c */; };
 		6E619FC9D82F65056497A38C /* fontmng.c in Sources */ = {isa = PBXBuildFile; fileRef = 457C8F807297AF0565238FF7 /* fontmng.c */; };
 		6E647E3D286FC2C554B7662D /* ui32_to_f128.c in Sources */ = {isa = PBXBuildFile; fileRef = EF378B975021E9168B4B24B3 /* ui32_to_f128.c */; };
-		6E7937B43E2E141DDB6F5E30 /* SlangShader.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEA4AA56E25278561411E9D2 /* SlangShader.swift */; };
 		6EAA95989684003CB1E7BC48 /* commng.c in Sources */ = {isa = PBXBuildFile; fileRef = CFA3561DBCCE3E00B20805FD /* commng.c */; };
 		6F114912BE442BEA0408CA0E /* s_approxRecip32_1.c in Sources */ = {isa = PBXBuildFile; fileRef = 45AD930973C62EDEE09ED3F0 /* s_approxRecip32_1.c */; };
 		6F8B4B20003AF502F111E2BD /* s_shiftRightJam64.c in Sources */ = {isa = PBXBuildFile; fileRef = F09B7DC2646F57B975AF35B6 /* s_shiftRightJam64.c */; };
@@ -324,7 +309,6 @@
 		709B8B3FBA06D41FA6DA6B25 /* extF80_mul.c in Sources */ = {isa = PBXBuildFile; fileRef = 3161A1D030F2EB0A6127078A /* extF80_mul.c */; };
 		7117AB3EB0D270CB1158A8E2 /* f32_to_extF80M.c in Sources */ = {isa = PBXBuildFile; fileRef = 4B819C11E3305DBDB671AA14 /* f32_to_extF80M.c */; };
 		711EF6F2E0AF9E5134A2D17E /* extF80M_to_i32.c in Sources */ = {isa = PBXBuildFile; fileRef = D35203F10C945B88B8184A4A /* extF80M_to_i32.c */; };
-		71E31B5635D9D99D17255207 /* libCSPIRVCross.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 49481358F6B01E1E616F9F1C /* libCSPIRVCross.a */; };
 		72C0F89BF7B5098B5D1FE639 /* fdd_nfd.c in Sources */ = {isa = PBXBuildFile; fileRef = 1500F508C74F23D682CB0D24 /* fdd_nfd.c */; };
 		72D102BAE3DB7567100B1305 /* boardws.c in Sources */ = {isa = PBXBuildFile; fileRef = 9C4009C0F5AD5248C9FC224C /* boardws.c */; };
 		7331761189AE4D561E05BD5B /* ymfm_opn.cpp in Sources */ = {isa = PBXBuildFile; fileRef = BB68BB92C483FB29FB6D1B17 /* ymfm_opn.cpp */; };
@@ -338,7 +322,6 @@
 		75591BB3A43655A8AC0D9CE0 /* mousemng.c in Sources */ = {isa = PBXBuildFile; fileRef = 992987EF953413453316672A /* mousemng.c */; };
 		75D3D8C809828477F3CDA34D /* sxsicd.c in Sources */ = {isa = PBXBuildFile; fileRef = 9C2FC1DFA8D99651C6FE2E4E /* sxsicd.c */; };
 		75FC4497D48D053C8C675684 /* f128_mulAdd.c in Sources */ = {isa = PBXBuildFile; fileRef = A0F6A5EB301A48129DD23486 /* f128_mulAdd.c */; };
-		7643482CAEBE58A8C1712FF6 /* String+Version.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F26FA37717531E2B823B8E7 /* String+Version.swift */; };
 		76AB3EFEF14C819CAD834B89 /* f128M_rem.c in Sources */ = {isa = PBXBuildFile; fileRef = F91808236077014FC994B4BE /* f128M_rem.c */; };
 		77CDEAF097508F70AC9556F6 /* f64_mulAdd.c in Sources */ = {isa = PBXBuildFile; fileRef = 6489ED896E7AABDAE0C377C7 /* f64_mulAdd.c */; };
 		7855FAE02A3FC93B12F0E879 /* s_shortShiftRightJam64Extra.c in Sources */ = {isa = PBXBuildFile; fileRef = 4A74DB969500A836AAF41A85 /* s_shortShiftRightJam64Extra.c */; };
@@ -349,9 +332,7 @@
 		79E43D105E3F9462A726AD21 /* ui64_to_f128M.c in Sources */ = {isa = PBXBuildFile; fileRef = A1E641FD785DAE0D1B9D30E2 /* ui64_to_f128M.c */; };
 		7B22ADF963A1DABF9B052E4A /* extF80M_to_ui32.c in Sources */ = {isa = PBXBuildFile; fileRef = 9966CB141EB8527F1C5AC2AF /* extF80M_to_ui32.c */; };
 		7B8B45DEAD27163AA8785960 /* extF80M_eq_signaling.c in Sources */ = {isa = PBXBuildFile; fileRef = 2F27F7CDD143E7F45D23669C /* extF80M_eq_signaling.c */; };
-		7B90484B86BCD61DCFE45CB8 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8C09256AF373A54090D0A88 /* Config.swift */; };
 		7BAA5E7DDC7944FD0A4C914A /* f32_to_ui64_r_minMag.c in Sources */ = {isa = PBXBuildFile; fileRef = 8469EF67321E072F73F3D897 /* f32_to_ui64_r_minMag.c */; };
-		7C58688960F2F66CE184B9AE /* OpenEmuShaders.h in Headers */ = {isa = PBXBuildFile; fileRef = 7ED013C18CA84EA94AECF864 /* OpenEmuShaders.h */; settings = {ATTRIBUTES = (Public, ); }; };
 		7CCB0A6EBFCE7DCA02ED336D /* scrndraw.c in Sources */ = {isa = PBXBuildFile; fileRef = F436FF14DEFDC217EF8883EC /* scrndraw.c */; };
 		7D14319ACA8537E8D0D528D7 /* rhythmc.c in Sources */ = {isa = PBXBuildFile; fileRef = 097E4B65C17E2130A2F8145F /* rhythmc.c */; };
 		7DAEB6F1441A653AFD7E98F1 /* groll.c in Sources */ = {isa = PBXBuildFile; fileRef = 8E71C3CBA9841A2A644DFD29 /* groll.c */; };
@@ -367,16 +348,13 @@
 		7FB5CB932AAD8045C7EBFE20 /* f16_to_f128M.c in Sources */ = {isa = PBXBuildFile; fileRef = CB0C18B42EC6A658F582823E /* f16_to_f128M.c */; };
 		7FCF89990A5522BF3C21461F /* f32_le.c in Sources */ = {isa = PBXBuildFile; fileRef = EAE6714342071E9D6FAD3ABF /* f32_le.c */; };
 		7FF2203470F0B8800FEB73AD /* extF80_lt.c in Sources */ = {isa = PBXBuildFile; fileRef = B1B4118F8A895ADDA3AC5CC5 /* extF80_lt.c */; };
-		800D66C5419FAC32909AA304 /* ShaderPassSemantics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D63C8AE57868BC31F6C3B7F /* ShaderPassSemantics.swift */; };
 		806A6FE346C898B5B6456DFD /* necio.c in Sources */ = {isa = PBXBuildFile; fileRef = 8C6ABD5F81136FF53F7F16E6 /* necio.c */; };
-		809230CF4C4519AB7154A231 /* CompiledShaderContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6181C6B14193CC49C84664E /* CompiledShaderContainer.swift */; };
 		81722C59FAF43955AEC3BD09 /* f16_lt_quiet.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B3EB629112E33F1132D3763 /* f16_lt_quiet.c */; };
 		8191C14A1BDD54AEF37C7DAD /* artic.c in Sources */ = {isa = PBXBuildFile; fileRef = 0988E57831308422767C6FE6 /* artic.c */; };
 		81EDF6389AC826CDAFBCAF46 /* extF80_to_ui32.c in Sources */ = {isa = PBXBuildFile; fileRef = 3C0DD0BA38B6730A96A26673 /* extF80_to_ui32.c */; };
 		81F56FA7F355EEF8A201D8A8 /* s_roundToI32.c in Sources */ = {isa = PBXBuildFile; fileRef = E28C1684A7CE987FC69BDDFC /* s_roundToI32.c */; };
 		820BA9772A797C2E3A39E8D2 /* fontpc88.c in Sources */ = {isa = PBXBuildFile; fileRef = 11BCC5D5B71D35877C9D4122 /* fontpc88.c */; };
 		826706F3EE4388F37B5E866E /* f16_lt.c in Sources */ = {isa = PBXBuildFile; fileRef = 359AB2654E0CC7BFDA21063D /* f16_lt.c */; };
-		82BFF136CF48CF4CC79AA761 /* MetalKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 93DF3484CDABBFC39BE36132 /* MetalKit.framework */; };
 		836FAF494673AB6B95D8DA28 /* extF80M_sub.c in Sources */ = {isa = PBXBuildFile; fileRef = 63447FCFED144D7A5D38C895 /* extF80M_sub.c */; };
 		8400D600D41B337072EF8250 /* s_shortShiftRightJam128.c in Sources */ = {isa = PBXBuildFile; fileRef = 47120B1339981DE463921E76 /* s_shortShiftRightJam128.c */; };
 		8437710E779198DECBA864D7 /* s_f32UIToCommonNaN.c in Sources */ = {isa = PBXBuildFile; fileRef = 303294395438A59AE8DCB026 /* s_f32UIToCommonNaN.c */; };
@@ -386,7 +364,6 @@
 		87F519F331C6E1BE7FEBBB87 /* fmgen_fmgwrap.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A7C6C743AFAD74E9FB9DFC57 /* fmgen_fmgwrap.cpp */; };
 		8925BA7F8BEA96CD657EC4E6 /* boardlol.c in Sources */ = {isa = PBXBuildFile; fileRef = 03DEF30BDE0EBE9727E1DDEB /* boardlol.c */; };
 		89791F345F6C74723626FD49 /* s_f64UIToCommonNaN.c in Sources */ = {isa = PBXBuildFile; fileRef = 534C3C828265ED1F8EFD59FB /* s_f64UIToCommonNaN.c */; };
-		898735CC71BDD453BDD5F321 /* ShaderModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B047C60CC3CA7D46531B617 /* ShaderModel.swift */; };
 		8A094B8CA632D0B225EA2D92 /* extF80M_le_quiet.c in Sources */ = {isa = PBXBuildFile; fileRef = 3174AA2271E3B11CF8F34D03 /* extF80M_le_quiet.c */; };
 		8ACEE67D92D292B28886435A /* extF80_to_f128.c in Sources */ = {isa = PBXBuildFile; fileRef = 79C27CEADAEC4FF123609F6B /* extF80_to_f128.c */; };
 		8AD72CAAC7C7249102500263 /* s_extF80UIToCommonNaN.c in Sources */ = {isa = PBXBuildFile; fileRef = FAB9A800A25CDD9D095BD152 /* s_extF80UIToCommonNaN.c */; };
@@ -402,12 +379,10 @@
 		8DD7718C46E4EB32897C8F77 /* extF80M_sqrt.c in Sources */ = {isa = PBXBuildFile; fileRef = 7A7CB8E5762DECCD761355FF /* extF80M_sqrt.c */; };
 		8E4F284DA14809F072F015B9 /* makegrph.c in Sources */ = {isa = PBXBuildFile; fileRef = A21CA84A49BB9FD1CEFCE37F /* makegrph.c */; };
 		8ED70470C10E9938DCF5E618 /* ui32_to_f64.c in Sources */ = {isa = PBXBuildFile; fileRef = 6860B1F0F60A484546AEC26D /* ui32_to_f64.c */; };
-		90CA824384D0B492DCDA7F3D /* CompilerEnums.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B3758D72EE9E79725781ECB /* CompilerEnums.swift */; };
 		916F0E0F5A33C1894CA69221 /* inst_table.c in Sources */ = {isa = PBXBuildFile; fileRef = B8BDE531105FEDF0963E5E8D /* inst_table.c */; };
 		917A007BE2C5B360B95DAA72 /* extF80M_roundToInt.c in Sources */ = {isa = PBXBuildFile; fileRef = 47D5CD3825D4AA8168E487DC /* extF80M_roundToInt.c */; };
 		919D50F8DBE5087C65371992 /* disasm.c in Sources */ = {isa = PBXBuildFile; fileRef = 91883F53D999E320B87FCEAD /* disasm.c */; };
 		91EFC6085D1B2BE07E2ACC90 /* fmgen_psg.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 77B113FCC2A42DA5377DD28C /* fmgen_psg.cpp */; };
-		929DFA209D331448A35442EB /* SourceParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82B81B59C5BB59552AB1E94E /* SourceParser.swift */; };
 		9365797FCFB589FEDD65A41B /* s_countLeadingZeros8.c in Sources */ = {isa = PBXBuildFile; fileRef = 483DCF515E13F313EBA33290 /* s_countLeadingZeros8.c */; };
 		940336B935F3D5569347CD71 /* egc.c in Sources */ = {isa = PBXBuildFile; fileRef = FE7B363C490EA5596A860708 /* egc.c */; };
 		9417DA52A5534B432EA96F3D /* s_normSubnormalF16Sig.c in Sources */ = {isa = PBXBuildFile; fileRef = 1A019E2D680E4F08E7CFC4D2 /* s_normSubnormalF16Sig.c */; };
@@ -439,7 +414,6 @@
 		9BFACEAC3F684B4F45530AA7 /* img_strres.c in Sources */ = {isa = PBXBuildFile; fileRef = DC1C3ED03391E837C57705C5 /* img_strres.c */; };
 		9C0CA24AC84DC3EB05ABB554 /* cmserial.c in Sources */ = {isa = PBXBuildFile; fileRef = 3DC1064E746EE3AC571EC077 /* cmserial.c */; };
 		9C62E73D5A917AFEBD81C423 /* gscreen.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D290100B18324DC4B6A6234 /* gscreen.c */; };
-		9CD21536DD8BBC0B8700DFF5 /* ShaderPassCompiler+Compiled.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF6AEF464F70DE4D366E1707 /* ShaderPassCompiler+Compiled.swift */; };
 		9D6A990D5064C372A0F6C24D /* timing.c in Sources */ = {isa = PBXBuildFile; fileRef = 5EACE00784F2ADC4E1CB4660 /* timing.c */; };
 		9DA0F6A5D51F47C818A6ACBA /* GameController.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0EC1BC2839CE882887C501E4 /* GameController.framework */; };
 		9DA23AD8363896182987921C /* maccfgdlg.m in Sources */ = {isa = PBXBuildFile; fileRef = 90F3F098A0D61E1FA3077D47 /* maccfgdlg.m */; };
@@ -471,7 +445,6 @@
 		A71ABE8A191B3C3B9876B1B2 /* f128_roundToInt.c in Sources */ = {isa = PBXBuildFile; fileRef = C70D461F3337B394D5A0CB25 /* f128_roundToInt.c */; };
 		A720856A5ADBEFD96DBF1993 /* bios12.c in Sources */ = {isa = PBXBuildFile; fileRef = 4617022F291CA279F93C85CC /* bios12.c */; };
 		A7A8E9311B4D87E8DCC94422 /* extF80_to_ui32_r_minMag.c in Sources */ = {isa = PBXBuildFile; fileRef = 0B050BC748828F2396294FC8 /* extF80_to_ui32_r_minMag.c */; };
-		A7E4B495946A72EE584D0BE5 /* Metal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F9B6FD0F2BCBA99AFBFD6412 /* Metal.framework */; };
 		A81FF14D43D6711CFE424488 /* f128_to_f16.c in Sources */ = {isa = PBXBuildFile; fileRef = 9995656A8B0C9D1D07AC7360 /* f128_to_f16.c */; };
 		A8329C4FD1267C16B4D87396 /* extF80M_to_f16.c in Sources */ = {isa = PBXBuildFile; fileRef = ECAD7C24AF13C6435764DFB5 /* extF80M_to_f16.c */; };
 		A8DC927229E74E61CDA2A139 /* macprefs.m in Sources */ = {isa = PBXBuildFile; fileRef = 5670181AD9CCDEBB5BBFD430 /* macprefs.m */; };
@@ -482,11 +455,9 @@
 		AB98D1DAD9D0C9784768F953 /* oplgeng.c in Sources */ = {isa = PBXBuildFile; fileRef = EDFA4C26D74FFF860AD25565 /* oplgeng.c */; };
 		ABA25A8AFF029C0481C1F099 /* ymfm_pcm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = B8EF26C57A6F7DF482F1C631 /* ymfm_pcm.cpp */; };
 		ACD28622EACDFDAFD4CED7EF /* f16_to_i32_r_minMag.c in Sources */ = {isa = PBXBuildFile; fileRef = 2445561803A975D59BC54504 /* f16_to_i32_r_minMag.c */; };
-		ACDC8A1EF57996D71A73207F /* Logging.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1C5D766992C26E2F320009FE /* Logging.swift */; };
 		ACFC2A94905F6D63F9FB5582 /* hostdrv.c in Sources */ = {isa = PBXBuildFile; fileRef = B442CCE89D67554F1CC9FD0B /* hostdrv.c */; };
 		AD056A401A593BE6FC0C5DB6 /* s_approxRecipSqrt32_1.c in Sources */ = {isa = PBXBuildFile; fileRef = 2D0D17888452AE59B7154A00 /* s_approxRecipSqrt32_1.c */; };
 		AD56E0222BC7B39A9161A88C /* s_shiftRightJam128.c in Sources */ = {isa = PBXBuildFile; fileRef = A2F63A9F31EBBA01C6B33FC1 /* s_shiftRightJam128.c */; };
-		AD8A1FCB12321158B9F48F76 /* FilterChain.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9222C9C912475F9E8974CC8 /* FilterChain.swift */; };
 		AE26B42258F4292F537185B4 /* f32_lt.c in Sources */ = {isa = PBXBuildFile; fileRef = CD482A8A015A1024C47F79D0 /* f32_lt.c */; };
 		B09BB14A0433D39B59D32E63 /* s_normRoundPackToExtF80.c in Sources */ = {isa = PBXBuildFile; fileRef = AA04A2494E5BD95A8EE32F64 /* s_normRoundPackToExtF80.c */; };
 		B0A1F53AC15E353A3941915C /* f128_le_quiet.c in Sources */ = {isa = PBXBuildFile; fileRef = F3BF6D657318FD1AD126D482 /* f128_le_quiet.c */; };
@@ -496,7 +467,6 @@
 		B27A4F522DDBE3C18092698B /* ctrl_trans.c in Sources */ = {isa = PBXBuildFile; fileRef = 61920DE57CFFC2934915B22B /* ctrl_trans.c */; };
 		B2D28490054CFEEA540CA992 /* bios18.c in Sources */ = {isa = PBXBuildFile; fileRef = E64C737722E17101CBB1BA77 /* bios18.c */; };
 		B31DD0676D904ECE99A6EDFE /* ct1745io.c in Sources */ = {isa = PBXBuildFile; fileRef = 1AE4289B3055E93776BB8C1A /* ct1745io.c */; };
-		B3B434D9269DC2B3AC9B4352 /* Screenshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01FD20122A6C06D9A8492979 /* Screenshot.swift */; };
 		B4D7E98A14EA951353E33F89 /* fpdummy.c in Sources */ = {isa = PBXBuildFile; fileRef = 1D73C0B1D645C20F1CE0C5D9 /* fpdummy.c */; };
 		B525B3AE4C46EEE2851C6649 /* f128_lt_quiet.c in Sources */ = {isa = PBXBuildFile; fileRef = F7C7E019088008ECA6EE8CE8 /* f128_lt_quiet.c */; };
 		B53C31FA6635007495D3C7AF /* f32_mulAdd.c in Sources */ = {isa = PBXBuildFile; fileRef = 1A7DB9561407BB0DBBAE606E /* f32_mulAdd.c */; };
@@ -532,8 +502,6 @@
 		C17588F448D640CF972B0D79 /* beepc.c in Sources */ = {isa = PBXBuildFile; fileRef = D8EF5F1B23998A28067BCED3 /* beepc.c */; };
 		C1A05846CE87BDEF7AE50ADE /* f128_rem.c in Sources */ = {isa = PBXBuildFile; fileRef = 622FCAD53EAB0E55CF038917 /* f128_rem.c */; };
 		C1F436CC9A38E40C9BED6F84 /* cdd_cue.c in Sources */ = {isa = PBXBuildFile; fileRef = 88F9083241CB9A91D80D40F2 /* cdd_cue.c */; };
-		C20F7FDEAE2D98D8FB8592BA /* OpenEmuShaders.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = F5E8355642BD5EF6DE7D39F3 /* OpenEmuShaders.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
-		C23803DC9E8CC49BBA0B5D43 /* Converters.metal in Sources */ = {isa = PBXBuildFile; fileRef = ABAC3A5CD4115C7B50EA99B0 /* Converters.metal */; };
 		C28131FDC6434D1DCB17990B /* macfilesel.m in Sources */ = {isa = PBXBuildFile; fileRef = FEF46AAFA53668BA2CC9AF7D /* macfilesel.m */; };
 		C291B0E0E81F7FCC6892D4F6 /* fdd_vfdd.c in Sources */ = {isa = PBXBuildFile; fileRef = 1AE902A20D527AE97D1F2793 /* fdd_vfdd.c */; };
 		C2EA64D0FAC3357500A96F0B /* sse4a.c in Sources */ = {isa = PBXBuildFile; fileRef = 49F0CF3E1FDE16EA6D28AC0A /* sse4a.c */; };
@@ -554,7 +522,6 @@
 		C7783D97136AC4AE9EF8B3A9 /* f16_mul.c in Sources */ = {isa = PBXBuildFile; fileRef = 860D2C5E89E029C4F288FA6A /* f16_mul.c */; };
 		C8311DFD5C93C422688579CF /* gdc.c in Sources */ = {isa = PBXBuildFile; fileRef = B4635E4FFE5F0C16DB6B5D39 /* gdc.c */; };
 		C8395B7403501E779D6B3672 /* s_f128UIToCommonNaN.c in Sources */ = {isa = PBXBuildFile; fileRef = 423225CBD22FB456E9383FC0 /* s_f128UIToCommonNaN.c */; };
-		C8BB2B3E354DC1D54D2FA51B /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F7C22292648790754FC21D73 /* QuartzCore.framework */; };
 		C8EE1B643132FDE1759A428B /* s_roundPackToExtF80.c in Sources */ = {isa = PBXBuildFile; fileRef = 5A05768796BAD6E9D8EB4FDD /* s_roundPackToExtF80.c */; };
 		C903F67D3F411C2E91BB49E0 /* f128M_mul.c in Sources */ = {isa = PBXBuildFile; fileRef = 79E7FC983EF74346D8A5D3FC /* f128M_mul.c */; };
 		C96859132F0CC15329E3D4A3 /* f32_lt_quiet.c in Sources */ = {isa = PBXBuildFile; fileRef = 56FFB512B189FEC4C49C729E /* f32_lt_quiet.c */; };
@@ -607,7 +574,6 @@
 		DEDDA895E1869ED547726A43 /* f32_to_f128M.c in Sources */ = {isa = PBXBuildFile; fileRef = 50144AB100AC5A89E8E6F00C /* f32_to_f128M.c */; };
 		DEF96463344C61785A855965 /* f128_eq_signaling.c in Sources */ = {isa = PBXBuildFile; fileRef = 1C8FD4A0BDB9029AD2CA227C /* f128_eq_signaling.c */; };
 		DF85AE1C08CB0608F4E5C852 /* fddfile.c in Sources */ = {isa = PBXBuildFile; fileRef = E86AC3EFBBA89B1CC6E11FFE /* fddfile.c */; };
-		E085F801F67EB4ABCC3FCF64 /* FileCompiledShaderContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFBA16B9293E6017A3FAEA32 /* FileCompiledShaderContainer.swift */; };
 		E4717980F1C85CA8C24FFBD9 /* resize.c in Sources */ = {isa = PBXBuildFile; fileRef = 8B9F2EF0D420417B51C57D63 /* resize.c */; };
 		E4AED0D5FBEB48244D9AF66D /* f16_mulAdd.c in Sources */ = {isa = PBXBuildFile; fileRef = 8E1E4D3495CBAA662C79FF4E /* f16_mulAdd.c */; };
 		E4D749DFF7D90BD845DCAA04 /* extF80_to_i64_r_minMag.c in Sources */ = {isa = PBXBuildFile; fileRef = F0E4AC3B349B0EA5F3258851 /* extF80_to_i64_r_minMag.c */; };
@@ -632,12 +598,10 @@
 		EA19F997A6D195420F18512C /* nmiio.c in Sources */ = {isa = PBXBuildFile; fileRef = 6EFC0153504391FC1483743C /* nmiio.c */; };
 		EA6A40D04037069CF47F5EC2 /* s_countLeadingZeros16.c in Sources */ = {isa = PBXBuildFile; fileRef = C9C2372E9E7721980484AD73 /* s_countLeadingZeros16.c */; };
 		EA7AB43E97D830BC5398C47C /* s_roundPackToF32.c in Sources */ = {isa = PBXBuildFile; fileRef = 659573AC9AA33DF62BF9B900 /* s_roundPackToF32.c */; };
-		EC02E147C0D89BBD09C2766C /* libCSPIRVTools.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 33950F7EC1A14F82BEBE6762 /* libCSPIRVTools.a */; };
 		EC2313E033A348F204969A64 /* wavefile.c in Sources */ = {isa = PBXBuildFile; fileRef = DF3E264F0C697CFF6CBD985F /* wavefile.c */; };
 		EC3B4EDF4A63BE88A031DB3A /* getwave.c in Sources */ = {isa = PBXBuildFile; fileRef = F4371BDBE2805E8858FFFF97 /* getwave.c */; };
 		EC3E8FB0633F094FE570CD5C /* f16_rem.c in Sources */ = {isa = PBXBuildFile; fileRef = 35AAA1B8FC365E6194FD7D88 /* f16_rem.c */; };
 		ECF61BD20F8CFE962C66F236 /* f128_mul.c in Sources */ = {isa = PBXBuildFile; fileRef = 7B196D2447269279D7805CFE /* f128_mul.c */; };
-		ED0480B4BBC3366B515CB512 /* Matrix.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94D5C5DAAB35AAA5971F6A28 /* Matrix.swift */; };
 		ED9C18BF0E23726B689B80B2 /* f128M_to_i32.c in Sources */ = {isa = PBXBuildFile; fileRef = 65870C5B29C780E9D8964E75 /* f128M_to_i32.c */; };
 		EE15781FDDD7E674710DEF37 /* s_normSubnormalF128Sig.c in Sources */ = {isa = PBXBuildFile; fileRef = B6A48B8C9636588A53D4B563 /* s_normSubnormalF128Sig.c */; };
 		EE258C9B09FE83C0FC666F6F /* board26k.c in Sources */ = {isa = PBXBuildFile; fileRef = B4EBAE097BA660FEEC27D690 /* board26k.c */; };
@@ -646,7 +610,6 @@
 		EF1385242BC38EB5BA6B8AFC /* s_commonNaNToF64UI.c in Sources */ = {isa = PBXBuildFile; fileRef = C0A22A7A0A74206106C6FF98 /* s_commonNaNToF64UI.c */; };
 		EF13ED1AA542D1EEC942B8DE /* fmgen_fmgen.cpp in Sources */ = {isa = PBXBuildFile; fileRef = D50E9F30ABE0E3236916E13D /* fmgen_fmgen.cpp */; };
 		EF14B4ECC0CDCC9339E40598 /* s_add128.c in Sources */ = {isa = PBXBuildFile; fileRef = 5B8F8B891C3EDFD439F1055E /* s_add128.c */; };
-		EFC19FB5FB42467B2216C820 /* MTLPixelConverter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BA3A598F8DE65E1AE4BE8F75 /* MTLPixelConverter.swift */; };
 		F0B71AC8027B76AFDA6178FD /* s_mulAddF128.c in Sources */ = {isa = PBXBuildFile; fileRef = AEB8225E0255DC9C282F1CD1 /* s_mulAddF128.c */; };
 		F0CC49B417D0D78958A863A6 /* fmgen_opna.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 947F59AF4DF7D30BA6089919 /* fmgen_opna.cpp */; };
 		F0DCCF51258C6A39EAEF4483 /* i32_to_f64.c in Sources */ = {isa = PBXBuildFile; fileRef = D43A2F5FE4BE789A149A5902 /* i32_to_f64.c */; };
@@ -664,7 +627,6 @@
 		F4C0F1EDF407FCAD86626086 /* macmodal.m in Sources */ = {isa = PBXBuildFile; fileRef = B73ADCB164D60B62434C9550 /* macmodal.m */; };
 		F5F7BC1F34861144740DAF5D /* f16_to_ui64_r_minMag.c in Sources */ = {isa = PBXBuildFile; fileRef = 428B76ADDDB36848BDC9B4E5 /* f16_to_ui64_r_minMag.c */; };
 		F61191D1875B30516ECE5081 /* f32_to_f64.c in Sources */ = {isa = PBXBuildFile; fileRef = F29D4D43DC14CC90E827DA0F /* f32_to_f64.c */; };
-		F6393490F694A56EA5A78FD4 /* Shaders.metal in Sources */ = {isa = PBXBuildFile; fileRef = F84185B6E6B14C0606DDAD8E /* Shaders.metal */; };
 		F6653ABB509E89177DD72B15 /* ucs2sjis.c in Sources */ = {isa = PBXBuildFile; fileRef = 9225E9DA8BFCD5585D93C238 /* ucs2sjis.c */; };
 		F6CB4B5A6A2B5B248A4565DD /* bios19.c in Sources */ = {isa = PBXBuildFile; fileRef = D8152A249ED1E3D8159DDE8F /* bios19.c */; };
 		F7764335F524A39FD1357752 /* cbuspnp.c in Sources */ = {isa = PBXBuildFile; fileRef = 6DCF683E2842E3AF7272942D /* cbuspnp.c */; };
@@ -687,107 +649,13 @@
 		FEAA26E7EC19A0E96A97D5AB /* cpu_mem.c in Sources */ = {isa = PBXBuildFile; fileRef = 17BD3AA27EF099E6BFF0FDB6 /* cpu_mem.c */; };
 		FF68E591B6FC064C8DD441C5 /* videofilter.c in Sources */ = {isa = PBXBuildFile; fileRef = F1C95D88965B357559634129 /* videofilter.c */; };
 		FFF8D319A86FC98D70FE6051 /* memdbg32.c in Sources */ = {isa = PBXBuildFile; fileRef = F3D054EEA31A77AC210D14B5 /* memdbg32.c */; };
+		A30000010000000000000003 /* OpenEmuShaders in Frameworks */ = {isa = PBXBuildFile; productRef = A30000010000000000000002 /* OpenEmuShaders */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		706526D48CDE1281E5ED166A /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 0585CA3D25BA751E00C169B0;
-			remoteInfo = CSPIRVTools;
-		};
-		84E89712463899451B8E97A2 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 0535636725B6223000FDAFC0;
-			remoteInfo = CGLSLang;
-		};
-		9222B051A1FF323648E411E5 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 0535661025BA1C7F00FDAFC0;
-			remoteInfo = CSPIRVCross;
-		};
-		95C82D5BEE93005C6180AEED /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 0585CA3E25BA751E00C169B0;
-			remoteInfo = CSPIRVTools;
-		};
-		B466639AA012D84F51A7E382 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 0535636625B6223000FDAFC0;
-			remoteInfo = CGLSLang;
-		};
-		B603B3F9CE92555BD4846C42 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F63FD536C952DB19DA255E73 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 485F1E3E26469A3B9E1B8719;
-			remoteInfo = OpenEmuShaders;
-		};
-		CD2471618B15B990CB403DC1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */;
-			proxyType = 1;
-			remoteGlobalIDString = 0535660F25BA1C7F00FDAFC0;
-			remoteInfo = CSPIRVCross;
-		};
-		EEB2A95530C502DE0019E8A1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 0535654725BA13D600FDAFC0;
-			remoteInfo = GLSLang;
-		};
-		EEB2A95730C502DE0019E8A1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 0535669425BA1EB300FDAFC0;
-			remoteInfo = SPIRVCross;
-		};
-		EEB2A95930C502DE0019E8A1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 0585D1A625BA89EA00C169B0;
-			remoteInfo = SPIRVTools;
-		};
-		EEB2A95B30C502DE0019E8A1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 0535634025B5395800FDAFC0;
-			remoteInfo = testcli;
-		};
-		EEB2A95D30C502DE0019E8A1 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */;
-			proxyType = 2;
-			remoteGlobalIDString = 057DDA24282F7996002A5877;
-			remoteInfo = SPIRV;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		8A096BF6BF258F889F02D633 /* Embed Frameworks */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 10;
-			files = (
-				C20F7FDEAE2D98D8FB8592BA /* OpenEmuShaders.framework in Embed Frameworks */,
-			);
-			name = "Embed Frameworks";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -810,10 +678,8 @@
 		A20000010000000000000011 /* submcu.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = submcu.h; path = "third_party/nuked-sc55/core/submcu.h"; sourceTree = SOURCE_ROOT; };
 		A20000010000000000000012 /* submcu.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = submcu.cpp; path = "third_party/nuked-sc55/core/submcu.cpp"; sourceTree = SOURCE_ROOT; };
 		006272BEA2ABCDDF29FEDA76 /* paging.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = paging.c; path = i386c/ia32/paging.c; sourceTree = SOURCE_ROOT; };
-		00CEEFD8819F13AB9D52F2C9 /* ShaderPassCompiler+Reflection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ShaderPassCompiler+Reflection.swift"; path = "third_party/OpenEmu-Shaders/Source/ShaderPassCompiler+Reflection.swift"; sourceTree = SOURCE_ROOT; };
 		015FDCC0B4267952F3FFE872 /* hostdrvwincompat.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = hostdrvwincompat.c; path = generic/hostdrvwincompat.c; sourceTree = SOURCE_ROOT; };
 		01940B7303CC79E350B9542B /* f128M_to_i64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_to_i64.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_to_i64.c; sourceTree = SOURCE_ROOT; };
-		01FD20122A6C06D9A8492979 /* Screenshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Screenshot.swift; path = "third_party/OpenEmu-Shaders/Source/Screenshot.swift"; sourceTree = SOURCE_ROOT; };
 		0207659AFEF8A91263CB3F3E /* sxsihdd_nvl.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = sxsihdd_nvl.c; path = fdd/sxsihdd_nvl.c; sourceTree = SOURCE_ROOT; };
 		023A7F48964D088084DE5E43 /* psggenc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = psggenc.c; path = sound/psggenc.c; sourceTree = SOURCE_ROOT; };
 		024A799EBA2A073A8E856F44 /* extF80_to_ui64_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_to_ui64_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_to_ui64_r_minMag.c; sourceTree = SOURCE_ROOT; };
@@ -836,12 +702,10 @@
 		0A9DF3F6F4B2F4C23952E1D7 /* s_subMagsF64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_subMagsF64.c; path = i386c/ia32/instructions/fpu/softfloat3/s_subMagsF64.c; sourceTree = SOURCE_ROOT; };
 		0AF0BBA455B4BD684729418E /* s_mul64To128.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_mul64To128.c; path = i386c/ia32/instructions/fpu/softfloat3/s_mul64To128.c; sourceTree = SOURCE_ROOT; };
 		0B050BC748828F2396294FC8 /* extF80_to_ui32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_to_ui32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_to_ui32_r_minMag.c; sourceTree = SOURCE_ROOT; };
-		0B3758D72EE9E79725781ECB /* CompilerEnums.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CompilerEnums.swift; path = "third_party/OpenEmu-Shaders/Source/CompilerEnums.swift"; sourceTree = SOURCE_ROOT; };
 		0B85BEB5C3AC91F5020F074C /* extF80M_to_ui64_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80M_to_ui64_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80M_to_ui64_r_minMag.c; sourceTree = SOURCE_ROOT; };
 		0BB5A53357DE6E79642BAA36 /* unasm.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = unasm.c; path = generic/unasm.c; sourceTree = SOURCE_ROOT; };
 		0BCB07570D35F9860BD7C6EE /* f128M_to_ui32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_to_ui32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_to_ui32_r_minMag.c; sourceTree = SOURCE_ROOT; };
 		0BE46C5DCDBAC95260CE1CF3 /* ui32_to_extF80M.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ui32_to_extF80M.c; path = i386c/ia32/instructions/fpu/softfloat3/ui32_to_extF80M.c; sourceTree = SOURCE_ROOT; };
-		0C11A6594AA46BF575CC16A1 /* FilterChain+Shader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FilterChain+Shader.swift"; path = "third_party/OpenEmu-Shaders/Source/FilterChain+Shader.swift"; sourceTree = SOURCE_ROOT; };
 		0C497E3BADD2D6FC130DB623 /* sxsibios.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = sxsibios.c; path = bios/sxsibios.c; sourceTree = SOURCE_ROOT; };
 		0C5244C8E16C4A4AAEC0F515 /* gcircle.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = gcircle.c; path = lio/gcircle.c; sourceTree = SOURCE_ROOT; };
 		0CC1B996131F553879F18186 /* dipswbmp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = dipswbmp.c; path = generic/dipswbmp.c; sourceTree = SOURCE_ROOT; };
@@ -861,7 +725,6 @@
 		11BCC5D5B71D35877C9D4122 /* fontpc88.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fontpc88.c; path = font/fontpc88.c; sourceTree = SOURCE_ROOT; };
 		1344B38B721972677643B30F /* calendar.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = calendar.c; sourceTree = SOURCE_ROOT; };
 		13F9C07BB6526E1743975D20 /* cirrus_vga.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cirrus_vga.c; path = wab/cirrus_vga.c; sourceTree = SOURCE_ROOT; };
-		14079BB0F12D3DCFE745F74D /* ShaderParameter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderParameter.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderParameter.swift"; sourceTree = SOURCE_ROOT; };
 		141C4B7B5EF27A697C2373B2 /* s_propagateNaNF16UI.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_propagateNaNF16UI.c; path = i386c/ia32/instructions/fpu/softfloat3/s_propagateNaNF16UI.c; sourceTree = SOURCE_ROOT; };
 		1420F4E312D89A3D263B5A03 /* cpumem.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cpumem.c; path = i386c/cpumem.c; sourceTree = SOURCE_ROOT; };
 		1467F157903C3E648227D88A /* IOKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = IOKit.framework; path = System/Library/Frameworks/IOKit.framework; sourceTree = SDKROOT; };
@@ -886,7 +749,6 @@
 		1AE902A20D527AE97D1F2793 /* fdd_vfdd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fdd_vfdd.c; path = diskimage/fd/fdd_vfdd.c; sourceTree = SOURCE_ROOT; };
 		1B4A19EA5246C7F7844DCCB1 /* fpu.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fpu.c; path = i386c/ia32/instructions/fpu.c; sourceTree = SOURCE_ROOT; };
 		1BF026D2385F074E75ABEBA5 /* f16_to_extF80M.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_to_extF80M.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_to_extF80M.c; sourceTree = SOURCE_ROOT; };
-		1C5D766992C26E2F320009FE /* Logging.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Logging.swift; path = "third_party/OpenEmu-Shaders/Source/Logging.swift"; sourceTree = SOURCE_ROOT; };
 		1C5F3B3D95DC93E80926306A /* s_roundPackToF16.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_roundPackToF16.c; path = i386c/ia32/instructions/fpu/softfloat3/s_roundPackToF16.c; sourceTree = SOURCE_ROOT; };
 		1C68EE664B46A0FCC7F402A7 /* f128_to_extF80.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_to_extF80.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_to_extF80.c; sourceTree = SOURCE_ROOT; };
 		1C8FD4A0BDB9029AD2CA227C /* f128_eq_signaling.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_eq_signaling.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_eq_signaling.c; sourceTree = SOURCE_ROOT; };
@@ -962,7 +824,6 @@
 		39E612ED1D38C8A6A519E853 /* bios1f.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = bios1f.c; path = bios/bios1f.c; sourceTree = SOURCE_ROOT; };
 		3A51DCEF3CF5083F2B608D26 /* scsicmd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = scsicmd.c; path = cbus/scsicmd.c; sourceTree = SOURCE_ROOT; };
 		3AD4E763F52BDC0F31FD912E /* f64_to_f128M.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f64_to_f128M.c; path = i386c/ia32/instructions/fpu/softfloat3/f64_to_f128M.c; sourceTree = SOURCE_ROOT; };
-		3B047C60CC3CA7D46531B617 /* ShaderModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderModel.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderModel.swift"; sourceTree = SOURCE_ROOT; };
 		3B26B47C739DE5B1B29048F7 /* cdd_iso.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cdd_iso.c; path = diskimage/cd/cdd_iso.c; sourceTree = SOURCE_ROOT; };
 		3B4E41A8529FA7361BD92329 /* macscrdlg.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = macscrdlg.h; path = sdl/macos/np2kai/macscrdlg.h; sourceTree = SOURCE_ROOT; };
 		3B5F78C90811266DE356BA80 /* s_eq128.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_eq128.c; path = i386c/ia32/instructions/fpu/softfloat3/s_eq128.c; sourceTree = SOURCE_ROOT; };
@@ -989,7 +850,6 @@
 		442DF7D6369A5CFFB3D50A22 /* f16_to_i32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_to_i32.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_to_i32.c; sourceTree = SOURCE_ROOT; };
 		447F37F628AADBBC926786F5 /* s_roundToUI64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_roundToUI64.c; path = i386c/ia32/instructions/fpu/softfloat3/s_roundToUI64.c; sourceTree = SOURCE_ROOT; };
 		44EE308B8F092419F944974E /* utf8ucs4.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = utf8ucs4.c; path = codecnv/utf8ucs4.c; sourceTree = SOURCE_ROOT; };
-		44EF0D04A882CD6232A90943 /* ShaderPassCompiler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderPassCompiler.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderPassCompiler.swift"; sourceTree = SOURCE_ROOT; };
 		457C8F807297AF0565238FF7 /* fontmng.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fontmng.c; path = sdl/fontmng.c; sourceTree = SOURCE_ROOT; };
 		45AD930973C62EDEE09ED3F0 /* s_approxRecip32_1.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_approxRecip32_1.c; path = i386c/ia32/instructions/fpu/softfloat3/s_approxRecip32_1.c; sourceTree = SOURCE_ROOT; };
 		4617022F291CA279F93C85CC /* bios12.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = bios12.c; path = bios/bios12.c; sourceTree = SOURCE_ROOT; };
@@ -1016,7 +876,6 @@
 		4DAD1072D52D6D2441B43900 /* f128M_to_ui64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_to_ui64.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_to_ui64.c; sourceTree = SOURCE_ROOT; };
 		4E5994BF4CF1BD17642DBD50 /* gdc_pset.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = gdc_pset.c; path = io/gdc_pset.c; sourceTree = SOURCE_ROOT; };
 		4E6945F30175373A6C34A90E /* lio.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = lio.c; path = lio/lio.c; sourceTree = SOURCE_ROOT; };
-		4F26FA37717531E2B823B8E7 /* String+Version.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "String+Version.swift"; path = "third_party/OpenEmu-Shaders/Source/String+Version.swift"; sourceTree = SOURCE_ROOT; };
 		4F9333BAC4FDCC8130DD8879 /* f32_to_i64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_i64.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_i64.c; sourceTree = SOURCE_ROOT; };
 		4FBEC033011B888BF3F56E95 /* f128_div.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_div.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_div.c; sourceTree = SOURCE_ROOT; };
 		4FE10F570ECBDB0BF2983AA2 /* extF80_to_i32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_to_i32.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_to_i32.c; sourceTree = SOURCE_ROOT; };
@@ -1024,7 +883,6 @@
 		50144AB100AC5A89E8E6F00C /* f32_to_f128M.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_f128M.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_f128M.c; sourceTree = SOURCE_ROOT; };
 		504C5DEFE36274562A221844 /* f32_to_i32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_i32.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_i32.c; sourceTree = SOURCE_ROOT; };
 		50D64BB57AB7E7E6A2439E25 /* extF80_to_i64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_to_i64.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_to_i64.c; sourceTree = SOURCE_ROOT; };
-		51FDB6A8CADDDCC511249285 /* ShaderPassBindings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderPassBindings.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderPassBindings.swift"; sourceTree = SOURCE_ROOT; };
 		5208B937B015C3A8A3413D07 /* tcswap16.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = tcswap16.c; path = codecnv/tcswap16.c; sourceTree = SOURCE_ROOT; };
 		534C3C828265ED1F8EFD59FB /* s_f64UIToCommonNaN.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_f64UIToCommonNaN.c; path = i386c/ia32/instructions/fpu/softfloat3/s_f64UIToCommonNaN.c; sourceTree = SOURCE_ROOT; };
 		534DB6205F7136EA4CD93BED /* fpemul_softfloat3.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = fpemul_softfloat3.cpp; path = i386c/ia32/instructions/fpu/fpemul_softfloat3.cpp; sourceTree = SOURCE_ROOT; };
@@ -1143,7 +1001,6 @@
 		7E8A14418B6F346C1800D2A4 /* gline.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = gline.c; path = lio/gline.c; sourceTree = SOURCE_ROOT; };
 		7EB5806F91BB587B6E59C3EF /* psggeng.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = psggeng.c; path = sound/psggeng.c; sourceTree = SOURCE_ROOT; };
 		7EC67D12793EA57613A706F9 /* s_roundToI16.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_roundToI16.c; path = i386c/ia32/instructions/fpu/softfloat3/s_roundToI16.c; sourceTree = SOURCE_ROOT; };
-		7ED013C18CA84EA94AECF864 /* OpenEmuShaders.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = OpenEmuShaders.h; path = "third_party/OpenEmu-Shaders/OpenEmuShaders/OpenEmuShaders.h"; sourceTree = SOURCE_ROOT; };
 		7F1070A5FC2CD82C2385C44D /* sdraw.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = sdraw.c; path = vram/sdraw.c; sourceTree = SOURCE_ROOT; };
 		7F664BB91CEA244D1412F12C /* fontfm7.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fontfm7.c; path = font/fontfm7.c; sourceTree = SOURCE_ROOT; };
 		7F9955DB1DCFF6E21484DC0C /* s_mul64ByShifted32To128.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_mul64ByShifted32To128.c; path = i386c/ia32/instructions/fpu/softfloat3/s_mul64ByShifted32To128.c; sourceTree = SOURCE_ROOT; };
@@ -1156,7 +1013,6 @@
 		822395F45F5E06294ABB1C22 /* cdd_mds.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cdd_mds.c; path = diskimage/cd/cdd_mds.c; sourceTree = SOURCE_ROOT; };
 		823F0F0828A8DF7B3A9C9180 /* f16_add.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_add.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_add.c; sourceTree = SOURCE_ROOT; };
 		8280425F0A2862476E3EA756 /* bios0c.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = bios0c.c; path = bios/bios0c.c; sourceTree = SOURCE_ROOT; };
-		82B81B59C5BB59552AB1E94E /* SourceParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SourceParser.swift; path = "third_party/OpenEmu-Shaders/Source/SourceParser.swift"; sourceTree = SOURCE_ROOT; };
 		82D3AE9C7C5E8F7DF3C242EA /* macshader.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = macshader.h; path = sdl/macos/np2kai/macshader.h; sourceTree = SOURCE_ROOT; };
 		83045193F212715383979442 /* debugsnapshot.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = debugsnapshot.c; sourceTree = SOURCE_ROOT; };
 		838ECCFEA38FA95FFC4885CA /* ucs4utf8.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ucs4utf8.c; path = codecnv/ucs4utf8.c; sourceTree = SOURCE_ROOT; };
@@ -1176,14 +1032,12 @@
 		870C1CB88C605A71EDDB5F7C /* ui64_to_f64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ui64_to_f64.c; path = i386c/ia32/instructions/fpu/softfloat3/ui64_to_f64.c; sourceTree = SOURCE_ROOT; };
 		87A3D6DBAA5C3F883E905A40 /* scrnsave.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = scrnsave.c; path = vram/scrnsave.c; sourceTree = SOURCE_ROOT; };
 		87C4D9E5BFED3963E60AAC8F /* ymzadpcmg.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ymzadpcmg.c; path = sound/ymzadpcmg.c; sourceTree = SOURCE_ROOT; };
-		881233F8702B5BB711A2AB7F /* CompiledShader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CompiledShader.swift; path = "third_party/OpenEmu-Shaders/Source/CompiledShader.swift"; sourceTree = SOURCE_ROOT; };
 		881F8C96ED266AC92C8CAA2D /* f32_eq_signaling.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_eq_signaling.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_eq_signaling.c; sourceTree = SOURCE_ROOT; };
 		88F9083241CB9A91D80D40F2 /* cdd_cue.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cdd_cue.c; path = diskimage/cd/cdd_cue.c; sourceTree = SOURCE_ROOT; };
 		88FC9555A67F5425ADCB4CDC /* task.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = task.c; path = i386c/ia32/task.c; sourceTree = SOURCE_ROOT; };
 		892D898CDF04DE3AC59332FD /* wab.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = wab.c; path = wab/wab.c; sourceTree = SOURCE_ROOT; };
 		89770EEF8746E60F40B85CF5 /* extF80M_lt_quiet.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80M_lt_quiet.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80M_lt_quiet.c; sourceTree = SOURCE_ROOT; };
 		898B5DB37E3D40B50D7E9655 /* s_commonNaNToF16UI.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_commonNaNToF16UI.c; path = i386c/ia32/instructions/fpu/softfloat3/s_commonNaNToF16UI.c; sourceTree = SOURCE_ROOT; };
-		89EC4D3818CA4EC775566111 /* ShaderCompilerOptions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderCompilerOptions.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderCompilerOptions.swift"; sourceTree = SOURCE_ROOT; };
 		89EDF692AD890AC9B02BFD03 /* f64_rem.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f64_rem.c; path = i386c/ia32/instructions/fpu/softfloat3/f64_rem.c; sourceTree = SOURCE_ROOT; };
 		8A47F20BC07FEA8FEA5FA48E /* f32_to_ui32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_ui32.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_ui32.c; sourceTree = SOURCE_ROOT; };
 		8A80B393878BF2DC4A263937 /* fdd320.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fdd320.c; path = io/fdd320.c; sourceTree = SOURCE_ROOT; };
@@ -1195,7 +1049,6 @@
 		8CEFBF8932990074612F28DE /* s_propagateNaNExtF80UI.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_propagateNaNExtF80UI.c; path = i386c/ia32/instructions/fpu/softfloat3/s_propagateNaNExtF80UI.c; sourceTree = SOURCE_ROOT; };
 		8D1211DD94B43B90B0A32EE3 /* f64_to_extF80.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f64_to_extF80.c; path = i386c/ia32/instructions/fpu/softfloat3/f64_to_extF80.c; sourceTree = SOURCE_ROOT; };
 		8D17FB29A5F2E650260FBCDC /* f32_sqrt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_sqrt.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_sqrt.c; sourceTree = SOURCE_ROOT; };
-		8D63C8AE57868BC31F6C3B7F /* ShaderPassSemantics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderPassSemantics.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderPassSemantics.swift"; sourceTree = SOURCE_ROOT; };
 		8D6598EF3E05F8427904842E /* extF80_to_f32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_to_f32.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_to_f32.c; sourceTree = SOURCE_ROOT; };
 		8D6CE9994C5FF83FB1C1256D /* fdd_bkdsk.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fdd_bkdsk.c; path = diskimage/fd/fdd_bkdsk.c; sourceTree = SOURCE_ROOT; };
 		8DCAC05815D28C19B03EDBE3 /* f32_to_i64_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_i64_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_i64_r_minMag.c; sourceTree = SOURCE_ROOT; };
@@ -1211,7 +1064,6 @@
 		910DD2E89671A13A85EAE9D4 /* extF80M_to_i64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80M_to_i64.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80M_to_i64.c; sourceTree = SOURCE_ROOT; };
 		9111CFC171206D5668F52139 /* textfile.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = textfile.c; path = common/textfile.c; sourceTree = SOURCE_ROOT; };
 		91883F53D999E320B87FCEAD /* disasm.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = disasm.c; path = i386c/ia32/disasm.c; sourceTree = SOURCE_ROOT; };
-		91B14068126F8DDCF7211DE2 /* SlangCompiler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SlangCompiler.swift; path = "third_party/OpenEmu-Shaders/Source/SlangCompiler.swift"; sourceTree = SOURCE_ROOT; };
 		9225E9DA8BFCD5585D93C238 /* ucs2sjis.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ucs2sjis.c; path = codecnv/ucs2sjis.c; sourceTree = SOURCE_ROOT; };
 		924E7E935F55047A6DD69B3C /* fontdata.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fontdata.c; path = font/fontdata.c; sourceTree = SOURCE_ROOT; };
 		92A08199A0C81C270BA4C5FE /* cpu_io.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cpu_io.c; path = i386c/ia32/cpu_io.c; sourceTree = SOURCE_ROOT; };
@@ -1223,7 +1075,6 @@
 		943B76A5E78BA16F40D81707 /* debugsub386.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = debugsub386.c; sourceTree = SOURCE_ROOT; };
 		947F59AF4DF7D30BA6089919 /* fmgen_opna.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = fmgen_opna.cpp; path = sound/fmgen/fmgen_opna.cpp; sourceTree = SOURCE_ROOT; };
 		94A326147D47B2E335B70DC1 /* f32_to_f128.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_f128.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_f128.c; sourceTree = SOURCE_ROOT; };
-		94D5C5DAAB35AAA5971F6A28 /* Matrix.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Matrix.swift; path = "third_party/OpenEmu-Shaders/Source/Matrix.swift"; sourceTree = SOURCE_ROOT; };
 		962003B47ACA197A4AAE4A0B /* getogg.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = getogg.c; path = sound/getsnd/getogg.c; sourceTree = SOURCE_ROOT; };
 		96F585AE8EBAE1D9A44118DA /* tgui9680.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = tgui9680.c; path = wab/tgui9680.c; sourceTree = SOURCE_ROOT; };
 		9707D164C68914A423BF484B /* cddfile.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cddfile.c; path = diskimage/cddfile.c; sourceTree = SOURCE_ROOT; };
@@ -1258,7 +1109,6 @@
 		A466F202E0DCB3F199935618 /* nevent.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = nevent.c; sourceTree = SOURCE_ROOT; };
 		A4BA9A22125E29F758A2BED7 /* macprefs.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = macprefs.h; path = sdl/macos/np2kai/macprefs.h; sourceTree = SOURCE_ROOT; };
 		A503236C8837A6237D98FA81 /* dipsw.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = dipsw.c; path = io/dipsw.c; sourceTree = SOURCE_ROOT; };
-		A6181C6B14193CC49C84664E /* CompiledShaderContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = CompiledShaderContainer.swift; path = "third_party/OpenEmu-Shaders/Source/CompiledShaderContainer.swift"; sourceTree = SOURCE_ROOT; };
 		A6F0931FA619FB89AD042391 /* s_roundPackToF64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_roundPackToF64.c; path = i386c/ia32/instructions/fpu/softfloat3/s_roundPackToF64.c; sourceTree = SOURCE_ROOT; };
 		A795857955F3B1FD9724A661 /* string_inst.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = string_inst.c; path = i386c/ia32/instructions/string_inst.c; sourceTree = SOURCE_ROOT; };
 		A7C6C743AFAD74E9FB9DFC57 /* fmgen_fmgwrap.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = fmgen_fmgwrap.cpp; path = sound/fmgen/fmgen_fmgwrap.cpp; sourceTree = SOURCE_ROOT; };
@@ -1273,7 +1123,6 @@
 		AA91EED5B0FDD51E4727B135 /* sjisucs2.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = sjisucs2.c; path = codecnv/sjisucs2.c; sourceTree = SOURCE_ROOT; };
 		AAD72FA759E38A1DB88B059C /* s_shiftRightJam256M.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_shiftRightJam256M.c; path = i386c/ia32/instructions/fpu/softfloat3/s_shiftRightJam256M.c; sourceTree = SOURCE_ROOT; };
 		AB09B10F72716BAB99E49A7A /* f64_to_ui32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f64_to_ui32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f64_to_ui32_r_minMag.c; sourceTree = SOURCE_ROOT; };
-		ABAC3A5CD4115C7B50EA99B0 /* Converters.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; name = Converters.metal; path = "third_party/OpenEmu-Shaders/Source/Converters.metal"; sourceTree = SOURCE_ROOT; };
 		ABF4A5E2480545844351F518 /* CoreMIDI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMIDI.framework; path = System/Library/Frameworks/CoreMIDI.framework; sourceTree = SDKROOT; };
 		ACFC426EDAFDB3FD45DCC41C /* extF80_le.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_le.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_le.c; sourceTree = SOURCE_ROOT; };
 		AD8D578D24DA7217770758C9 /* opngenc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = opngenc.c; path = sound/opngenc.c; sourceTree = SOURCE_ROOT; };
@@ -1311,7 +1160,6 @@
 		B8D87CCBCA2E75B53B1A5B9C /* f64_isSignalingNaN.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f64_isSignalingNaN.c; path = i386c/ia32/instructions/fpu/softfloat3/f64_isSignalingNaN.c; sourceTree = SOURCE_ROOT; };
 		B8EF26C57A6F7DF482F1C631 /* ymfm_pcm.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = ymfm_pcm.cpp; path = sound/mamebsd/ymfm_pcm.cpp; sourceTree = SOURCE_ROOT; };
 		B933061208EFC347698C4243 /* f128_to_i64_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_to_i64_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_to_i64_r_minMag.c; sourceTree = SOURCE_ROOT; };
-		BA3A598F8DE65E1AE4BE8F75 /* MTLPixelConverter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = MTLPixelConverter.swift; path = "third_party/OpenEmu-Shaders/Source/MTLPixelConverter.swift"; sourceTree = SOURCE_ROOT; };
 		BA655ACF314754C327B253E7 /* f32_to_f16.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_f16.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_f16.c; sourceTree = SOURCE_ROOT; };
 		BA9E19DABA14FA2A521C591F /* macmidi.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = macmidi.m; path = sdl/macos/np2kai/macmidi.m; sourceTree = SOURCE_ROOT; };
 		BB68BB92C483FB29FB6D1B17 /* ymfm_opn.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = ymfm_opn.cpp; path = sound/mamebsd/ymfm_opn.cpp; sourceTree = SOURCE_ROOT; };
@@ -1325,7 +1173,6 @@
 		BE684E093AF6C21C67645ABC /* macpaddlg.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = macpaddlg.m; path = sdl/macos/np2kai/macpaddlg.m; sourceTree = SOURCE_ROOT; };
 		BF9BE7B096299878B6F0578A /* f128M_to_i64_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_to_i64_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_to_i64_r_minMag.c; sourceTree = SOURCE_ROOT; };
 		BFA60898C46AD363A640D5CE /* s_approxRecipSqrt_1Ks.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_approxRecipSqrt_1Ks.c; path = i386c/ia32/instructions/fpu/softfloat3/s_approxRecipSqrt_1Ks.c; sourceTree = SOURCE_ROOT; };
-		BFBA16B9293E6017A3FAEA32 /* FileCompiledShaderContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FileCompiledShaderContainer.swift; path = "third_party/OpenEmu-Shaders/Source/FileCompiledShaderContainer.swift"; sourceTree = SOURCE_ROOT; };
 		C03D8C66664F93F6B362B5F6 /* extF80M_add.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80M_add.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80M_add.c; sourceTree = SOURCE_ROOT; };
 		C0A22A7A0A74206106C6FF98 /* s_commonNaNToF64UI.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_commonNaNToF64UI.c; path = i386c/ia32/instructions/fpu/softfloat3/s_commonNaNToF64UI.c; sourceTree = SOURCE_ROOT; };
 		C0B7A7171ABA34E320B4AAB7 /* f16_eq.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_eq.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_eq.c; sourceTree = SOURCE_ROOT; };
@@ -1338,15 +1185,12 @@
 		C3C395339B4C49CFCFC8FA76 /* extF80M_lt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80M_lt.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80M_lt.c; sourceTree = SOURCE_ROOT; };
 		C43764999425AD2A2904FB5A /* np2sysp.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = np2sysp.c; path = io/np2sysp.c; sourceTree = SOURCE_ROOT; };
 		C45AD9B3118E34AC0FB040EA /* f128_to_i32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_to_i32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_to_i32_r_minMag.c; sourceTree = SOURCE_ROOT; };
-		C48F1EB23E6DA023C5CF30FF /* ShaderReflection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ShaderReflection.swift; path = "third_party/OpenEmu-Shaders/Source/ShaderReflection.swift"; sourceTree = SOURCE_ROOT; };
-		C58F506369FB63602E97B5C0 /* Scanner+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Scanner+Extensions.swift"; path = "third_party/OpenEmu-Shaders/Source/Scanner+Extensions.swift"; sourceTree = SOURCE_ROOT; };
 		C62AD55133C91501F3A04922 /* adpcmg.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = adpcmg.c; path = sound/adpcmg.c; sourceTree = SOURCE_ROOT; };
 		C6EA580CF9E4C55D8157874E /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = main.m; path = sdl/macos/np2kai/main.m; sourceTree = SOURCE_ROOT; };
 		C7057C86FA5DD5B1F99E76FC /* fpemul_dosbox.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fpemul_dosbox.c; path = i386c/ia32/instructions/fpu/fpemul_dosbox.c; sourceTree = SOURCE_ROOT; };
 		C70D461F3337B394D5A0CB25 /* f128_roundToInt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_roundToInt.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_roundToInt.c; sourceTree = SOURCE_ROOT; };
 		C72B29EF3E4B5E9F86B30B06 /* strres.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = strres.c; path = common/strres.c; sourceTree = SOURCE_ROOT; };
 		C73B70E66C44879DAD55FD5F /* softfloat_state.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = softfloat_state.c; path = i386c/ia32/instructions/fpu/softfloat3/softfloat_state.c; sourceTree = SOURCE_ROOT; };
-		C9222C9C912475F9E8974CC8 /* FilterChain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = FilterChain.swift; path = "third_party/OpenEmu-Shaders/Source/FilterChain.swift"; sourceTree = SOURCE_ROOT; };
 		C9C0090AE46B25C7C7D09214 /* s_propagateNaNF64UI.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_propagateNaNF64UI.c; path = i386c/ia32/instructions/fpu/softfloat3/s_propagateNaNF64UI.c; sourceTree = SOURCE_ROOT; };
 		C9C2372E9E7721980484AD73 /* s_countLeadingZeros16.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_countLeadingZeros16.c; path = i386c/ia32/instructions/fpu/softfloat3/s_countLeadingZeros16.c; sourceTree = SOURCE_ROOT; };
 		CAD732851E9327256E078CD1 /* ui64_to_f32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ui64_to_f32.c; path = i386c/ia32/instructions/fpu/softfloat3/ui64_to_f32.c; sourceTree = SOURCE_ROOT; };
@@ -1360,7 +1204,6 @@
 		CEA21BCB9741AEC61DED93DE /* f16_sqrt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_sqrt.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_sqrt.c; sourceTree = SOURCE_ROOT; };
 		CF09BB6D4DA8A3ABEDF6CD63 /* s_countLeadingZeros64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_countLeadingZeros64.c; path = i386c/ia32/instructions/fpu/softfloat3/s_countLeadingZeros64.c; sourceTree = SOURCE_ROOT; };
 		CF638A7D738C4A79EF479113 /* ui32_to_f16.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ui32_to_f16.c; path = i386c/ia32/instructions/fpu/softfloat3/ui32_to_f16.c; sourceTree = SOURCE_ROOT; };
-		CF6AEF464F70DE4D366E1707 /* ShaderPassCompiler+Compiled.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ShaderPassCompiler+Compiled.swift"; path = "third_party/OpenEmu-Shaders/Source/ShaderPassCompiler+Compiled.swift"; sourceTree = SOURCE_ROOT; };
 		CFA3561DBCCE3E00B20805FD /* commng.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = commng.c; path = sdl/commng.c; sourceTree = SOURCE_ROOT; };
 		CFD91BD3381B3F99395936D3 /* f32_roundToInt.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_roundToInt.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_roundToInt.c; sourceTree = SOURCE_ROOT; };
 		CFE90DCEC0AAE2F3FB5C0F9A /* s_countLeadingZeros32.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_countLeadingZeros32.c; path = i386c/ia32/instructions/fpu/softfloat3/s_countLeadingZeros32.c; sourceTree = SOURCE_ROOT; };
@@ -1387,7 +1230,6 @@
 		D809EB7B723A74B0A2416183 /* debug.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = debug.c; path = i386c/ia32/debug.c; sourceTree = SOURCE_ROOT; };
 		D8152A249ED1E3D8159DDE8F /* bios19.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = bios19.c; path = bios/bios19.c; sourceTree = SOURCE_ROOT; };
 		D8A040C6E1238C44BA624A08 /* extF80_add.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_add.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_add.c; sourceTree = SOURCE_ROOT; };
-		D8C09256AF373A54090D0A88 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = Config.swift; path = "third_party/OpenEmu-Shaders/Source/Config.swift"; sourceTree = SOURCE_ROOT; };
 		D8EF5F1B23998A28067BCED3 /* beepc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = beepc.c; path = sound/beepc.c; sourceTree = SOURCE_ROOT; };
 		DA8BE138C04A34299A2D7A5A /* f128M_to_f64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_to_f64.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_to_f64.c; sourceTree = SOURCE_ROOT; };
 		DAE50D7A6C102628E8F6260E /* f16_to_ui32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_to_ui32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_to_ui32_r_minMag.c; sourceTree = SOURCE_ROOT; };
@@ -1399,7 +1241,6 @@
 		DD3040AD2E4E81E93AF3DE88 /* extF80M_isSignalingNaN.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80M_isSignalingNaN.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80M_isSignalingNaN.c; sourceTree = SOURCE_ROOT; };
 		DD496BA7DDA9620485FED0F8 /* boardso.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = boardso.c; path = cbus/boardso.c; sourceTree = SOURCE_ROOT; };
 		DDC04D5A1FF90BAC1907E09A /* groups.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = groups.c; path = i386c/ia32/groups.c; sourceTree = SOURCE_ROOT; };
-		DEAB3F45A4651D525959AF41 /* PixelBuffer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = PixelBuffer.swift; path = "third_party/OpenEmu-Shaders/Source/PixelBuffer.swift"; sourceTree = SOURCE_ROOT; };
 		DF3E264F0C697CFF6CBD985F /* wavefile.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = wavefile.c; path = common/wavefile.c; sourceTree = SOURCE_ROOT; };
 		DF537B1E8FE1402D06A9D02E /* extF80_to_i32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = extF80_to_i32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/extF80_to_i32_r_minMag.c; sourceTree = SOURCE_ROOT; };
 		DFAED3E103C281AC75461583 /* tms3631g.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = tms3631g.c; path = sound/tms3631g.c; sourceTree = SOURCE_ROOT; };
@@ -1467,16 +1308,13 @@
 		F5351E031B0FC2537DCEDF4E /* fmboard.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = fmboard.c; path = sound/fmboard.c; sourceTree = SOURCE_ROOT; };
 		F55D19159D61B06D1EB61406 /* cbuscore.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cbuscore.c; path = cbus/cbuscore.c; sourceTree = SOURCE_ROOT; };
 		F59B41A5947B67D90F41F2D6 /* s_subMagsExtF80.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_subMagsExtF80.c; path = i386c/ia32/instructions/fpu/softfloat3/s_subMagsExtF80.c; sourceTree = SOURCE_ROOT; };
-		F5E8355642BD5EF6DE7D39F3 /* OpenEmuShaders.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = OpenEmuShaders.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		F678EF4F36A0B7BBEF59801B /* s_shortShiftLeft128.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_shortShiftLeft128.c; path = i386c/ia32/instructions/fpu/softfloat3/s_shortShiftLeft128.c; sourceTree = SOURCE_ROOT; };
 		F7C22292648790754FC21D73 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		F7C7E019088008ECA6EE8CE8 /* f128_lt_quiet.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128_lt_quiet.c; path = i386c/ia32/instructions/fpu/softfloat3/f128_lt_quiet.c; sourceTree = SOURCE_ROOT; };
 		F81595D09060600CF79152ED /* pcmmix.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = pcmmix.c; path = sound/pcmmix.c; sourceTree = SOURCE_ROOT; };
 		F82F542A5FC5CBA237D5EE4B /* opntimer.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = opntimer.c; path = sound/opntimer.c; sourceTree = SOURCE_ROOT; };
 		F838386903449EEE2D1A68BF /* bmsio.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = bmsio.c; path = io/bmsio.c; sourceTree = SOURCE_ROOT; };
-		F84185B6E6B14C0606DDAD8E /* Shaders.metal */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.metal; name = Shaders.metal; path = "third_party/OpenEmu-Shaders/Source/Shaders.metal"; sourceTree = SOURCE_ROOT; };
 		F858F6D3E6B42F5A66CF7CD1 /* f32_to_i32_r_minMag.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f32_to_i32_r_minMag.c; path = i386c/ia32/instructions/fpu/softfloat3/f32_to_i32_r_minMag.c; sourceTree = SOURCE_ROOT; };
-		F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = SPIRV.xcodeproj; path = "third_party/OpenEmu-Shaders/3rdparty/SPIRV/SPIRV.xcodeproj"; sourceTree = SOURCE_ROOT; };
 		F91808236077014FC994B4BE /* f128M_rem.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_rem.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_rem.c; sourceTree = SOURCE_ROOT; };
 		F92A22788E30E6A9C7EB981E /* cdd_ccd.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = cdd_ccd.c; path = diskimage/cd/cdd_ccd.c; sourceTree = SOURCE_ROOT; };
 		F930F69C510DA2FD7B856862 /* f16_div.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f16_div.c; path = i386c/ia32/instructions/fpu/softfloat3/f16_div.c; sourceTree = SOURCE_ROOT; };
@@ -1496,7 +1334,6 @@
 		FE6BAD4E01776C0149D8E876 /* f128M_eq_signaling.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_eq_signaling.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_eq_signaling.c; sourceTree = SOURCE_ROOT; };
 		FE7B363C490EA5596A860708 /* egc.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = egc.c; path = io/egc.c; sourceTree = SOURCE_ROOT; };
 		FE98F4E59194C5C9FE3EE6E9 /* i64_to_f64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = i64_to_f64.c; path = i386c/ia32/instructions/fpu/softfloat3/i64_to_f64.c; sourceTree = SOURCE_ROOT; };
-		FEA4AA56E25278561411E9D2 /* SlangShader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = SlangShader.swift; path = "third_party/OpenEmu-Shaders/Source/SlangShader.swift"; sourceTree = SOURCE_ROOT; };
 		FEF46AAFA53668BA2CC9AF7D /* macfilesel.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = macfilesel.m; path = sdl/macos/np2kai/macfilesel.m; sourceTree = SOURCE_ROOT; };
 		FF0748179825DB4478C8C40C /* i64_to_extF80.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = i64_to_extF80.c; path = i386c/ia32/instructions/fpu/softfloat3/i64_to_extF80.c; sourceTree = SOURCE_ROOT; };
 		FF7E8455DA756D01BB9FB469 /* milstr.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = milstr.c; path = common/milstr.c; sourceTree = SOURCE_ROOT; };
@@ -1518,21 +1355,7 @@
 				5889C9398D648275EB5384CB /* Carbon.framework in Frameworks */,
 				57E1AE7D856C272B84B6F318 /* UniformTypeIdentifiers.framework in Frameworks */,
 				4CC257C77417109079C32090 /* MetalKit.framework in Frameworks */,
-				174B0D7C7995101E27B30D47 /* OpenEmuShaders.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		FF43BB94CE0E637283A46CB7 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				096643DE12F1F3A9C222930F /* libCGLSLang.a in Frameworks */,
-				71E31B5635D9D99D17255207 /* libCSPIRVCross.a in Frameworks */,
-				EC02E147C0D89BBD09C2766C /* libCSPIRVTools.a in Frameworks */,
-				A7E4B495946A72EE584D0BE5 /* Metal.framework in Frameworks */,
-				82BFF136CF48CF4CC79AA761 /* MetalKit.framework in Frameworks */,
-				C8BB2B3E354DC1D54D2FA51B /* QuartzCore.framework in Frameworks */,
-				16C617590B298F3C223E1E28 /* CoreImage.framework in Frameworks */,
+				A30000010000000000000003 /* OpenEmuShaders in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2094,15 +1917,6 @@
 			name = softfloat3;
 			sourceTree = "<group>";
 		};
-		463F097E777C2FD2A13427BD /* OpenEmuShaders */ = {
-			isa = PBXGroup;
-			children = (
-				7ED013C18CA84EA94AECF864 /* OpenEmuShaders.h */,
-				B4740B46A058AC47BA674E06 /* Source */,
-			);
-			name = OpenEmuShaders;
-			sourceTree = "<group>";
-		};
 		49F99D4BF53CF5E4464AFF9F /* cd */ = {
 			isa = PBXGroup;
 			children = (
@@ -2229,8 +2043,6 @@
 				F24335795D6936CCA87BBFDA /* pccore.c */,
 				A30AAE9EB4537C8125F64A10 /* statsave.c */,
 				5EACE00784F2ADC4E1CB4660 /* timing.c */,
-				463F097E777C2FD2A13427BD /* OpenEmuShaders */,
-				F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */,
 				0B03332A480319ACB36EF24D /* Frameworks */,
 				EEB2A96030C54D390019E8A1 /* Nekomimi.icon */,
 				8C1969BC5989E871C77EB3CC /* Products */,
@@ -2342,7 +2154,6 @@
 			isa = PBXGroup;
 			children = (
 				29EE96B6EA6AD395F3108F21 /* np2kai.app */,
-				F5E8355642BD5EF6DE7D39F3 /* OpenEmuShaders.framework */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -2365,41 +2176,6 @@
 				807E3AFE4C3D53A00B30B6D3 /* ymf262.c */,
 			);
 			name = mame;
-			sourceTree = "<group>";
-		};
-		B4740B46A058AC47BA674E06 /* Source */ = {
-			isa = PBXGroup;
-			children = (
-				881233F8702B5BB711A2AB7F /* CompiledShader.swift */,
-				A6181C6B14193CC49C84664E /* CompiledShaderContainer.swift */,
-				0B3758D72EE9E79725781ECB /* CompilerEnums.swift */,
-				D8C09256AF373A54090D0A88 /* Config.swift */,
-				BFBA16B9293E6017A3FAEA32 /* FileCompiledShaderContainer.swift */,
-				0C11A6594AA46BF575CC16A1 /* FilterChain+Shader.swift */,
-				C9222C9C912475F9E8974CC8 /* FilterChain.swift */,
-				1C5D766992C26E2F320009FE /* Logging.swift */,
-				BA3A598F8DE65E1AE4BE8F75 /* MTLPixelConverter.swift */,
-				94D5C5DAAB35AAA5971F6A28 /* Matrix.swift */,
-				DEAB3F45A4651D525959AF41 /* PixelBuffer.swift */,
-				C58F506369FB63602E97B5C0 /* Scanner+Extensions.swift */,
-				01FD20122A6C06D9A8492979 /* Screenshot.swift */,
-				89EC4D3818CA4EC775566111 /* ShaderCompilerOptions.swift */,
-				3B047C60CC3CA7D46531B617 /* ShaderModel.swift */,
-				14079BB0F12D3DCFE745F74D /* ShaderParameter.swift */,
-				51FDB6A8CADDDCC511249285 /* ShaderPassBindings.swift */,
-				CF6AEF464F70DE4D366E1707 /* ShaderPassCompiler+Compiled.swift */,
-				00CEEFD8819F13AB9D52F2C9 /* ShaderPassCompiler+Reflection.swift */,
-				44EF0D04A882CD6232A90943 /* ShaderPassCompiler.swift */,
-				8D63C8AE57868BC31F6C3B7F /* ShaderPassSemantics.swift */,
-				C48F1EB23E6DA023C5CF30FF /* ShaderReflection.swift */,
-				91B14068126F8DDCF7211DE2 /* SlangCompiler.swift */,
-				FEA4AA56E25278561411E9D2 /* SlangShader.swift */,
-				82B81B59C5BB59552AB1E94E /* SourceParser.swift */,
-				4F26FA37717531E2B823B8E7 /* String+Version.swift */,
-				ABAC3A5CD4115C7B50EA99B0 /* Converters.metal */,
-				F84185B6E6B14C0606DDAD8E /* Shaders.metal */,
-			);
-			name = Source;
 			sourceTree = "<group>";
 		};
 		BE30620BF0382B99AC2FF82E /* fd */ = {
@@ -2610,56 +2386,12 @@
 			name = vram;
 			sourceTree = "<group>";
 		};
-		FEB530B7128027F706E04E57 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				148FA03A2A5D3E77F1C8E49E /* libCGLSLang.a */,
-				EEB2A95630C502DE0019E8A1 /* libGLSLang.a */,
-				49481358F6B01E1E616F9F1C /* libCSPIRVCross.a */,
-				EEB2A95830C502DE0019E8A1 /* libSPIRVCross.a */,
-				33950F7EC1A14F82BEBE6762 /* libCSPIRVTools.a */,
-				EEB2A95A30C502DE0019E8A1 /* libSPIRVTools.a */,
-				EEB2A95C30C502DE0019E8A1 /* testcli */,
-				EEB2A95E30C502DE0019E8A1 /* SPIRV.framework */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
-		70D92B71595AA1AF75DD6894 /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				7C58688960F2F66CE184B9AE /* OpenEmuShaders.h in Headers */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXHeadersBuildPhase section */
 
 /* Begin PBXNativeTarget section */
-		485F1E3E26469A3B9E1B8719 /* OpenEmuShaders */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = D276B3D6DD910CF10F2A3352 /* Build configuration list for PBXNativeTarget "OpenEmuShaders" */;
-			buildPhases = (
-				70D92B71595AA1AF75DD6894 /* Headers */,
-				5A095BE40CD02AC52C5402F8 /* Sources */,
-				FF43BB94CE0E637283A46CB7 /* Frameworks */,
-				83E4A736E6589A07EF5CDF78 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				9B882025EB61AD1F1F24F6A0 /* PBXTargetDependency */,
-				858E715DE37CE47EC0A0A087 /* PBXTargetDependency */,
-				AE49587D3C347EF7C5C61B42 /* PBXTargetDependency */,
-			);
-			name = OpenEmuShaders;
-			productName = OpenEmuShaders;
-			productReference = F5E8355642BD5EF6DE7D39F3 /* OpenEmuShaders.framework */;
-			productType = "com.apple.product-type.framework";
-		};
 		9B05B698E2E7835A78DD7FAC /* np2kai */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = EB19323742E2F4C9BAB7CDDB /* Build configuration list for PBXNativeTarget "np2kai" */;
@@ -2667,12 +2399,13 @@
 				C37F989A7CCF48E7D834D8BA /* Sources */,
 				D788B2253A4116A3A5E8A151 /* Frameworks */,
 				925A8BC6713E100EE846C8E7 /* Resources */,
-				8A096BF6BF258F889F02D633 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				F058716EF4F2BF55DD183892 /* PBXTargetDependency */,
+			);
+			packageProductDependencies = (
+				A30000010000000000000002 /* OpenEmuShaders */,
 			);
 			name = np2kai;
 			productName = np2kai;
@@ -2701,89 +2434,22 @@
 				Base,
 			);
 			mainGroup = 7617EFEE6C3EA6D4D159F7E3;
+			packageReferences = (
+				A30000010000000000000001 /* XCRemoteSwiftPackageReference "OpenEmu-Shaders" */,
+			);
 			productRefGroup = 8C1969BC5989E871C77EB3CC /* Products */;
 			projectDirPath = "";
-			projectReferences = (
-				{
-					ProductGroup = FEB530B7128027F706E04E57 /* Products */;
-					ProjectRef = F8643162F4B5792E9FBA061E /* SPIRV.xcodeproj */;
-				},
-			);
 			projectRoot = "";
 			targets = (
 				9B05B698E2E7835A78DD7FAC /* np2kai */,
-				485F1E3E26469A3B9E1B8719 /* OpenEmuShaders */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXReferenceProxy section */
-		148FA03A2A5D3E77F1C8E49E /* libCGLSLang.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libCGLSLang.a;
-			remoteRef = 84E89712463899451B8E97A2 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		33950F7EC1A14F82BEBE6762 /* libCSPIRVTools.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libCSPIRVTools.a;
-			remoteRef = 95C82D5BEE93005C6180AEED /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		49481358F6B01E1E616F9F1C /* libCSPIRVCross.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libCSPIRVCross.a;
-			remoteRef = 9222B051A1FF323648E411E5 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		EEB2A95630C502DE0019E8A1 /* libGLSLang.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libGLSLang.a;
-			remoteRef = EEB2A95530C502DE0019E8A1 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		EEB2A95830C502DE0019E8A1 /* libSPIRVCross.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libSPIRVCross.a;
-			remoteRef = EEB2A95730C502DE0019E8A1 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		EEB2A95A30C502DE0019E8A1 /* libSPIRVTools.a */ = {
-			isa = PBXReferenceProxy;
-			fileType = archive.ar;
-			path = libSPIRVTools.a;
-			remoteRef = EEB2A95930C502DE0019E8A1 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		EEB2A95C30C502DE0019E8A1 /* testcli */ = {
-			isa = PBXReferenceProxy;
-			fileType = "compiled.mach-o.executable";
-			path = testcli;
-			remoteRef = EEB2A95B30C502DE0019E8A1 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
-		EEB2A95E30C502DE0019E8A1 /* SPIRV.framework */ = {
-			isa = PBXReferenceProxy;
-			fileType = wrapper.framework;
-			path = SPIRV.framework;
-			remoteRef = EEB2A95D30C502DE0019E8A1 /* PBXContainerItemProxy */;
-			sourceTree = BUILT_PRODUCTS_DIR;
-		};
 /* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
-		83E4A736E6589A07EF5CDF78 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		925A8BC6713E100EE846C8E7 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -2798,41 +2464,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		5A095BE40CD02AC52C5402F8 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				4137BD8813FE2500AE598FA5 /* CompiledShader.swift in Sources */,
-				809230CF4C4519AB7154A231 /* CompiledShaderContainer.swift in Sources */,
-				90CA824384D0B492DCDA7F3D /* CompilerEnums.swift in Sources */,
-				7B90484B86BCD61DCFE45CB8 /* Config.swift in Sources */,
-				E085F801F67EB4ABCC3FCF64 /* FileCompiledShaderContainer.swift in Sources */,
-				04A5BAFE77AA0A9EA85AF33C /* FilterChain+Shader.swift in Sources */,
-				AD8A1FCB12321158B9F48F76 /* FilterChain.swift in Sources */,
-				ACDC8A1EF57996D71A73207F /* Logging.swift in Sources */,
-				EFC19FB5FB42467B2216C820 /* MTLPixelConverter.swift in Sources */,
-				ED0480B4BBC3366B515CB512 /* Matrix.swift in Sources */,
-				3DAC1A1B4D23588B7DA3EADC /* PixelBuffer.swift in Sources */,
-				14B84DF9C1DFF72D706AA4D7 /* Scanner+Extensions.swift in Sources */,
-				B3B434D9269DC2B3AC9B4352 /* Screenshot.swift in Sources */,
-				6391BD1B8C865D7D001E58E3 /* ShaderCompilerOptions.swift in Sources */,
-				898735CC71BDD453BDD5F321 /* ShaderModel.swift in Sources */,
-				2035EB25AC6EB4AFDCDAE69B /* ShaderParameter.swift in Sources */,
-				43C82F550C85C6297CED5BAB /* ShaderPassBindings.swift in Sources */,
-				9CD21536DD8BBC0B8700DFF5 /* ShaderPassCompiler+Compiled.swift in Sources */,
-				0D831579FFE8FBB742C18E1B /* ShaderPassCompiler+Reflection.swift in Sources */,
-				0CA489B3EDB6E4EE5E99A275 /* ShaderPassCompiler.swift in Sources */,
-				800D66C5419FAC32909AA304 /* ShaderPassSemantics.swift in Sources */,
-				107ED33DC3B0C9120F9A8E12 /* ShaderReflection.swift in Sources */,
-				3E4F5AC2618A44699BD662AA /* SlangCompiler.swift in Sources */,
-				6E7937B43E2E141DDB6F5E30 /* SlangShader.swift in Sources */,
-				929DFA209D331448A35442EB /* SourceParser.swift in Sources */,
-				7643482CAEBE58A8C1712FF6 /* String+Version.swift in Sources */,
-				C23803DC9E8CC49BBA0B5D43 /* Converters.metal in Sources */,
-				F6393490F694A56EA5A78FD4 /* Shaders.metal in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		C37F989A7CCF48E7D834D8BA /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -3470,26 +3101,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		858E715DE37CE47EC0A0A087 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = CSPIRVCross;
-			targetProxy = CD2471618B15B990CB403DC1 /* PBXContainerItemProxy */;
-		};
-		9B882025EB61AD1F1F24F6A0 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = CGLSLang;
-			targetProxy = B466639AA012D84F51A7E382 /* PBXContainerItemProxy */;
-		};
-		AE49587D3C347EF7C5C61B42 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			name = CSPIRVTools;
-			targetProxy = 706526D48CDE1281E5ED166A /* PBXContainerItemProxy */;
-		};
-		F058716EF4F2BF55DD183892 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 485F1E3E26469A3B9E1B8719 /* OpenEmuShaders */;
-			targetProxy = B603B3F9CE92555BD4846C42 /* PBXContainerItemProxy */;
-		};
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
@@ -3691,83 +3302,6 @@
 			};
 			name = Debug;
 		};
-		83088634B06F9CBEDB3D3F27 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				DEAD_CODE_STRIPPING = YES;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				FRAMEWORK_VERSION = A;
-				GENERATE_INFOPLIST_FILE = YES;
-				HEADER_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(BUILT_PRODUCTS_DIR)/include",
-				);
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 27.2;
-				MARKETING_VERSION = 1.30.0;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-lc++",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.openemu.OpenEmuShaders;
-				PRODUCT_NAME = OpenEmuShaders;
-				SDKROOT = macosx;
-				SKIP_INSTALL = YES;
-				SWIFT_INCLUDE_PATHS = "$(inherited) $(BUILT_PRODUCTS_DIR)/include/CGLSLang $(BUILT_PRODUCTS_DIR)/include/CSPIRVCross $(BUILT_PRODUCTS_DIR)/include/CSPIRVTools";
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		AD88A0B5D89A3A6FCD2E642D /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_ENABLE_MODULES = YES;
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Automatic;
-				COMBINE_HIDPI_IMAGES = YES;
-				DEAD_CODE_STRIPPING = YES;
-				DEFINES_MODULE = YES;
-				DYLIB_COMPATIBILITY_VERSION = 1;
-				DYLIB_CURRENT_VERSION = 1;
-				DYLIB_INSTALL_NAME_BASE = "@rpath";
-				FRAMEWORK_VERSION = A;
-				GENERATE_INFOPLIST_FILE = YES;
-				HEADER_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(BUILT_PRODUCTS_DIR)/include",
-				);
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 27.2;
-				MARKETING_VERSION = 1.30.0;
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-lc++",
-				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.openemu.OpenEmuShaders;
-				PRODUCT_NAME = OpenEmuShaders;
-				SDKROOT = macosx;
-				SKIP_INSTALL = YES;
-				SWIFT_INCLUDE_PATHS = "$(inherited) $(BUILT_PRODUCTS_DIR)/include/CGLSLang $(BUILT_PRODUCTS_DIR)/include/CSPIRVCross $(BUILT_PRODUCTS_DIR)/include/CSPIRVTools";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
 		E1C11CA88C93F48E1FB8DA0E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -3965,15 +3499,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		D276B3D6DD910CF10F2A3352 /* Build configuration list for PBXNativeTarget "OpenEmuShaders" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				83088634B06F9CBEDB3D3F27 /* Debug */,
-				AD88A0B5D89A3A6FCD2E642D /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		EB19323742E2F4C9BAB7CDDB /* Build configuration list for PBXNativeTarget "np2kai" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -3984,6 +3509,24 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+/* Begin XCRemoteSwiftPackageReference section */
+		A30000010000000000000001 /* XCRemoteSwiftPackageReference "OpenEmu-Shaders" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/djhan/OpenEmu-Shaders.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.30.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A30000010000000000000002 /* OpenEmuShaders */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A30000010000000000000001 /* XCRemoteSwiftPackageReference "OpenEmu-Shaders" */;
+			productName = OpenEmuShaders;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = F63FD536C952DB19DA255E73 /* Project object */;
 }
