@@ -7,13 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A20000020000000000000002 /* macsc55.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000002 /* macsc55.m */; };
-		A20000020000000000000008 /* mcu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000008 /* mcu.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
-		A2000002000000000000000A /* mcu_interrupt.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000000A /* mcu_interrupt.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
-		A2000002000000000000000C /* mcu_opcodes.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000000C /* mcu_opcodes.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
-		A2000002000000000000000E /* mcu_timer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000000E /* mcu_timer.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
-		A20000020000000000000010 /* pcm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000010 /* pcm.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
-		A20000020000000000000012 /* submcu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000012 /* submcu.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
 		008B2008CF1C312293F5EB16 /* sxsihdd.c in Sources */ = {isa = PBXBuildFile; fileRef = E3CC9385701B1343F7635FCD /* sxsihdd.c */; };
 		0130529BA814D4D3352FF4B7 /* segments.c in Sources */ = {isa = PBXBuildFile; fileRef = 9044B92E65F6585D1DE835CB /* segments.c */; };
 		01466192FB9738C31C2E59C6 /* pic.c in Sources */ = {isa = PBXBuildFile; fileRef = 1FA85A6486BC953E04BBFFD0 /* pic.c */; };
@@ -428,10 +421,18 @@
 		9FE6FEFAAD9347383B0239B4 /* f32_to_f16.c in Sources */ = {isa = PBXBuildFile; fileRef = BA655ACF314754C327B253E7 /* f32_to_f16.c */; };
 		A10000010000000000000001 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A10000010000000000000002 /* Localizable.strings */; };
 		A116245616ECE31274AC2DBD /* hostdrvnt.c in Sources */ = {isa = PBXBuildFile; fileRef = EB84F068DFA2767965F7A951 /* hostdrvnt.c */; };
+		A20000020000000000000002 /* macsc55.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000002 /* macsc55.m */; };
+		A20000020000000000000008 /* mcu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000008 /* mcu.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
+		A2000002000000000000000A /* mcu_interrupt.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000000A /* mcu_interrupt.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
+		A2000002000000000000000C /* mcu_opcodes.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000000C /* mcu_opcodes.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
+		A2000002000000000000000E /* mcu_timer.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A2000001000000000000000E /* mcu_timer.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
+		A20000020000000000000010 /* pcm.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000010 /* pcm.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
+		A20000020000000000000012 /* submcu.cpp in Sources */ = {isa = PBXBuildFile; fileRef = A20000010000000000000012 /* submcu.cpp */; settings = {COMPILER_FLAGS = "-O2 -Wno-unused-variable -Wno-unused-const-variable"; }; };
 		A21A79ADDFA8712F775944C2 /* wab.c in Sources */ = {isa = PBXBuildFile; fileRef = 892D898CDF04DE3AC59332FD /* wab.c */; };
 		A22384B85754D3EBD60EF219 /* ui64_to_f32.c in Sources */ = {isa = PBXBuildFile; fileRef = CAD732851E9327256E078CD1 /* ui64_to_f32.c */; };
 		A27AE3708DA399FC2CEC05AD /* extF80_to_i64.c in Sources */ = {isa = PBXBuildFile; fileRef = 50D64BB57AB7E7E6A2439E25 /* extF80_to_i64.c */; };
 		A29EFC764FEE5E61D76FD131 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B010685F9CD295095729A8F2 /* AVFoundation.framework */; };
+		A30000010000000000000003 /* OpenEmuShaders in Frameworks */ = {isa = PBXBuildFile; productRef = A30000010000000000000002 /* OpenEmuShaders */; };
 		A312E37965CDD5F4B73046A7 /* f128M_eq.c in Sources */ = {isa = PBXBuildFile; fileRef = 726AD1F99D9AB42E2722B48B /* f128M_eq.c */; };
 		A423EE4A0744BFE0922E6D5A /* f16_le_quiet.c in Sources */ = {isa = PBXBuildFile; fileRef = F489F6AAE2AEB3C488C51B54 /* f16_le_quiet.c */; };
 		A4642907783F9E30E631530B /* f64_to_ui64_r_minMag.c in Sources */ = {isa = PBXBuildFile; fileRef = 414C82CCC3DB868E96114AD5 /* f64_to_ui64_r_minMag.c */; };
@@ -649,34 +650,9 @@
 		FEAA26E7EC19A0E96A97D5AB /* cpu_mem.c in Sources */ = {isa = PBXBuildFile; fileRef = 17BD3AA27EF099E6BFF0FDB6 /* cpu_mem.c */; };
 		FF68E591B6FC064C8DD441C5 /* videofilter.c in Sources */ = {isa = PBXBuildFile; fileRef = F1C95D88965B357559634129 /* videofilter.c */; };
 		FFF8D319A86FC98D70FE6051 /* memdbg32.c in Sources */ = {isa = PBXBuildFile; fileRef = F3D054EEA31A77AC210D14B5 /* memdbg32.c */; };
-		A30000010000000000000003 /* OpenEmuShaders in Frameworks */ = {isa = PBXBuildFile; productRef = A30000010000000000000002 /* OpenEmuShaders */; };
 /* End PBXBuildFile section */
 
-/* Begin PBXContainerItemProxy section */
-/* End PBXContainerItemProxy section */
-
-/* Begin PBXCopyFilesBuildPhase section */
-/* End PBXCopyFilesBuildPhase section */
-
 /* Begin PBXFileReference section */
-		A20000010000000000000001 /* macsc55.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = macsc55.h; path = sdl/macos/np2kai/macsc55.h; sourceTree = SOURCE_ROOT; };
-		A20000010000000000000002 /* macsc55.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = macsc55.m; path = sdl/macos/np2kai/macsc55.m; sourceTree = SOURCE_ROOT; };
-		A20000010000000000000003 /* SC55Bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = SC55Bridge.h; path = "third_party/nuked-sc55/SC55Bridge.h"; sourceTree = SOURCE_ROOT; };
-		A20000010000000000000004 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; name = LICENSE; path = "third_party/nuked-sc55/LICENSE"; sourceTree = SOURCE_ROOT; };
-		A20000010000000000000005 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = "third_party/nuked-sc55/README.md"; sourceTree = SOURCE_ROOT; };
-		A20000010000000000000006 /* lcd.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = lcd.h; path = "third_party/nuked-sc55/core/lcd.h"; sourceTree = SOURCE_ROOT; };
-		A20000010000000000000007 /* mcu.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = mcu.h; path = "third_party/nuked-sc55/core/mcu.h"; sourceTree = SOURCE_ROOT; };
-		A20000010000000000000008 /* mcu.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mcu.cpp; path = "third_party/nuked-sc55/core/mcu.cpp"; sourceTree = SOURCE_ROOT; };
-		A20000010000000000000009 /* mcu_interrupt.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = mcu_interrupt.h; path = "third_party/nuked-sc55/core/mcu_interrupt.h"; sourceTree = SOURCE_ROOT; };
-		A2000001000000000000000A /* mcu_interrupt.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mcu_interrupt.cpp; path = "third_party/nuked-sc55/core/mcu_interrupt.cpp"; sourceTree = SOURCE_ROOT; };
-		A2000001000000000000000B /* mcu_opcodes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = mcu_opcodes.h; path = "third_party/nuked-sc55/core/mcu_opcodes.h"; sourceTree = SOURCE_ROOT; };
-		A2000001000000000000000C /* mcu_opcodes.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mcu_opcodes.cpp; path = "third_party/nuked-sc55/core/mcu_opcodes.cpp"; sourceTree = SOURCE_ROOT; };
-		A2000001000000000000000D /* mcu_timer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = mcu_timer.h; path = "third_party/nuked-sc55/core/mcu_timer.h"; sourceTree = SOURCE_ROOT; };
-		A2000001000000000000000E /* mcu_timer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mcu_timer.cpp; path = "third_party/nuked-sc55/core/mcu_timer.cpp"; sourceTree = SOURCE_ROOT; };
-		A2000001000000000000000F /* pcm.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = pcm.h; path = "third_party/nuked-sc55/core/pcm.h"; sourceTree = SOURCE_ROOT; };
-		A20000010000000000000010 /* pcm.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = pcm.cpp; path = "third_party/nuked-sc55/core/pcm.cpp"; sourceTree = SOURCE_ROOT; };
-		A20000010000000000000011 /* submcu.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = submcu.h; path = "third_party/nuked-sc55/core/submcu.h"; sourceTree = SOURCE_ROOT; };
-		A20000010000000000000012 /* submcu.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = submcu.cpp; path = "third_party/nuked-sc55/core/submcu.cpp"; sourceTree = SOURCE_ROOT; };
 		006272BEA2ABCDDF29FEDA76 /* paging.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = paging.c; path = i386c/ia32/paging.c; sourceTree = SOURCE_ROOT; };
 		015FDCC0B4267952F3FFE872 /* hostdrvwincompat.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = hostdrvwincompat.c; path = generic/hostdrvwincompat.c; sourceTree = SOURCE_ROOT; };
 		01940B7303CC79E350B9542B /* f128M_to_i64.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = f128M_to_i64.c; path = i386c/ia32/instructions/fpu/softfloat3/f128M_to_i64.c; sourceTree = SOURCE_ROOT; };
@@ -1100,6 +1076,24 @@
 		A10000010000000000000006 /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "sdl/macos/np2kai/zh-Hant.lproj/Localizable.strings"; sourceTree = SOURCE_ROOT; };
 		A10000010000000000000007 /* zh-Hans */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hans"; path = "sdl/macos/np2kai/zh-Hans.lproj/Localizable.strings"; sourceTree = SOURCE_ROOT; };
 		A1E641FD785DAE0D1B9D30E2 /* ui64_to_f128M.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = ui64_to_f128M.c; path = i386c/ia32/instructions/fpu/softfloat3/ui64_to_f128M.c; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000001 /* macsc55.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = macsc55.h; path = sdl/macos/np2kai/macsc55.h; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000002 /* macsc55.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; name = macsc55.m; path = sdl/macos/np2kai/macsc55.m; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000003 /* SC55Bridge.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = SC55Bridge.h; path = "third_party/nuked-sc55/SC55Bridge.h"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000004 /* LICENSE */ = {isa = PBXFileReference; lastKnownFileType = text; name = LICENSE; path = "third_party/nuked-sc55/LICENSE"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000005 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = "third_party/nuked-sc55/README.md"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000006 /* lcd.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = lcd.h; path = "third_party/nuked-sc55/core/lcd.h"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000007 /* mcu.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = mcu.h; path = "third_party/nuked-sc55/core/mcu.h"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000008 /* mcu.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mcu.cpp; path = "third_party/nuked-sc55/core/mcu.cpp"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000009 /* mcu_interrupt.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = mcu_interrupt.h; path = "third_party/nuked-sc55/core/mcu_interrupt.h"; sourceTree = SOURCE_ROOT; };
+		A2000001000000000000000A /* mcu_interrupt.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mcu_interrupt.cpp; path = "third_party/nuked-sc55/core/mcu_interrupt.cpp"; sourceTree = SOURCE_ROOT; };
+		A2000001000000000000000B /* mcu_opcodes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = mcu_opcodes.h; path = "third_party/nuked-sc55/core/mcu_opcodes.h"; sourceTree = SOURCE_ROOT; };
+		A2000001000000000000000C /* mcu_opcodes.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mcu_opcodes.cpp; path = "third_party/nuked-sc55/core/mcu_opcodes.cpp"; sourceTree = SOURCE_ROOT; };
+		A2000001000000000000000D /* mcu_timer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = mcu_timer.h; path = "third_party/nuked-sc55/core/mcu_timer.h"; sourceTree = SOURCE_ROOT; };
+		A2000001000000000000000E /* mcu_timer.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = mcu_timer.cpp; path = "third_party/nuked-sc55/core/mcu_timer.cpp"; sourceTree = SOURCE_ROOT; };
+		A2000001000000000000000F /* pcm.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = pcm.h; path = "third_party/nuked-sc55/core/pcm.h"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000010 /* pcm.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = pcm.cpp; path = "third_party/nuked-sc55/core/pcm.cpp"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000011 /* submcu.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = submcu.h; path = "third_party/nuked-sc55/core/submcu.h"; sourceTree = SOURCE_ROOT; };
+		A20000010000000000000012 /* submcu.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; name = submcu.cpp; path = "third_party/nuked-sc55/core/submcu.cpp"; sourceTree = SOURCE_ROOT; };
 		A21CA84A49BB9FD1CEFCE37F /* makegrph.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = makegrph.c; path = vram/makegrph.c; sourceTree = SOURCE_ROOT; };
 		A2F63A9F31EBBA01C6B33FC1 /* s_shiftRightJam128.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; name = s_shiftRightJam128.c; path = i386c/ia32/instructions/fpu/softfloat3/s_shiftRightJam128.c; sourceTree = SOURCE_ROOT; };
 		A30AAE9EB4537C8125F64A10 /* statsave.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = statsave.c; sourceTree = SOURCE_ROOT; };
@@ -1362,45 +1356,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A20000030000000000000003 /* third_party */ = {
-			isa = PBXGroup;
-			children = (
-				A20000030000000000000001 /* nuked-sc55 */,
-			);
-			name = third_party;
-			sourceTree = "<group>";
-		};
-		A20000030000000000000001 /* nuked-sc55 */ = {
-			isa = PBXGroup;
-			children = (
-				A20000030000000000000002 /* core */,
-				A20000010000000000000004 /* LICENSE */,
-				A20000010000000000000005 /* README.md */,
-				A20000010000000000000003 /* SC55Bridge.h */,
-			);
-			name = "nuked-sc55";
-			sourceTree = "<group>";
-		};
-		A20000030000000000000002 /* core */ = {
-			isa = PBXGroup;
-			children = (
-				A20000010000000000000006 /* lcd.h */,
-				A20000010000000000000007 /* mcu.h */,
-				A20000010000000000000008 /* mcu.cpp */,
-				A20000010000000000000009 /* mcu_interrupt.h */,
-				A2000001000000000000000A /* mcu_interrupt.cpp */,
-				A2000001000000000000000B /* mcu_opcodes.h */,
-				A2000001000000000000000C /* mcu_opcodes.cpp */,
-				A2000001000000000000000D /* mcu_timer.h */,
-				A2000001000000000000000E /* mcu_timer.cpp */,
-				A2000001000000000000000F /* pcm.h */,
-				A20000010000000000000010 /* pcm.cpp */,
-				A20000010000000000000011 /* submcu.h */,
-				A20000010000000000000012 /* submcu.cpp */,
-			);
-			name = core;
-			sourceTree = "<group>";
-		};
 		0125F98BA13C90AECD757D20 /* diskimage */ = {
 			isa = PBXGroup;
 			children = (
@@ -2158,6 +2113,45 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		A20000030000000000000001 /* nuked-sc55 */ = {
+			isa = PBXGroup;
+			children = (
+				A20000030000000000000002 /* core */,
+				A20000010000000000000004 /* LICENSE */,
+				A20000010000000000000005 /* README.md */,
+				A20000010000000000000003 /* SC55Bridge.h */,
+			);
+			name = "nuked-sc55";
+			sourceTree = "<group>";
+		};
+		A20000030000000000000002 /* core */ = {
+			isa = PBXGroup;
+			children = (
+				A20000010000000000000006 /* lcd.h */,
+				A20000010000000000000007 /* mcu.h */,
+				A20000010000000000000008 /* mcu.cpp */,
+				A20000010000000000000009 /* mcu_interrupt.h */,
+				A2000001000000000000000A /* mcu_interrupt.cpp */,
+				A2000001000000000000000B /* mcu_opcodes.h */,
+				A2000001000000000000000C /* mcu_opcodes.cpp */,
+				A2000001000000000000000D /* mcu_timer.h */,
+				A2000001000000000000000E /* mcu_timer.cpp */,
+				A2000001000000000000000F /* pcm.h */,
+				A20000010000000000000010 /* pcm.cpp */,
+				A20000010000000000000011 /* submcu.h */,
+				A20000010000000000000012 /* submcu.cpp */,
+			);
+			name = core;
+			sourceTree = "<group>";
+		};
+		A20000030000000000000003 /* third_party */ = {
+			isa = PBXGroup;
+			children = (
+				A20000030000000000000001 /* nuked-sc55 */,
+			);
+			name = third_party;
+			sourceTree = "<group>";
+		};
 		A5C5D7A47047C3F68E430FED /* i386c */ = {
 			isa = PBXGroup;
 			children = (
@@ -2388,9 +2382,6 @@
 		};
 /* End PBXGroup section */
 
-/* Begin PBXHeadersBuildPhase section */
-/* End PBXHeadersBuildPhase section */
-
 /* Begin PBXNativeTarget section */
 		9B05B698E2E7835A78DD7FAC /* np2kai */ = {
 			isa = PBXNativeTarget;
@@ -2404,10 +2395,10 @@
 			);
 			dependencies = (
 			);
+			name = np2kai;
 			packageProductDependencies = (
 				A30000010000000000000002 /* OpenEmuShaders */,
 			);
-			name = np2kai;
 			productName = np2kai;
 			productReference = 29EE96B6EA6AD395F3108F21 /* np2kai.app */;
 			productType = "com.apple.product-type.application";
@@ -2419,7 +2410,7 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastUpgradeCheck = 2720;
+				LastUpgradeCheck = 2730;
 			};
 			buildConfigurationList = 4660DFD8E470984470C2D6A1 /* Build configuration list for PBXProject "np2kai" */;
 			compatibilityVersion = "Xcode 14.0";
@@ -2445,9 +2436,6 @@
 			);
 		};
 /* End PBXProject section */
-
-/* Begin PBXReferenceProxy section */
-/* End PBXReferenceProxy section */
 
 /* Begin PBXResourcesBuildPhase section */
 		925A8BC6713E100EE846C8E7 /* Resources */ = {
@@ -3100,9 +3088,6 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
-/* Begin PBXTargetDependency section */
-/* End PBXTargetDependency section */
-
 /* Begin PBXVariantGroup section */
 		A10000010000000000000002 /* Localizable.strings */ = {
 			isa = PBXVariantGroup;
@@ -3123,6 +3108,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
 				CLANG_ENABLE_MODULES = NO;
@@ -3148,13 +3134,17 @@
 				CLANG_WARN_UNREACHABLE_CODE = NO;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEBUG_INFORMATION_LEVEL = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = E7829W88M3;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 2;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
@@ -3162,20 +3152,21 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 27.2;
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
 			};
 			name = Release;
 		};
 		469E6EB831C4C2018799D49A /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = Nekomimi;
 				CODE_SIGN_IDENTITY = "-";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 100;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = E7829W88M3;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = sdl/macos/np2kai/compiler.pch;
@@ -3287,7 +3278,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.2;
-				MARKETING_VERSION = 0.1;
+				MARKETING_VERSION = 0.2;
 				OTHER_CFLAGS = (
 					"-Wno-implicit-function-declaration",
 					"-Wno-incompatible-pointer-types",
@@ -3305,14 +3296,13 @@
 		E1C11CA88C93F48E1FB8DA0E /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = NO;
 				ASSETCATALOG_COMPILER_APPICON_NAME = Nekomimi;
 				CODE_SIGN_IDENTITY = "-";
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 100;
 				DEAD_CODE_STRIPPING = YES;
-				DEVELOPMENT_TEAM = E7829W88M3;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
 				GCC_PREFIX_HEADER = sdl/macos/np2kai/compiler.pch;
@@ -3425,7 +3415,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.2;
-				MARKETING_VERSION = 0.1;
+				MARKETING_VERSION = 0.2;
 				OTHER_CFLAGS = (
 					"-Wno-implicit-function-declaration",
 					"-Wno-incompatible-pointer-types",
@@ -3444,6 +3434,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_ANALYZER_NONNULL = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
 				CLANG_ENABLE_MODULES = NO;
@@ -3469,13 +3460,17 @@
 				CLANG_WARN_UNREACHABLE_CODE = NO;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = E7829W88M3;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu11;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
@@ -3484,6 +3479,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 27.2;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 			};
 			name = Debug;
 		};
@@ -3509,6 +3505,7 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		A30000010000000000000001 /* XCRemoteSwiftPackageReference "OpenEmu-Shaders" */ = {
 			isa = XCRemoteSwiftPackageReference;

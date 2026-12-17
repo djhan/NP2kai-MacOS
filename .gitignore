@@ -42,6 +42,7 @@ wxnp21kai.1*
 CMakeCache*
 *py_cache*
 __pycache__
+*.pyc
 
 # AI
 .claude/
@@ -60,3 +61,10 @@ build_*/
 !sdl/macos/np2kai/compiler.pch
 *.xcodeproj/xcuserdata/
 *.xcodeproj/project.xcworkspace/xcuserdata/
+.DS_Store
+_workspace/
+
+# oh-my-claudecode 런타임 상태
+.omc/
+**/.omc/
+

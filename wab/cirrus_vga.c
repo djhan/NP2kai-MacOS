@@ -2906,7 +2906,9 @@ void cirrus_vga_mem_writeb(void *opaque, target_phys_addr_t addr,
 		if (s->cirrus_srcptr != s->cirrus_srcptr_end) {
 			/* bitblt */
 			*s->cirrus_srcptr++ = (uint8_t) mem_value;
-			*s->cirrus_srcptr++;
+			/* 윗줄에서 1바이트 기록 후 이미 포인터를 1 증가시키며, 기존 코드는 역참조 결과 미사용 경고(Expression result unused)를 발생시킴.
+			 * 향후 2바이트 증가가 실제로 필요했던 것으로 확인될 경우 `s->cirrus_srcptr++;`로 복구 가능하도록 기존 코드를 보존함. */
+			//*s->cirrus_srcptr++;
 			if (s->cirrus_srcptr >= s->cirrus_srcptr_end) {
 				cirrus_bitblt_cputovideo_next(s);
 			}

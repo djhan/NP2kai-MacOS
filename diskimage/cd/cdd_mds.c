@@ -6,7 +6,7 @@
 
 #include	"diskimage/cddfile.h"
 
-#define	LOADINTELQWORD(a)		(*((UINT64 *)(a)))
+#define	LOADINTELQWORD(a)		(((UINT64)(((const UINT8*)(a))[0])) | ((UINT64)(((const UINT8*)(a))[1]) << 8) | ((UINT64)(((const UINT8*)(a))[2]) << 16) | ((UINT64)(((const UINT8*)(a))[3]) << 24) | ((UINT64)(((const UINT8*)(a))[4]) << 32) | ((UINT64)(((const UINT8*)(a))[5]) << 40) | ((UINT64)(((const UINT8*)(a))[6]) << 48) | ((UINT64)(((const UINT8*)(a))[7]) << 56))
 
 static const OEMCHAR str_mdf[] = OEMTEXT(".mdf");
 

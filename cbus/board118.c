@@ -48,8 +48,10 @@ static int board118_opna_s98module(void)
 		case SOUNDID_PC_9801_86_118:
 		case SOUNDID_PC_9801_86_118_SB16:
 			return NORMAL2608_2;
+
+		default:
+			return -1;
 	}
-	return -1;
 }
 
 static int board118_opl3_s98module(void)
@@ -63,8 +65,10 @@ static int board118_opl3_s98module(void)
 		case SOUNDID_PC_9801_86_118:
 		case SOUNDID_PC_9801_86_118_SB16:
 			return NORMAL2608_3;
+
+		default:
+			return -1;
 	}
-	return -1;
 }
 
 static void board118_opna_s98put(REG8 bank, UINT addr, REG8 dat)
