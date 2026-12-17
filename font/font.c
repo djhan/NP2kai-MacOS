@@ -252,7 +252,7 @@ static hook_fontrom_output_t hf_fucOutput = NULL;
 
 static void hook_fontrom_defoutput(const char* strString) {
   if(hf_file) {
-    file_write(hf_file, strString, strlen(strString));
+    file_write(hf_file, strString, (UINT)strlen(strString));
     file_write(hf_file, "\n", 1);
   }
 }
@@ -299,9 +299,9 @@ void hook_fontrom_flush(void) {
 }
 
 void hook_fontrom(UINT32 u32Address) {
-  UINT c, spc = 0, output = 0;
+  UINT c, /*spc = 0,*/ output = 0;
   UINT16 jis;
-  UINT32 address_org;
+//  UINT32 address_org;
 
   if(hf_enable != 1) {
     return;

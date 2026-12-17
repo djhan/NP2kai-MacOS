@@ -126,20 +126,20 @@ static void IOOUTCALL sb16_o23d2(UINT port, REG8 dat) {
 	YMF262Write(g_mame_opl3[G_OPL3_INDEX], 3, dat);
 }
 
-static void IOOUTCALL sb16_o28d2(UINT port, REG8 dat) {
-	/**
-	 * いわゆるPC/ATで言うところのAdlib互換ポート
-	 * UltimaUnderWorldではこちらを叩く
-	 */
-	port = dat;
-	g_opl3[G_OPL3_INDEX].s.addrl = dat;
-	YMF262Write(g_mame_opl3[G_OPL3_INDEX], 0, dat);
-}
-static void IOOUTCALL sb16_o29d2(UINT port, REG8 dat) {
-	port = dat;
-	board118_opl3_s98put(0, g_opl3[G_OPL3_INDEX].s.addrl, dat);
-	YMF262Write(g_mame_opl3[G_OPL3_INDEX], 1, dat);
-}
+//static void IOOUTCALL sb16_o28d2(UINT port, REG8 dat) {
+//	/**
+//	 * いわゆるPC/ATで言うところのAdlib互換ポート
+//	 * UltimaUnderWorldではこちらを叩く
+//	 */
+//	port = dat;
+//	g_opl3[G_OPL3_INDEX].s.addrl = dat;
+//	YMF262Write(g_mame_opl3[G_OPL3_INDEX], 0, dat);
+//}
+//static void IOOUTCALL sb16_o29d2(UINT port, REG8 dat) {
+//	port = dat;
+//	board118_opl3_s98put(0, g_opl3[G_OPL3_INDEX].s.addrl, dat);
+//	YMF262Write(g_mame_opl3[G_OPL3_INDEX], 1, dat);
+//}
 
 static REG8 IOINPCALL sb16_i20d2(UINT port) {
 	
@@ -160,10 +160,10 @@ static REG8 IOINPCALL sb16_i22d2(UINT port) {
 	return YMF262Read(g_mame_opl3[G_OPL3_INDEX], 1);
 }
 
-static REG8 IOINPCALL sb16_i28d2(UINT port) {
-	(void)port;
-	return YMF262Read(g_mame_opl3[G_OPL3_INDEX], 0);
-}
+//static REG8 IOINPCALL sb16_i28d2(UINT port) {
+//	(void)port;
+//	return YMF262Read(g_mame_opl3[G_OPL3_INDEX], 0);
+//}
 #endif
 
 /*********** for OPNA ***********/
@@ -302,17 +302,17 @@ static REG8 IOINPCALL ymf_ia460(UINT port)
 /*********** SRN-F I/O ***********/
 
 char srnf;
-static void IOOUTCALL srnf_oa460(UINT port, REG8 dat)
-{
-	srnf = dat;
-	(void)port;
-}
-
-static REG8 IOINPCALL srnf_ia460(UINT port)
-{
-	(void)port;
-	return (srnf);
-}
+//static void IOOUTCALL srnf_oa460(UINT port, REG8 dat)
+//{
+//	srnf = dat;
+//	(void)port;
+//}
+//
+//static REG8 IOINPCALL srnf_ia460(UINT port)
+//{
+//	(void)port;
+//	return (srnf);
+//}
 
 /*********** ソフトウェアディップスイッチ I/O ***********/
 
@@ -515,57 +515,57 @@ static REG8 IOINPCALL gameport_i1480(UINT port)
 
 /*********** for OPL (NP2) ***********/
 
-static void IOOUTCALL ym_o1488(UINT port, REG8 dat) //FM Music Register Address Port
-{
-	g_opl3[G_OPL3_INDEX].s.addrl = dat;
-	(void)port;
-}
-REG8 opl_data;
-static void IOOUTCALL ym_o1489(UINT port, REG8 dat) //FM Music Data Port
-{
-	board118_opl3_s98put(0, g_opl3[G_OPL3_INDEX].s.addrl, dat);
-	opl3_writeRegister(&g_opl3[G_OPL3_INDEX], g_opl3[G_OPL3_INDEX].s.addrl, dat);
-	opl_data = dat;
-	(void)port;
-}
-
-
-static void IOOUTCALL ym_o148a(UINT port, REG8 dat) // Advanced FM Music Register Address	 Port
-{
-	g_opl3[G_OPL3_INDEX].s.addrh = dat;
-	(void)port;
-}
-static void IOOUTCALL ym_o148b(UINT port, REG8 dat) //Advanced FM Music Data Port
-{
-	board118_opl3_s98put(1, g_opl3[G_OPL3_INDEX].s.addrh, dat);
-	opl3_writeExtendedRegister(&g_opl3[G_OPL3_INDEX], g_opl3[G_OPL3_INDEX].s.addrh, dat);
-	(void)port;
-}
-
-static REG8 IOINPCALL ym_i1488(UINT port) //FM Music Status Port
-{
-	TRACEOUT(("%x read",port));
-//	if (opl_data == 0x80) return 0xe0;
-	if (opl_data == 0x21) return 0xc0;
-	return 0;
-}
-
-static REG8 IOINPCALL ym_i1489(UINT port) //  ???
-{
-	TRACEOUT(("%x read",port));
-	return opl3_readRegister(&g_opl3[G_OPL3_INDEX], g_opl3[G_OPL3_INDEX].s.addrl);
-}
-static REG8 IOINPCALL ym_i148a(UINT port) //Advanced FM Music Status Port
-{
-	TRACEOUT(("%x read",port));
-	return opl3_readStatus(&g_opl3[G_OPL3_INDEX]);
-}
-
-static REG8 IOINPCALL ym_i148b(UINT port) //  ???
-{
-	TRACEOUT(("%x read",port));
-	return opl3_readExtendedRegister(&g_opl3[G_OPL3_INDEX], g_opl3[G_OPL3_INDEX].s.addrh);
-}
+//static void IOOUTCALL ym_o1488(UINT port, REG8 dat) //FM Music Register Address Port
+//{
+//	g_opl3[G_OPL3_INDEX].s.addrl = dat;
+//	(void)port;
+//}
+//REG8 opl_data;
+//static void IOOUTCALL ym_o1489(UINT port, REG8 dat) //FM Music Data Port
+//{
+//	board118_opl3_s98put(0, g_opl3[G_OPL3_INDEX].s.addrl, dat);
+//	opl3_writeRegister(&g_opl3[G_OPL3_INDEX], g_opl3[G_OPL3_INDEX].s.addrl, dat);
+//	opl_data = dat;
+//	(void)port;
+//}
+//
+//
+//static void IOOUTCALL ym_o148a(UINT port, REG8 dat) // Advanced FM Music Register Address	 Port
+//{
+//	g_opl3[G_OPL3_INDEX].s.addrh = dat;
+//	(void)port;
+//}
+//static void IOOUTCALL ym_o148b(UINT port, REG8 dat) //Advanced FM Music Data Port
+//{
+//	board118_opl3_s98put(1, g_opl3[G_OPL3_INDEX].s.addrh, dat);
+//	opl3_writeExtendedRegister(&g_opl3[G_OPL3_INDEX], g_opl3[G_OPL3_INDEX].s.addrh, dat);
+//	(void)port;
+//}
+//
+//static REG8 IOINPCALL ym_i1488(UINT port) //FM Music Status Port
+//{
+//	TRACEOUT(("%x read",port));
+////	if (opl_data == 0x80) return 0xe0;
+//	if (opl_data == 0x21) return 0xc0;
+//	return 0;
+//}
+//
+//static REG8 IOINPCALL ym_i1489(UINT port) //  ???
+//{
+//	TRACEOUT(("%x read",port));
+//	return opl3_readRegister(&g_opl3[G_OPL3_INDEX], g_opl3[G_OPL3_INDEX].s.addrl);
+//}
+//static REG8 IOINPCALL ym_i148a(UINT port) //Advanced FM Music Status Port
+//{
+//	TRACEOUT(("%x read",port));
+//	return opl3_readStatus(&g_opl3[G_OPL3_INDEX]);
+//}
+//
+//static REG8 IOINPCALL ym_i148b(UINT port) //  ???
+//{
+//	TRACEOUT(("%x read",port));
+//	return opl3_readExtendedRegister(&g_opl3[G_OPL3_INDEX], g_opl3[G_OPL3_INDEX].s.addrh);
+//}
 
 /*********** PC-9801-118 config I/O ? ***********/
 
@@ -636,7 +636,7 @@ static INT16 oplfm_s2rs[OPL3_SAMPLE_BUFFER] = { 0 };
 static void SOUNDCALL opl3gen_getpcm2(void* opl3, SINT32 *pcm, UINT count) {
 	UINT i;
 	INT16 *buf[4];
-	INT16 s1l,s1r,s2l,s2r;
+//	INT16 s1l,s1r,s2l,s2r;
 	SINT32 oplfm_volume;
 	SINT32 *outbuf = pcm;
 	SINT32 volL, volR;
@@ -681,9 +681,9 @@ static void SOUNDCALL opl3gen_getpcm2(void* opl3, SINT32 *pcm, UINT count) {
 	}
 }
 static void SOUNDCALL opl3gen_getpcm2_dummy(void* opl3, SINT32* pcm, UINT count) {
-	UINT i;
+//	UINT i;
 	INT16* buf[4];
-	INT16 s1l, s1r, s2l, s2r;
+//	INT16 s1l, s1r, s2l, s2r;
 	buf[0] = oplfm_s1ls;
 	buf[1] = oplfm_s1rs;
 	buf[2] = oplfm_s2ls;

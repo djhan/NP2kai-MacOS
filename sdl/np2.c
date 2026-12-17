@@ -58,13 +58,13 @@
 #endif
 #include	<np2_tickcount.h>
 
-static const char appname[] =
-#if defined(CPUCORE_IA32)
-    "sdlnp21kai"
-#else
-    "sdlnp2kai"
-#endif
-;
+//static const char appname[] =
+//#if defined(CPUCORE_IA32)
+//    "sdlnp21kai"
+//#else
+//    "sdlnp2kai"
+//#endif
+//;
 
 NP2OSCFG np2oscfg = {
 	0,			/* NOWAIT */
@@ -147,11 +147,11 @@ NP2OSCFG np2oscfg = {
 static	UINT		framecnt;
 static	UINT		waitcnt;
 static	UINT		framemax = 1;
-static  UINT		lateframecount; // フレーム遅れ数
+//static  UINT		lateframecount; // フレーム遅れ数
 #if defined(EMSCRIPTEN) && !defined(__LIBRETRO__) && defined(USE_EMULARITY_NP2DIR)
 static	char		datadir[256] = EMSCRIPTEN_DIR;
 #else
-static	char		datadir[3] = "/";
+//static	char		datadir[3] = "/";
 #endif
 
 BOOL s98logging = FALSE;
@@ -415,7 +415,7 @@ void np2_main_getfullpath(char* fullpath, const char* file, const char* base_dir
   int len;
 
   milstr_ncpy(fullpath, file, MAX_PATH);
-  len = OEMSTRLEN(fullpath);
+  len = (int)OEMSTRLEN(fullpath);
   if(len > 1) {
     if(!is_absolute(fullpath)) {
       milstr_ncpy(fullpath, base_dir, MAX_PATH);
@@ -521,7 +521,7 @@ char np2_main_read_m3u(const char *file)
         milstr_ncpy(name, base_dir, MAX_PATH);
         milstr_ncat(name, line, MAX_PATH);
       }
-      if(np2_isfdimage(name, OEMSTRLEN(name))) {
+      if(np2_isfdimage(name, (int)OEMSTRLEN(name))) {
         milstr_ncpy(np2_main_disk_images_paths[np2_main_disk_images_count], name, MAX_PATH);
         np2_main_disk_images_count++;
       }
@@ -547,7 +547,7 @@ int np2_main(int argc, char *argv[]) {
 	int		pos;
 	char	*p;
 	int		id;
-	int		i, j, imagetype, drvfdd, setmedia, drvhddSCSI, HDCount, CDCount, CDDrv[4], CDArgv[4];
+	int		i, j, imagetype, drvfdd, setmedia, drvhddSCSI, HDCount, CDCount/*, CDDrv[4], CDArgv[4]*/;
 	OEMCHAR	*ext;
 	OEMCHAR	base_dir[MAX_PATH];
 	OEMCHAR	fullpath[MAX_PATH];
@@ -671,7 +671,7 @@ int np2_main(int argc, char *argv[]) {
 		}
 #endif
 
-		if(np2_isfdimage(fullpath, OEMSTRLEN(fullpath))) {
+		if(np2_isfdimage(fullpath, (int)OEMSTRLEN(fullpath))) {
 			imagetype = IMAGETYPE_FDD;
 			milstr_ncpy(np2_main_disk_images_paths[np2_main_disk_images_count], fullpath, MAX_PATH);
 			np2_main_disk_images_count++;

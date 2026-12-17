@@ -87,11 +87,11 @@ void oplgen_initialize(UINT rate)
 	double	pom;
 	double	freq;
 
-	if (rate > (OPL_CLOCK / 144.0))
+	if (rate > ((double)OPL_CLOCK / 144.0))
 	{
 		ratebit = 0;
 	}
-	else if (rate > (OPL_CLOCK / 288.0))
+	else if (rate > ((double)OPL_CLOCK / 288.0))
 	{
 		ratebit = 1;
 	}

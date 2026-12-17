@@ -72,7 +72,7 @@ sw_float32_t f64_to_f32( sw_float64_t a )
     }
     /*------------------------------------------------------------------------
     *------------------------------------------------------------------------*/
-    frac32 = softfloat_shortShiftRightJam64( frac, 22 );
+    frac32 = (uint_fast32_t)softfloat_shortShiftRightJam64( frac, 22 );
     if ( ! (exp | frac32) ) {
         uiZ = packToF32UI( sign, 0, 0 );
         goto uiZ;

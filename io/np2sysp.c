@@ -118,8 +118,8 @@ typedef struct {
   long arg2;
 } SYSPCMD;
 
-static const OEMCHAR str_80286[] = OEMTEXT("80286");
-static const OEMCHAR str_v30[] = OEMTEXT("V30");
+//static const OEMCHAR str_80286[] = OEMTEXT("80286");
+//static const OEMCHAR str_v30[] = OEMTEXT("V30");
 #if defined(CPUCORE_IA32)
 static const OEMCHAR str_pentium[] = OEMTEXT("PENTIUM");
 #endif /* 0 */
@@ -219,15 +219,15 @@ static void np2sysp_hwreset(const void *arg1, long arg2) {
   (void)arg2;
 }
 
-static void np2sysp_changeclock(const void *arg1, long arg2) {
-
-  OEMCHAR str[16];
-
-  OEMSPRINTF(str, str_mhz, (pccore.realclock + 500000) / 1000000);
-  setoutstr(str);
-  (void)arg1;
-  (void)arg2;
-}
+//static void np2sysp_changeclock(const void *arg1, long arg2) {
+//
+//  OEMCHAR str[16];
+//
+//  OEMSPRINTF(str, str_mhz, (pccore.realclock + 500000) / 1000000);
+//  setoutstr(str);
+//  (void)arg1;
+//  (void)arg2;
+//}
 
 // np21/w extensions
 static void np2sysp_cngclkmul(const void *arg1, long arg2) {

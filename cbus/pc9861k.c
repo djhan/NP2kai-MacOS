@@ -18,7 +18,7 @@ const UINT32 pc9861k_speed[11] = {75, 150, 300, 600, 1200, 2400, 4800,
 											9600, 19200, 38400, 76800};
 
 static const UINT8 ch1_irq[4] = {IRQ_INT0, IRQ_INT1, IRQ_INT2, IRQ_INT3};
-static const UINT8 ch2_irq[4] = {IRQ_INT0, IRQ_INT41, IRQ_INT5, IRQ_INT6};
+//static const UINT8 ch2_irq[4] = {IRQ_INT0, IRQ_INT41, IRQ_INT5, IRQ_INT6};
 static const _PC9861CH pc9861def =
 					{0x05, 0xff, 7, 1,
 						0, 0, 2400, NEVENT_MAXCLOCK, 0, 0, 0};

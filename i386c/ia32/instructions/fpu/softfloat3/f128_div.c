@@ -126,7 +126,7 @@ sw_float128_t f128_div( sw_float128_t a, sw_float128_t b )
         --expZ;
         rem = softfloat_add128( sigA.v64, sigA.v0, sigA.v64, sigA.v0 );
     }
-    recip32 = softfloat_approxRecip32_1( sigB.v64>>17 );
+    recip32 = softfloat_approxRecip32_1((uint32_t) sigB.v64>>17 );
     ix = 3;
     for (;;) {
         q64 = (uint_fast64_t) (uint32_t) (rem.v64>>19) * recip32;

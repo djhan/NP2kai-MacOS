@@ -64,7 +64,7 @@ char	g_Name[100] = "NP2 Window Accelerator";
 static HINSTANCE ga_hInstance = NULL;
 static HANDLE	ga_hThread = NULL;
 #endif
-static int		ga_exitThread = 0;
+//static int		ga_exitThread = 0;
 #if defined(NP2_WIN)
 static int		ga_threadmode = 1;
 #else
@@ -96,26 +96,26 @@ void np2wab_setDirtyRect(RECT r)
 	np2wab_dirtyrect = r;
 }
 
-static BOOL wab_tryenter_criticalsection(void){
-#if defined(NP2_WIN)
-	if(!wab_cs_initialized) return TRUE;
-	return TryEnterCriticalSection(&wab_cs);
-#else
-	return TRUE;
-#endif
-}
-static void wab_enter_criticalsection(void){
-#if defined(NP2_WIN)
-	if(!wab_cs_initialized) return;
-	EnterCriticalSection(&wab_cs);
-#endif
-}
-static void wab_leave_criticalsection(void){
-#if defined(NP2_WIN)
-	if(!wab_cs_initialized) return;
-	LeaveCriticalSection(&wab_cs);
-#endif
-}
+//static BOOL wab_tryenter_criticalsection(void){
+//#if defined(NP2_WIN)
+//	if(!wab_cs_initialized) return TRUE;
+//	return TryEnterCriticalSection(&wab_cs);
+//#else
+//	return TRUE;
+//#endif
+//}
+//static void wab_enter_criticalsection(void){
+//#if defined(NP2_WIN)
+//	if(!wab_cs_initialized) return;
+//	EnterCriticalSection(&wab_cs);
+//#endif
+//}
+//static void wab_leave_criticalsection(void){
+//#if defined(NP2_WIN)
+//	if(!wab_cs_initialized) return;
+//	LeaveCriticalSection(&wab_cs);
+//#endif
+//}
 static void wab_init_criticalsection(void){
 #if defined(NP2_WIN)
 	if(!wab_cs_initialized){
@@ -513,7 +513,7 @@ void np2wab_drawWABWindow(void)
 			if(np2wab.wndWidth * srcheight > srcwidth * np2wab.wndHeight){
 				// 横長
 				int dstw = srcwidth * np2wab.wndHeight / srcheight;
-				int dsth = np2wab.wndHeight;
+//				int dsth = np2wab.wndHeight;
 				int mgnw = (np2wab.wndWidth - dstw);
 				int shx = 0;
 				if(mgnw&0x1) shx = 1;
@@ -525,7 +525,7 @@ void np2wab_drawWABWindow(void)
 #endif
 			}else if(np2wab.wndWidth * srcheight < srcwidth * np2wab.wndHeight){
 				// 縦長
-				int dstw = np2wab.wndWidth;
+//				int dstw = np2wab.wndWidth;
 				int dsth = srcheight * np2wab.wndWidth / srcwidth;
 				int mgnh = (np2wab.wndHeight - dsth);
 				int shy = 0;

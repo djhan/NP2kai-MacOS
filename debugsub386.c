@@ -134,7 +134,7 @@ const OEMCHAR	*p;
 		return;
 	}
 	p = debugsub_regs();
-	file_write(fh, p, OEMSTRLEN(p) * sizeof(OEMCHAR));
+	file_write(fh, p, (UINT)OEMSTRLEN(p) * sizeof(OEMCHAR));
 	OEMSPRINTF(work,
 			OEMTEXT("FS=%.4x  GS=%.4x  EFLAGS=%.8x  PREV_EIP=%.8x") OEMTEXT(CRLITERAL)
 			OEMTEXT("CR0=%.8x  CR2=%.8x  CR3=%.8x") OEMTEXT(CRLITERAL)
@@ -142,7 +142,7 @@ const OEMCHAR	*p;
 			CPU_FS, CPU_GS, CPU_EFLAG, CPU_PREV_EIP,
 			CPU_CR0, CPU_CR2, CPU_CR3,
 			CPU_GDTR_BASE, CPU_GDTR_LIMIT, CPU_IDTR_BASE, CPU_IDTR_LIMIT);
-	file_write(fh, work, OEMSTRLEN(work) * sizeof(OEMCHAR));
+	file_write(fh, work, (UINT)OEMSTRLEN(work) * sizeof(OEMCHAR));
 	file_close(fh);
 }
 
@@ -184,17 +184,17 @@ const OEMCHAR	*p;
 	fh = file_create_c(work);
 	if (fh != FILEH_INVALID) {
 		p = debugsub_regs();
-		file_write(fh, p, OEMSTRLEN(p) * sizeof(OEMCHAR));
+		file_write(fh, p, (UINT)OEMSTRLEN(p) * sizeof(OEMCHAR));
 		OEMSPRINTF(work, str_picstat,
 								pic.pi[0].imr, pic.pi[0].irr, pic.pi[0].isr,
 								pic.pi[1].imr, pic.pi[1].irr, pic.pi[1].isr,
 								mouseif.upd8255.portc, sysport.c);
-		file_write(fh, work, OEMSTRLEN(work) * sizeof(OEMCHAR));
+		file_write(fh, work, (UINT)OEMSTRLEN(work) * sizeof(OEMCHAR));
 
 		OEMSPRINTF(work, OEMTEXT("CS = %.8x:%.8x") OEMTEXT(CRLITERAL),
 						CPU_STAT_SREGBASE(CPU_CS_INDEX),
 						CPU_STAT_SREGLIMIT(CPU_CS_INDEX));
-		file_write(fh, work, OEMSTRLEN(work) * sizeof(OEMCHAR));
+		file_write(fh, work, (UINT)OEMSTRLEN(work) * sizeof(OEMCHAR));
 
 		file_close(fh);
 	}

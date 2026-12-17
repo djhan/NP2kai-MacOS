@@ -101,7 +101,7 @@ sw_float128_t f128_sqrt( sw_float128_t a )
     expZ = ((expA - 0x3FFF)>>1) + 0x3FFE;
     expA &= 1;
     sigA.v64 |= UINT64_C( 0x0001000000000000 );
-    sig32A = sigA.v64>>17;
+    sig32A = (uint32_t)sigA.v64>>17;
     recipSqrt32 = softfloat_approxRecipSqrt32_1( expA, sig32A );
     sig32Z = ((uint_fast64_t) sig32A * recipSqrt32)>>32;
     if ( expA ) {

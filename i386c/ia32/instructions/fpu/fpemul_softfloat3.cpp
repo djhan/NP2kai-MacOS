@@ -84,7 +84,7 @@
 
 #if 1
 #undef	TRACEOUT
-#define	TRACEOUT(s)	(void)(s)
+#define	TRACEOUT(s)	((void)0)	/* 인자는 "(fmt, args)" 형태라 (void)(s) 는 콤마 연산자 경고 발생 */
 #endif	/* 0 */
 
 #define FPU_WORKCLOCK	6
@@ -146,9 +146,9 @@ static INLINE sw_extFloat80_t c_double_to_floatx80(double value) {
 	sw_float64_t f = *(sw_float64_t*)(&value);
 	return f64_to_extF80(f);
 }
-static INLINE sw_extFloat80_t int16_to_floatx80(SINT16 value) {
-	return i32_to_extF80((SINT32)value);
-}
+//static INLINE sw_extFloat80_t int16_to_floatx80(SINT16 value) {
+//	return i32_to_extF80((SINT32)value);
+//}
 static INLINE sw_extFloat80_t int32_to_floatx80(SINT32 value) {
 	return i32_to_extF80(value);
 }
@@ -173,21 +173,21 @@ static INLINE SINT32 floatx80_to_int32_np2(sw_extFloat80_t value) {
 static INLINE SINT64 floatx80_to_int64_np2(const sw_extFloat80_t value) {
 	return extF80_to_i64(value, softfloat_roundingMode, true);
 }
-static INLINE SINT16 floatx80_to_int16(sw_extFloat80_t value) {
-	return extF80_to_i16(value, softfloat_roundingMode, true);
-}
-static INLINE SINT32 floatx80_to_int32(sw_extFloat80_t value) {
-	return extF80_to_i32(value, softfloat_roundingMode, true);
-}
+//static INLINE SINT16 floatx80_to_int16(sw_extFloat80_t value) {
+//	return extF80_to_i16(value, softfloat_roundingMode, true);
+//}
+//static INLINE SINT32 floatx80_to_int32(sw_extFloat80_t value) {
+//	return extF80_to_i32(value, softfloat_roundingMode, true);
+//}
 static INLINE SINT64 floatx80_to_int64(const sw_extFloat80_t value) {
 	return extF80_to_i64(value, softfloat_roundingMode, true);
 }
-static INLINE SINT16 floatx80_to_int16_round_to_zero(sw_extFloat80_t value) {
-	return extF80_to_i16(value, softfloat_round_minMag, true);
-}
-static INLINE SINT32 floatx80_to_int32_round_to_zero(sw_extFloat80_t value) {
-	return extF80_to_i32(value, softfloat_round_minMag, true);
-}
+//static INLINE SINT16 floatx80_to_int16_round_to_zero(sw_extFloat80_t value) {
+//	return extF80_to_i16(value, softfloat_round_minMag, true);
+//}
+//static INLINE SINT32 floatx80_to_int32_round_to_zero(sw_extFloat80_t value) {
+//	return extF80_to_i32(value, softfloat_round_minMag, true);
+//}
 static INLINE SINT64 floatx80_to_int64_round_to_zero(const sw_extFloat80_t value) {
 	return extF80_to_i64(value, softfloat_round_minMag, true);
 }

@@ -61,23 +61,23 @@ static void RGBtoHSV_d(uint16_t* pu16H, uint8_t* pu8S, uint8_t* pu8V, const uint
 	*pu16H = (uint16_t)i16H;
 }
 
-static uint32_t RGBtoHSV(const uint32_t u32RGB) {
-	uint8_t u8R = GETR(u32RGB);
-	uint8_t u8G = GETG(u32RGB);
-	uint8_t u8B = GETB(u32RGB);
-	int16_t u16H;
-	uint8_t u8S;
-	uint8_t u8V;
-
-	RGBtoHSV_d(&u16H, &u8S, &u8V, u8R, u8G, u8B);
-
-	return SETHSV(u16H, u8S, u8V);
-}
+//static uint32_t RGBtoHSV(const uint32_t u32RGB) {
+//	uint8_t u8R = GETR(u32RGB);
+//	uint8_t u8G = GETG(u32RGB);
+//	uint8_t u8B = GETB(u32RGB);
+//	int16_t u16H;
+//	uint8_t u8S;
+//	uint8_t u8V;
+//
+//	RGBtoHSV_d(&u16H, &u8S, &u8V, u8R, u8G, u8B);
+//
+//	return SETHSV(u16H, u8S, u8V);
+//}
 
 static void HSVtoRGB_d(uint8_t* pu8R, uint8_t* pu8G, uint8_t* pu8B, const uint16_t u16H, const uint8_t u8S, const uint8_t u8V) {
 	uint16_t u16UseH = u16H;
 	uint8_t u8Min = u8V - (u8S * u8V) / 255;
-	uint8_t u8R, u8G, u8B;
+//	uint8_t u8R, u8G, u8B;
 
 	/* normalize hue without an expensive modulo for the common case */
 	if(u16UseH >= 360) {
@@ -129,62 +129,62 @@ static uint32_t HSVtoRGB(const uint32_t u32HSV) {
 	return SETRGB(u8R, u8G, u8B);
 }
 
-static void RGBtoXYZ_d(uint8_t* pu8X, uint8_t* pu8Y, uint8_t* pu8Z, const uint8_t u8R, const uint8_t u8G, const uint8_t u8B) {
-//	if(!pu8X || !pu8Y || !pu8Z) {
-//		return;
-//	}
+//static void RGBtoXYZ_d(uint8_t* pu8X, uint8_t* pu8Y, uint8_t* pu8Z, const uint8_t u8R, const uint8_t u8G, const uint8_t u8B) {
+////	if(!pu8X || !pu8Y || !pu8Z) {
+////		return;
+////	}
+//
+//	//  0.4887180  0.3106803  0.2006017
+//	//  0.1762044  0.8129847  0.0108109
+//	//  0.0000000  0.0102048  0.9897952
+//	*pu8X = (488718 * u8R + 310680 * u8G + 200601 * u8B) / 1000000;
+//	*pu8Y = (176204 * u8R + 812984 * u8G +  10810 * u8B) / 1000000;
+//	*pu8Z = (     0 * u8R +  10204 * u8G + 989795 * u8B) / 1000000;
+//}
 
-	//  0.4887180  0.3106803  0.2006017
-	//  0.1762044  0.8129847  0.0108109
-	//  0.0000000  0.0102048  0.9897952
-	*pu8X = (488718 * u8R + 310680 * u8G + 200601 * u8B) / 1000000;
-	*pu8Y = (176204 * u8R + 812984 * u8G +  10810 * u8B) / 1000000;
-	*pu8Z = (     0 * u8R +  10204 * u8G + 989795 * u8B) / 1000000;
-}
+//static uint32_t RGBtoXYZ(const uint32_t u32RGB) {
+//	uint8_t u8R = GETR(u32RGB);
+//	uint8_t u8G = GETG(u32RGB);
+//	uint8_t u8B = GETB(u32RGB);
+//	int16_t u8X;
+//	uint8_t u8Y;
+//	uint8_t u8Z;
+//
+//	RGBtoHSV_d(&u8X, &u8Y, &u8Z, u8R, u8G, u8B);
+//
+//	return SETXYZ(u8X, u8Y, u8Z);
+//}
 
-static uint32_t RGBtoXYZ(const uint32_t u32RGB) {
-	uint8_t u8R = GETR(u32RGB);
-	uint8_t u8G = GETG(u32RGB);
-	uint8_t u8B = GETB(u32RGB);
-	int16_t u8X;
-	uint8_t u8Y;
-	uint8_t u8Z;
+//static uint32_t XYZtoRGB_d(uint8_t* pu8R, uint8_t* pu8G, uint8_t* pu8B, const uint8_t u8X, const uint8_t u8Y, const uint8_t u8Z) {
+////	if(!pu8R || !pu8G || !pu8B) {
+////		return;
+////	}
+//
+//	//  2.3706743 -0.9000405 -0.4706338
+//	// -0.5138850  1.4253036  0.0885814
+//	//  0.0052982 -0.0146949  1.0093968
+//	*pu8R = (2370674 * u8X -  900040 * u8Y -  470633 * u8Z) / 1000000;
+//	*pu8G = (1425303 * u8Y -  513885 * u8X +   88581 * u8Z) / 1000000;
+//	*pu8B = (   5298 * u8X -   14684 * u8Y + 1009396 * u8Z) / 1000000;
+//
+//	// 本来は変換結果の XYZ パック値を返すべきだが、呼び出し側
+//	// XYZtoRGB は戻り値を使わない。-Wreturn-type 警告を解消するため
+//	// 0 を返す(参考: AZO234/NP2kai wx_alpha 上位にも同じ欠落がある)
+//	return 0;
+//}
 
-	RGBtoHSV_d(&u8X, &u8Y, &u8Z, u8R, u8G, u8B);
-
-	return SETXYZ(u8X, u8Y, u8Z);
-}
-
-static uint32_t XYZtoRGB_d(uint8_t* pu8R, uint8_t* pu8G, uint8_t* pu8B, const uint8_t u8X, const uint8_t u8Y, const uint8_t u8Z) {
-//	if(!pu8R || !pu8G || !pu8B) {
-//		return;
-//	}
-
-	//  2.3706743 -0.9000405 -0.4706338
-	// -0.5138850  1.4253036  0.0885814
-	//  0.0052982 -0.0146949  1.0093968
-	*pu8R = (2370674 * u8X -  900040 * u8Y -  470633 * u8Z) / 1000000;
-	*pu8G = (1425303 * u8Y -  513885 * u8X +   88581 * u8Z) / 1000000;
-	*pu8B = (   5298 * u8X -   14684 * u8Y + 1009396 * u8Z) / 1000000;
-
-	// 本来は変換結果の XYZ パック値を返すべきだが、呼び出し側
-	// XYZtoRGB は戻り値を使わない。-Wreturn-type 警告を解消するため
-	// 0 を返す(参考: AZO234/NP2kai wx_alpha 上位にも同じ欠落がある)
-	return 0;
-}
-
-static uint32_t XYZtoRGB(const uint32_t u32XYZ) {
-	uint8_t u8X = GETX(u32XYZ);
-	uint8_t u8Y = GETY(u32XYZ);
-	uint8_t u8Z = GETZ(u32XYZ);
-	uint8_t u8R;
-	uint8_t u8G;
-	uint8_t u8B;
-
-	XYZtoRGB_d(&u8R, &u8G, &u8B, u8X, u8Y, u8Z);
-
-	return SETRGB(u8R, u8G, u8B);
-}
+//static uint32_t XYZtoRGB(const uint32_t u32XYZ) {
+//	uint8_t u8X = GETX(u32XYZ);
+//	uint8_t u8Y = GETY(u32XYZ);
+//	uint8_t u8Z = GETZ(u32XYZ);
+//	uint8_t u8R;
+//	uint8_t u8G;
+//	uint8_t u8B;
+//
+//	XYZtoRGB_d(&u8R, &u8G, &u8B, u8X, u8Y, u8Z);
+//
+//	return SETRGB(u8R, u8G, u8B);
+//}
 
 enum {
 	VF_COLOR_TRANSPARENT = 1 << 25,
@@ -1226,7 +1226,7 @@ void VideoFilter_HSVSmooth(h_VideoFilterMng hMng, const uint8_t u8Radius, const 
 	uint8_t u8UseHDiff = u8HDiff;
 	uint8_t u8UseSDiff = u8SDiff;
 	uint8_t u8UseVDiff = u8VDiff;
-	uint16_t u16CH;
+//	uint16_t u16CH;
 	int16_t i16DH, i16DS, i16DV;
 	int32_t i32AllH;
 	uint32_t u32AllS, u32AllV;

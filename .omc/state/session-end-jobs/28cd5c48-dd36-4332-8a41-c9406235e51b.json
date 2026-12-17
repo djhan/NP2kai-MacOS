@@ -1,0 +1,290 @@
+{
+  "version": 1,
+  "jobId": "f2feab2f-f956-43c1-b566-fe4f7a6ee41c",
+  "sessionId": "28cd5c48-dd36-4332-8a41-c9406235e51b",
+  "scopeKey": "95e80e79ac59df1bd7e6d155191941125647881b0633cd8aec246bb33d085957",
+  "revision": 11,
+  "createdAt": "2026-12-17T04:01:16.327Z",
+  "updatedAt": "2026-12-17T04:03:33.138Z",
+  "producerGraceExpiresAt": "2026-12-17T04:01:46.327Z",
+  "bestEffortDeadlineAt": "2026-12-17T04:02:39.327Z",
+  "producers": {
+    "core": {
+      "state": "no-op",
+      "intentKey": "6019912b701b33cb4e546fa1ab5e01b3f45bec139988ace563553b2daeb9c8c9",
+      "payloadDigest": "6019912b701b33cb4e546fa1ab5e01b3f45bec139988ace563553b2daeb9c8c9",
+      "sealedAt": "2026-12-17T04:03:33.138Z",
+      "sealedBy": "recovery"
+    },
+    "wiki": {
+      "state": "no-op",
+      "sealedAt": "2026-12-17T04:01:16.338Z",
+      "sealedBy": "wiki-producer"
+    }
+  },
+  "actions": {
+    "foreground-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "39d51ab2d75b2ecf3d02c34dbbe44b46b1fe064fc1b994214a5bba4138039a0f",
+      "payload": {
+        "transcriptPath": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+        "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+        "reason": "other",
+        "input": {
+          "session_id": "28cd5c48-dd36-4332-8a41-c9406235e51b",
+          "transcript_path": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+          "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+          "prompt_id": "2788900b-2638-442a-b7e9-0372bf907b32",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-deadline-expired"
+    },
+    "wiki-capture": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "completed",
+      "attempts": 0,
+      "idempotencyKey": "e457985d231961d838d25fd9979f4af2455da3d60c8aadf7f4b687a2acc6f490",
+      "payload": {
+        "transcriptPath": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+        "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+        "reason": "other",
+        "input": {
+          "session_id": "28cd5c48-dd36-4332-8a41-c9406235e51b",
+          "transcript_path": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+          "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+          "prompt_id": "2788900b-2638-442a-b7e9-0372bf907b32",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {}
+      },
+      "budgetMs": 9000,
+      "completedAt": "2026-12-17T04:01:16.338Z"
+    },
+    "team-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "aee5dbc62768e03ae31ee783909490b07d4f76f48c6d97c84e0400b415c88b3f",
+      "payload": {
+        "transcriptPath": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+        "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+        "reason": "other",
+        "input": {
+          "session_id": "28cd5c48-dd36-4332-8a41-c9406235e51b",
+          "transcript_path": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+          "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+          "prompt_id": "2788900b-2638-442a-b7e9-0372bf907b32",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
+    },
+    "python-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "d4811f8b2f1b1a07e77ff3f5edc3801a52ba282a2b0df0a8091a511ced5dfe8a",
+      "payload": {
+        "transcriptPath": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+        "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+        "reason": "other",
+        "input": {
+          "session_id": "28cd5c48-dd36-4332-8a41-c9406235e51b",
+          "transcript_path": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+          "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+          "prompt_id": "2788900b-2638-442a-b7e9-0372bf907b32",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
+    },
+    "reply-cleanup": {
+      "class": "required",
+      "phase": "deferred-required",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "b171bb86d58758aae30e0415192482c56e130ed4a5f2c6a7bee8800eeb052f00",
+      "payload": {
+        "transcriptPath": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+        "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+        "reason": "other",
+        "input": {
+          "session_id": "28cd5c48-dd36-4332-8a41-c9406235e51b",
+          "transcript_path": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+          "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+          "prompt_id": "2788900b-2638-442a-b7e9-0372bf907b32",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 9000,
+      "lastOutcomeCode": "required-core-producer-unavailable"
+    },
+    "callback": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "75ca2650a10513c076b89446eb04ac8419008c4ffdbde8c2463ccee130fdda85",
+      "payload": {
+        "transcriptPath": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+        "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+        "reason": "other",
+        "input": {
+          "session_id": "28cd5c48-dd36-4332-8a41-c9406235e51b",
+          "transcript_path": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+          "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+          "prompt_id": "2788900b-2638-442a-b7e9-0372bf907b32",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    },
+    "notification": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "38d497b4a0413362c9e7706036122f76a2c3edd3db4b33b90a032a65844be7df",
+      "payload": {
+        "transcriptPath": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+        "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+        "reason": "other",
+        "input": {
+          "session_id": "28cd5c48-dd36-4332-8a41-c9406235e51b",
+          "transcript_path": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+          "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+          "prompt_id": "2788900b-2638-442a-b7e9-0372bf907b32",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    },
+    "openclaw": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "d2d776a32acb574b5eb3af0eb9a980ad4b5dbdd34f24c7d2eb94ce75abd42928",
+      "payload": {
+        "transcriptPath": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+        "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+        "reason": "other",
+        "input": {
+          "session_id": "28cd5c48-dd36-4332-8a41-c9406235e51b",
+          "transcript_path": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+          "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+          "prompt_id": "2788900b-2638-442a-b7e9-0372bf907b32",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    },
+    "spawn-next": {
+      "class": "best-effort",
+      "phase": "deferred-best-effort",
+      "status": "expired",
+      "attempts": 0,
+      "idempotencyKey": "8cb557cf686df79816c500a21199bdfdb9d5fa54f71fee78d9fc177af7ec2792",
+      "payload": {
+        "transcriptPath": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+        "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+        "reason": "other",
+        "input": {
+          "session_id": "28cd5c48-dd36-4332-8a41-c9406235e51b",
+          "transcript_path": "/Users/djhan/Library/Developer/Xcode/CodingAssistant/ClaudeAgentConfig/projects/-Users-djhan-repos-NP2kai-MacOS/28cd5c48-dd36-4332-8a41-c9406235e51b.jsonl",
+          "cwd": "/Users/djhan/repos/NP2kai-MacOS",
+          "prompt_id": "2788900b-2638-442a-b7e9-0372bf907b32",
+          "hook_event_name": "SessionEnd",
+          "reason": "other"
+        },
+        "initialTeamNames": [],
+        "openClawRouting": {},
+        "terminalization": {
+          "reason": "foreground-cleanup-exhausted",
+          "attempts": 0,
+          "outcomeCode": "required-deadline-expired"
+        }
+      },
+      "budgetMs": 2000,
+      "lastOutcomeCode": "best-effort-core-producer-unavailable"
+    }
+  },
+  "owner": null,
+  "phase": "complete",
+  "recoverableFailure": {
+    "reason": "actions-settled",
+    "releasedAt": "2026-12-17T04:03:33.128Z",
+    "ownerNonce": "9e9bc7d5-29f3-4217-9688-be40f008133b"
+  },
+  "completion": {
+    "completedAt": "2026-12-17T04:03:33.138Z",
+    "terminalDigest": "fa1d6d6a405ad59703ebfa6fd5931e0ef575167d82570e761e6f1d7cdcec6ee2",
+    "terminalRevision": 11
+  }
+}

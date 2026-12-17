@@ -1052,22 +1052,22 @@ static UINT SelectSfnCacheVictim(void)
 	return nVictim;
 }
 
-static void *StartSfnNameChangeMonitor(const OEMCHAR *lpPath)
-{
-#if defined(DOSIO_HAS_DIRMONITOR)
-	FDIRMONH hChange;
-
-	hChange = file_dirmonitor_open(lpPath);
-	if (hChange == FDIRMONH_INVALID)
-	{
-		return NULL;
-	}
-	return (void *)hChange;
-#else
-	(void)lpPath;
-	return NULL;
-#endif
-}
+//static void *StartSfnNameChangeMonitor(const OEMCHAR *lpPath)
+//{
+//#if defined(DOSIO_HAS_DIRMONITOR)
+//	FDIRMONH hChange;
+//
+//	hChange = file_dirmonitor_open(lpPath);
+//	if (hChange == FDIRMONH_INVALID)
+//	{
+//		return NULL;
+//	}
+//	return (void *)hChange;
+//#else
+//	(void)lpPath;
+//	return NULL;
+//#endif
+//}
 
 static BOOL SfnCacheSlotNamespaceStable(UINT nSlot)
 {

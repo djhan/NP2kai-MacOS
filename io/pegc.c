@@ -156,7 +156,7 @@ static UINT8 pegc_pattern_pixel_raw(UINT pixel) {
 	if (pixel >= 32) {
 		return 0;
 	}
-	bit = 1UL << pixel;
+	bit = (UINT32)1UL << pixel;
 	color = 0;
 	for (plane = 0; plane < 8; plane++) {
 		if (pegc_pattern_plane(plane) & bit) {
@@ -178,7 +178,7 @@ static void pegc_set_pattern_pixel_raw(UINT pixel, UINT8 color) {
 	if (pixel >= 32) {
 		return;
 	}
-	bit = 1UL << pixel;
+	bit = (UINT32)1UL << pixel;
 	for (plane = 0; plane < 8; plane++) {
 		data = pegc_pattern_plane(plane);
 		if (color & (1 << plane)) {
@@ -263,7 +263,7 @@ void pegc_pattern_wr8(UINT pos, REG8 value) {
 		pegc_set_pattern_width(32);
 	}
 	data = pegc_pattern_plane(index);
-	mask = 0xffUL << (bytepos * 8);
+	mask = (UINT32)0xffUL << (bytepos * 8);
 	data = (data & ~mask) | ((UINT32)value << (bytepos * 8));
 	pegc_set_pattern_plane(index, data);
 }
@@ -367,7 +367,7 @@ static UINT32 pegc_pixel_address(UINT32 base, UINT width, UINT shift,
 }
 
 static UINT32 pegc_data_bit(UINT pixel) {
-	return 1UL << (((pixel >> 3) << 3) + (7 - (pixel & 7)));
+	return (UINT32)1UL << (((pixel >> 3) << 3) + (7 - (pixel & 7)));
 }
 
 static UINT8 pegc_rop(UINT8 ropcode, UINT8 src, UINT8 dst,

@@ -124,7 +124,7 @@ sw_float128_t f128_rem( sw_float128_t a, sw_float128_t b )
             }
         }
     } else {
-        recip32 = softfloat_approxRecip32_1( sigB.v64>>17 );
+        recip32 = softfloat_approxRecip32_1((uint32_t) sigB.v64>>17 );
         expDiff -= 30;
         for (;;) {
             q64 = (uint_fast64_t) (uint32_t) (rem.v64>>19) * recip32;

@@ -50,11 +50,11 @@ BRESULT openiso(SXSIDEV sxsi, const OEMCHAR *path) {
 
 	trk[0].pregap_sector	= 0;
 	trk[0].start_sector		= 0;
-	trk[0].end_sector		= totals;
+	trk[0].end_sector		= (UINT32)totals;
 
 	trk[0].img_pregap_sec	= 0;
 	trk[0].img_start_sec	= 0;
-	trk[0].img_end_sec		= totals;
+	trk[0].img_end_sec		= (UINT32)totals;
 
 	trk[0].pregap_offset	= 0;
 	trk[0].pregap_offset_ex = 0;
@@ -62,7 +62,7 @@ BRESULT openiso(SXSIDEV sxsi, const OEMCHAR *path) {
 	trk[0].end_offset		= totals * sector_size;
 
 	trk[0].pregap_sectors	= 0;
-	trk[0].track_sectors	= totals;
+	trk[0].track_sectors	= (UINT32)totals;
 	trks = 1;
 
 	sxsi->totals = totals;

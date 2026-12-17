@@ -69,28 +69,6 @@ SSE4_2_setTag(void)
 {
 }
 
-// mmx.c ̂ ̂Ɠ   
-static INLINE void
-MMX_setTag(void)
-{
-	int i;
-	
-	if(!FPU_STAT.mmxenable){
-		FPU_STAT.mmxenable = 1;
-		//FPU_CTRLWORD = 0x27F;
-		for (i = 0; i < FPU_REG_NUM; i++) {
-			FPU_STAT.tag[i] = TAG_Valid;
-#ifdef SUPPORT_FPU_DOSBOX2
-			FPU_STAT.int_regvalid[i] = 0;
-#endif
-			FPU_STAT.reg[i].ul.ext = 0xffff;
-		}
-	}
-	FPU_STAT_TOP = 0;
-	FPU_STATUSWORD &= ~0x3800;
-	FPU_STATUSWORD |= (FPU_STAT_TOP&7)<<11;
-}
-
 /*
  * SSE4.2 interface
  */
@@ -119,34 +97,34 @@ static INLINE void SSE_PART_GETDATA1DATA2_PD(double **data1, double **data2, dou
 	}
 }
 
-static INLINE void SSE_PART_GETDATA1DATA2_P_UINT32(UINT32 **data1, UINT32 **data2, UINT32 *data2buf){
-	SSE_PART_GETDATA1DATA2_PD((double**)data1, (double**)data2, (double*)data2buf);
-}
-static INLINE void SSE_PART_GETDATA1DATA2_PD_UINT64(UINT64 **data1, UINT64 **data2, UINT64 *data2buf){
-	SSE_PART_GETDATA1DATA2_PD((double**)data1, (double**)data2, (double*)data2buf);
-}
-
-static INLINE void MMX_PART_GETDATA1DATA2_PD(float **data1, float **data2, float *data2buf){
-	UINT32 op;
-	UINT idx, sub;
-	
-	SSE4_2_check_NM_EXCEPTION();
-	SSE4_2_setTag();
-	CPU_SSSE3WORKCLOCK;
-	GET_MODRM_PCBYTE((op));
-	idx = (op >> 3) & 7;
-	sub = (op & 7);
-	*data1 = (float*)(&(FPU_STAT.reg[idx]));
-	if ((op) >= 0xc0) {
-		*data2 = (float*)(&(FPU_STAT.reg[sub]));
-	} else {
-		UINT32 maddr;
-		maddr = calc_ea_dst((op));
-		*((UINT32*)(data2buf+ 0)) = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
-		*((UINT32*)(data2buf+ 1)) = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
-		*data2 = data2buf;
-	}
-}
+//static INLINE void SSE_PART_GETDATA1DATA2_P_UINT32(UINT32 **data1, UINT32 **data2, UINT32 *data2buf){
+//	SSE_PART_GETDATA1DATA2_PD((double**)data1, (double**)data2, (double*)data2buf);
+//}
+//static INLINE void SSE_PART_GETDATA1DATA2_PD_UINT64(UINT64 **data1, UINT64 **data2, UINT64 *data2buf){
+//	SSE_PART_GETDATA1DATA2_PD((double**)data1, (double**)data2, (double*)data2buf);
+//}
+//
+//static INLINE void MMX_PART_GETDATA1DATA2_PD(float **data1, float **data2, float *data2buf){
+//	UINT32 op;
+//	UINT idx, sub;
+//	
+//	SSE4_2_check_NM_EXCEPTION();
+//	SSE4_2_setTag();
+//	CPU_SSSE3WORKCLOCK;
+//	GET_MODRM_PCBYTE((op));
+//	idx = (op >> 3) & 7;
+//	sub = (op & 7);
+//	*data1 = (float*)(&(FPU_STAT.reg[idx]));
+//	if ((op) >= 0xc0) {
+//		*data2 = (float*)(&(FPU_STAT.reg[sub]));
+//	} else {
+//		UINT32 maddr;
+//		maddr = calc_ea_dst((op));
+//		*((UINT32*)(data2buf+ 0)) = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
+//		*((UINT32*)(data2buf+ 1)) = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
+//		*data2 = data2buf;
+//	}
+//}
 
 // Referenced code at box86/64 for string simd implementation, thanks ptitSeb!
 
@@ -398,7 +376,7 @@ void SSE4_2_CRC32_Gy_Eb(void)
 	UINT32 op;
 
 	UINT32* out;
-	UINT32 dst, madr, tmp, src;
+	UINT32 /*dst,*/ madr, tmp, src;
 
 	tmp = 0;
 
@@ -438,7 +416,7 @@ void SSE4_2_CRC32_Gy_Eb_16(void)
 	UINT32 op;
 
 	UINT32* out;
-	UINT32 dst, madr, tmp, src;
+	UINT32 /*dst,*/ madr, tmp, src;
 
 	tmp = 0;
 
@@ -481,7 +459,7 @@ void SSE4_2_CRC32_Gy_Ev(void)
 	UINT32 op;
 
 	UINT32* out;
-	UINT32 dst, madr, tmp, src;
+	UINT32 /*dst,*/ madr, tmp, src;
 
 	tmp = 0;
 
@@ -523,7 +501,7 @@ void SSE4_2_CRC32_Gy_Ev_16(void)
 	UINT32 op;
 
 	UINT32* out;
-	UINT32 dst, madr, tmp, src;
+	UINT32 /*dst,*/ madr, tmp, src;
 
 	tmp = 0;
 
@@ -569,7 +547,7 @@ void SSE4_2_POPCNT_16(void)
 	UINT32 op;
 
 	UINT16 *out;
-	UINT32 dst, madr,tmp,src;
+	UINT32 /*dst,*/ madr,tmp,src;
 
 	if (!(i386cpuid.cpu_feature_ecx & CPU_FEATURE_ECX_POPCNT)) {
 		EXCEPTION(UD_EXCEPTION, 0);
@@ -613,7 +591,7 @@ void SSE4_2_POPCNT_32(void)
 	UINT32 op;
 
 	UINT32 *out;
-	UINT32 dst, madr,tmp,src;
+	UINT32 /*dst,*/ madr,tmp,src;
 	
 	if(!(i386cpuid.cpu_feature_ecx & CPU_FEATURE_ECX_POPCNT)){
 		EXCEPTION(UD_EXCEPTION, 0);

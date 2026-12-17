@@ -66,28 +66,6 @@ SSE3_setTag(void)
 {
 }
 
-// mmx.cのものと同じ
-static INLINE void
-MMX_setTag(void)
-{
-	int i;
-	
-	if(!FPU_STAT.mmxenable){
-		FPU_STAT.mmxenable = 1;
-		//FPU_CTRLWORD = 0x27F;
-		for (i = 0; i < FPU_REG_NUM; i++) {
-			FPU_STAT.tag[i] = TAG_Valid;
-#ifdef SUPPORT_FPU_DOSBOX2
-			FPU_STAT.int_regvalid[i] = 0;
-#endif
-			FPU_STAT.reg[i].ul.ext = 0xffff;
-		}
-	}
-	FPU_STAT_TOP = 0;
-	FPU_STATUSWORD &= ~0x3800;
-	FPU_STATUSWORD |= (FPU_STAT_TOP&7)<<11;
-}
-
 /*
  * SSE3 interface
  */

@@ -16,11 +16,11 @@ static void pushBeepOffsetData(SINT32 data) {
 		beepOffset = beepOffsetSum / beepOffsetCounter;
 	}
 }
-static void resetBeepOffsetData() {
-	beepOffsetCounter = 0;
-	beepOffsetSum = 0;
-	beepOffset = 0;
-}
+//static void resetBeepOffsetData() {
+//	beepOffsetCounter = 0;
+//	beepOffsetSum = 0;
+//	beepOffset = 0;
+//}
 
 extern	BEEPCFG		beepcfg;
 

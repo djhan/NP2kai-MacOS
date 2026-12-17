@@ -15,7 +15,7 @@ static void trace_fmt_ex(const char* fmt, ...)
 #define	TRACEOUT(s)	trace_fmt_ex s
 #else
 #undef	TRACEOUT
-#define	TRACEOUT(s)	(void)(s)
+#define	TRACEOUT(s)	((void)0)
 #endif	/* 1 */
 
 // これ、scsicmdとどう統合するのよ？
@@ -232,7 +232,7 @@ void atapicmd_a0(IDEDRV drv) {
 			break;
 		}
 		if (drv->media & IDEIO_MEDIA_CHANGED) {
-			UINT8 olderror = drv->error;
+//			UINT8 olderror = drv->error;
 			ATAPI_SET_SENSE_KEY(drv, ATAPI_SK_NOT_READY);
 			if(drv->damsfbcd){
 				// NECCDD.SYS

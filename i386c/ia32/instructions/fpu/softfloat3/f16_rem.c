@@ -128,7 +128,7 @@ sw_float16_t f16_rem( sw_float16_t a, sw_float16_t b )
         *--------------------------------------------------------------------*/
         sigB <<= 3;
         for (;;) {
-            q32 = (rem * (uint_fast64_t) recip32)>>16;
+            q32 = (rem * (uint_fast32_t) recip32)>>16;
             if ( expDiff < 0 ) break;
             rem = -((uint_fast16_t) q32 * sigB);
             expDiff -= 29;

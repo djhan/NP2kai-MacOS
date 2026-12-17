@@ -66,18 +66,18 @@ static UINT paint_planes(const _GLIO *lio) {
 	return(paint_colorbits(lio));
 }
 
-static UINT paint_fullheight(const _GLIO *lio) {
-
-	if ((lio->work.scrnmode == 0) || (lio->work.scrnmode == 1)) {
-		return(200);
-	}
-	return(400);
-}
-
-static UINT paint_pageoff(const _GLIO *lio) {
-
-	return((lio->draw.flag & LIODRAW_UPPER)?16000:0);
-}
+//static UINT paint_fullheight(const _GLIO *lio) {
+//
+//	if ((lio->work.scrnmode == 0) || (lio->work.scrnmode == 1)) {
+//		return(200);
+//	}
+//	return(400);
+//}
+//
+//static UINT paint_pageoff(const _GLIO *lio) {
+//
+//	return((lio->draw.flag & LIODRAW_UPPER)?16000:0);
+//}
 
 static REG8 paint_getpixel(const _GLIO *lio, SINT16 x, SINT16 y) {
 

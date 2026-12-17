@@ -996,11 +996,21 @@ cpu_linear_memory_read_q(UINT32 laddr, int ucrw)
 	return value;
 }
 
+/**
+ * 선형 주소에서 80비트(`REG80`) 데이터를 읽습니다.
+ *
+ * 페이지 경계를 걸치는 경우 두 페이지에서 바이트 단위로 분할해 조합합니다.
+ *
+ * - Parameters:
+ *   - laddr: 읽을 시작 선형 주소.
+ *   - ucrw: 페이지 접근 권한 및 접근 유형 플래그.
+ * - Returns: 읽어들인 80비트 데이터(`REG80`).
+ */
 REG80 MEMCALL
 cpu_linear_memory_read_f(UINT32 laddr, int ucrw)
 {
 	UINT32 paddr[2];
-	REG80 value;
+	REG80 value = { 0 };	/* 페이지 경계 분할 읽기 경로의 미초기화 경고 방지 */
 	UINT remain;
 	UINT size;
 	UINT i, j;
@@ -1055,7 +1065,7 @@ void MEMCALL
 cpu_linear_memory_reads(UINT32 laddr, void* dat, UINT leng, int ucrw)
 {
 	UINT32 paddr;
-	UINT64 value;
+//	UINT64 value;
 	UINT8* p = (UINT8*)dat;
 
 	while (leng > 0) {
@@ -1381,7 +1391,7 @@ void MEMCALL
 cpu_linear_memory_writes(UINT32 laddr, void* dat, UINT leng, int ucrw)
 {
 	UINT32 paddr;
-	UINT64 value;
+//	UINT64 value;
 	UINT8* p = (UINT8*)dat;
 
 	while (leng > 0) {

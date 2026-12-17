@@ -157,15 +157,15 @@ static void IOOUTCALL dmac_o03(UINT port, REG8 dat) {
 	dmach->lastaddr = dmach->startaddr + dmach->leng.w;
 }
 
-static void IOOUTCALL dmac_o13_(UINT port, REG8 dat) {
-	if (dat& 4)
-	dmac.stat |= 1 << ((dat & 3) +4);
-	else
-	dmac.stat &= ~(1 << ((dat & 3) +4));
-	dmac.stat &=~(1 << (dat & 3));
-	dmac_check();
-	(void)port;
-}
+//static void IOOUTCALL dmac_o13_(UINT port, REG8 dat) {
+//	if (dat& 4)
+//	dmac.stat |= 1 << ((dat & 3) +4);
+//	else
+//	dmac.stat &= ~(1 << ((dat & 3) +4));
+//	dmac.stat &=~(1 << (dat & 3));
+//	dmac_check();
+//	(void)port;
+//}
 
 
 static void IOOUTCALL dmac_o13(UINT port, REG8 dat) {
@@ -315,9 +315,9 @@ static void IOOUTCALL dmac_oe05(UINT port, REG8 dat) {
 	dmach->lastaddr = ((bank2 &0x7f) << 24) | (dmach->lastaddr);
 	TRACEOUT(("32bit DMA ch %x bank %x\n",channel, dmach->adrs.b[3]));	
 }
-static void IOOUTCALL dmac_o2b(UINT port, REG8 dat) {
-	(void)port;
-}
+//static void IOOUTCALL dmac_o2b(UINT port, REG8 dat) {
+//	(void)port;
+//}
 
 // ---- I/F
 

@@ -10,7 +10,7 @@
 // それを救う為に 均等に移動データが伝わるようにしなければならない
 
 static int mouseif_limitcounter = 0;
-static int mouseif_test = 0;
+//static int mouseif_test = 0;
 
 // 絶対座標モードと相対座標移動量の食い違い問題を抑制するために、このフラグが0より大きいときはマウス移動量を0にする
 int mouseif_absflag = 0;

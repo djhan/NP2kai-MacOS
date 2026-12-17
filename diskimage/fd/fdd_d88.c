@@ -578,7 +578,7 @@ static int fileappend(FILEH hdl, FDDFILE fdd,
 			size = sizeof(tmp);
 		}
 		else {
-			size = length;
+			size = (UINT)length;
 		}
 		length -= size;
 		file_seek(hdl, (FILEPOS)ptr + length, 0);
@@ -642,7 +642,7 @@ static void endoftrack(UINT fmtsize, UINT8 sectors) {
 			}
 		}
 		if (fpointer) {								// ヒットした
-			fpointer = nexttrackptr(fdd, fpointer, lastpointer);
+			fpointer = nexttrackptr(fdd, (UINT32)fpointer, (UINT32)lastpointer);
 		}
 		else {
 			fpointer = sizeof(_D88HEAD);
@@ -650,12 +650,12 @@ static void endoftrack(UINT fmtsize, UINT8 sectors) {
 		endpointer = fpointer;
 	}
 	else {										// トラックデータは既にある
-		endpointer = nexttrackptr(fdd, fpointer, lastpointer);
+		endpointer = nexttrackptr(fdd, (UINT32)fpointer, (UINT32)lastpointer);
 	}
 	trksize = endpointer - fpointer;
 	if ((apsize = (long)fmtsize - trksize) > 0) {
 								// 書き込むデータのほーが大きい
-		fileappend(hdl, fdd, endpointer, lastpointer, apsize);
+		fileappend(hdl, fdd, (UINT32)endpointer, lastpointer, apsize);
 		fdd->inf.d88.fd_size += apsize;
 		STOREINTELDWORD(fdd->inf.d88.head.fd_size, fdd->inf.d88.fd_size);
 	}
@@ -663,7 +663,7 @@ static void endoftrack(UINT fmtsize, UINT8 sectors) {
 		file_close(hdl);
 		return;
 	}
-	fdd->inf.d88.ptr[trk] = fpointer;
+	fdd->inf.d88.ptr[trk] = (UINT32)fpointer;
 	STOREINTELDWORD(fdd->inf.d88.head.trackp[trk], fpointer);
 	file_seek(hdl, fpointer, 0);
 	file_write(hdl, d88trk.buf, fmtsize);

@@ -188,9 +188,9 @@ static INLINE void SSE_PART_GETDATA1DATA2_S(float **data1, float **data2, float 
 		*data2 = data2buf;
 	}
 }
-static INLINE void SSE_PART_GETDATA1DATA2_S_UINT32(UINT32 **data1, UINT32 **data2, UINT32 *data2buf){
-	SSE_PART_GETDATA1DATA2_S((float**)data1, (float**)data2, (float*)data2buf);
-}
+//static INLINE void SSE_PART_GETDATA1DATA2_S_UINT32(UINT32 **data1, UINT32 **data2, UINT32 *data2buf){
+//	SSE_PART_GETDATA1DATA2_S((float**)data1, (float**)data2, (float*)data2buf);
+//}
 
 // mm/m64 -> xmm
 static INLINE void SSE_PART_GETDATA1DATA2_P_MMX2XMM(float **data1, SINT32 **data2, SINT32 *data2buf){
@@ -215,27 +215,27 @@ static INLINE void SSE_PART_GETDATA1DATA2_P_MMX2XMM(float **data1, SINT32 **data
 		*data2 = data2buf;
 	}
 }
-static INLINE void SSE_PART_GETDATA1DATA2_S_MMX2XMM(float **data1, SINT32 **data2, SINT32 *data2buf){
-	UINT32 op;
-	UINT idx, sub;
-
-	SSE_check_NM_EXCEPTION();
-	SSE_setTag();
-	MMX_setTag();
-	CPU_SSEWORKCLOCK;
-	GET_MODRM_PCBYTE((op));
-	idx = (op >> 3) & 7;
-	sub = (op & 7);
-	*data1 = (float*)(&(FPU_STAT.xmm_reg[idx]));
-	if ((op) >= 0xc0) {
-		*data2 = (SINT32*)(&(FPU_STAT.reg[sub]));
-	} else {
-		UINT32 maddr;
-		maddr = calc_ea_dst((op));
-		*((UINT32*)(data2buf+ 0)) = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr+ 0);
-		*data2 = data2buf;
-	}
-}
+//static INLINE void SSE_PART_GETDATA1DATA2_S_MMX2XMM(float **data1, SINT32 **data2, SINT32 *data2buf){
+//	UINT32 op;
+//	UINT idx, sub;
+//
+//	SSE_check_NM_EXCEPTION();
+//	SSE_setTag();
+//	MMX_setTag();
+//	CPU_SSEWORKCLOCK;
+//	GET_MODRM_PCBYTE((op));
+//	idx = (op >> 3) & 7;
+//	sub = (op & 7);
+//	*data1 = (float*)(&(FPU_STAT.xmm_reg[idx]));
+//	if ((op) >= 0xc0) {
+//		*data2 = (SINT32*)(&(FPU_STAT.reg[sub]));
+//	} else {
+//		UINT32 maddr;
+//		maddr = calc_ea_dst((op));
+//		*((UINT32*)(data2buf+ 0)) = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr+ 0);
+//		*data2 = data2buf;
+//	}
+//}
 // xmm/m64 -> mm
 static INLINE void SSE_PART_GETDATA1DATA2_P_XMM2MMX(SINT32 **data1, float **data2, float *data2buf){
 	UINT32 op;
@@ -259,27 +259,27 @@ static INLINE void SSE_PART_GETDATA1DATA2_P_XMM2MMX(SINT32 **data1, float **data
 		*data2 = data2buf;
 	}
 }
-static INLINE void SSE_PART_GETDATA1DATA2_S_XMM2MMX(SINT32 **data1, float **data2, float *data2buf){
-	UINT32 op;
-	UINT idx, sub;
-
-	SSE_check_NM_EXCEPTION();
-	SSE_setTag();
-	MMX_setTag();
-	CPU_SSEWORKCLOCK;
-	GET_MODRM_PCBYTE((op));
-	idx = (op >> 3) & 7;
-	sub = (op & 7);
-	*data1 = (SINT32*)(&(FPU_STAT.reg[idx]));
-	if ((op) >= 0xc0) {
-		*data2 = (float*)(&(FPU_STAT.xmm_reg[sub]));
-	} else {
-		UINT32 maddr;
-		maddr = calc_ea_dst((op));
-		*((UINT32*)(data2buf+ 0)) = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr+ 0);
-		*data2 = data2buf;
-	}
-}
+//static INLINE void SSE_PART_GETDATA1DATA2_S_XMM2MMX(SINT32 **data1, float **data2, float *data2buf){
+//	UINT32 op;
+//	UINT idx, sub;
+//
+//	SSE_check_NM_EXCEPTION();
+//	SSE_setTag();
+//	MMX_setTag();
+//	CPU_SSEWORKCLOCK;
+//	GET_MODRM_PCBYTE((op));
+//	idx = (op >> 3) & 7;
+//	sub = (op & 7);
+//	*data1 = (SINT32*)(&(FPU_STAT.reg[idx]));
+//	if ((op) >= 0xc0) {
+//		*data2 = (float*)(&(FPU_STAT.xmm_reg[sub]));
+//	} else {
+//		UINT32 maddr;
+//		maddr = calc_ea_dst((op));
+//		*((UINT32*)(data2buf+ 0)) = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr+ 0);
+//		*data2 = data2buf;
+//	}
+//}
 
 // reg/m32 -> xmm
 static INLINE void SSE_PART_GETDATA1DATA2_S_REG2XMM(float **data1, SINT32 **data2, SINT32 *data2buf){
@@ -355,12 +355,12 @@ static INLINE void SSE_PART_GETDATA1DATA2_P_MMX2MMX_SW(SINT16 **data1, SINT16 **
 static INLINE void SSE_PART_GETDATA1DATA2_P_MMX2MMX_UW(UINT16 **data1, UINT16 **data2, UINT16 *data2buf){
 	SSE_PART_GETDATA1DATA2_P_MMX2MMX_SB((SINT8**)data1, (SINT8**)data2, (SINT8*)data2buf);
 }
-static INLINE void SSE_PART_GETDATA1DATA2_P_MMX2MMX_SD(SINT32 **data1, SINT32 **data2, SINT32 *data2buf){
-	SSE_PART_GETDATA1DATA2_P_MMX2MMX_SB((SINT8**)data1, (SINT8**)data2, (SINT8*)data2buf);
-}
-static INLINE void SSE_PART_GETDATA1DATA2_P_MMX2MMX_UD(UINT32 **data1, UINT32 **data2, UINT32 *data2buf){
-	SSE_PART_GETDATA1DATA2_P_MMX2MMX_SB((SINT8**)data1, (SINT8**)data2, (SINT8*)data2buf);
-}
+//static INLINE void SSE_PART_GETDATA1DATA2_P_MMX2MMX_SD(SINT32 **data1, SINT32 **data2, SINT32 *data2buf){
+//	SSE_PART_GETDATA1DATA2_P_MMX2MMX_SB((SINT8**)data1, (SINT8**)data2, (SINT8*)data2buf);
+//}
+//static INLINE void SSE_PART_GETDATA1DATA2_P_MMX2MMX_UD(UINT32 **data1, UINT32 **data2, UINT32 *data2buf){
+//	SSE_PART_GETDATA1DATA2_P_MMX2MMX_SB((SINT8**)data1, (SINT8**)data2, (SINT8*)data2buf);
+//}
 
 
 // 実際の命令群
@@ -841,7 +841,7 @@ void SSE_MOVMSKPS(void)
 	UINT32 op;
 	UINT idx, sub;
 	UINT32 *data1;
-	UINT32 *data2;
+    UINT32 *data2 = NULL;
 
 	SSE_check_NM_EXCEPTION();
 	SSE_setTag();
@@ -1125,7 +1125,7 @@ void SSE_PEXTRW(void)
 	UINT32 op;
 	UINT idx, sub;
 	UINT32 *data1;
-	UINT16 *data2;
+    UINT16 *data2 = NULL;
 
 	SSE_check_NM_EXCEPTION();
 	SSE_setTag();
@@ -1216,7 +1216,7 @@ void SSE_PMOVMSKB(void)
 	UINT32 op;
 	UINT idx, sub;
 	UINT32 *data1;
-	UINT8 *data2;
+    UINT8 *data2 = NULL;
 
 	SSE_check_NM_EXCEPTION();
 	SSE_setTag();

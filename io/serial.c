@@ -225,7 +225,7 @@ static void rs232c_writeretry() {
 				}
 			}
 			// バッファに溜まっているデータを書けるだけ書く
-			while(fifowbufused = ((rs232c_fifo_writebuf_wpos - rs232c_fifo_writebuf_rpos) & RS232C_FIFO_WRITEBUFFER_MASK)){
+            while(fifowbufused == ((rs232c_fifo_writebuf_wpos - rs232c_fifo_writebuf_rpos) & RS232C_FIFO_WRITEBUFFER_MASK)){
 				if(fifowbufused > RS232C_FIFO_WRITEBUFFER * 3 / 4){
 					rs232c.result &= ~0x1; // バッファフルならTxRDYを下ろす
 				}else{
@@ -333,7 +333,7 @@ void rs232c_callback(void) {
 
 		// 古いデータ削除カウンタをインクリメント
 		rs232c_removecounter = (rs232c_removecounter + 1) % RS232C_BUFFER_CLRC;
-		if (bufused > 0 && rs232c_removecounter==0 || bufused == RS232C_BUFFER-1){
+        if ((bufused > 0 && rs232c_removecounter==0) || bufused == RS232C_BUFFER-1){
 			rs232c_buf_rpos = (rs232c_buf_rpos+1) & RS232C_BUFFER_MASK; // カウンタが1周したら一番古いものを捨てる
 			bufremoved = TRUE;
 		}
@@ -477,7 +477,7 @@ static void IOOUTCALL rs232c_o30(UINT port, REG8 dat) {
 			rs232c_fifo_writebuf[rs232c_fifo_writebuf_wpos] = dat;
 			rs232c_fifo_writebuf_wpos = (rs232c_fifo_writebuf_wpos+1) & RS232C_FIFO_WRITEBUFFER_MASK; // バッファ書き込み位置を進める
 			// バッファに溜まっているデータを書けるだけ書く
-			while(fifowbufused = ((rs232c_fifo_writebuf_wpos - rs232c_fifo_writebuf_rpos) & RS232C_FIFO_WRITEBUFFER_MASK)){
+            while(fifowbufused == ((rs232c_fifo_writebuf_wpos - rs232c_fifo_writebuf_rpos) & RS232C_FIFO_WRITEBUFFER_MASK)){
 				if(fifowbufused > RS232C_FIFO_WRITEBUFFER * 3 / 4){
 					rs232c.result &= ~0x1; // バッファフルならTxRDYを下ろす
 				}else{

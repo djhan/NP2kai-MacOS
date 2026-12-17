@@ -629,166 +629,166 @@ static uint8_t rop_to_index[256];
 typedef unsigned int rgb_to_pixel_dup_func(unsigned int r, unsigned int g, unsigned b);
 #define NB_DEPTHS 7
 
-static unsigned int rgb_to_pixel8(unsigned int r, unsigned int g,
-                                         unsigned int b)
-{
-    return ((r >> 5) << 5) | ((g >> 5) << 2) | (b >> 6);
-}
+//static unsigned int rgb_to_pixel8(unsigned int r, unsigned int g,
+//                                         unsigned int b)
+//{
+//    return ((r >> 5) << 5) | ((g >> 5) << 2) | (b >> 6);
+//}
+//
+//static unsigned int rgb_to_pixel15(unsigned int r, unsigned int g,
+//                                          unsigned int b)
+//{
+//    return ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+//}
+//
+//static unsigned int rgb_to_pixel15bgr(unsigned int r, unsigned int g,
+//                                             unsigned int b)
+//{
+//    return ((b >> 3) << 10) | ((g >> 3) << 5) | (r >> 3);
+//}
+//
+//static unsigned int rgb_to_pixel16(unsigned int r, unsigned int g,
+//                                          unsigned int b)
+//{
+//    return ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3);
+//}
+//
+//static unsigned int rgb_to_pixel16bgr(unsigned int r, unsigned int g,
+//                                             unsigned int b)
+//{
+//    return ((b >> 3) << 11) | ((g >> 2) << 5) | (r >> 3);
+//}
 
-static unsigned int rgb_to_pixel15(unsigned int r, unsigned int g,
-                                          unsigned int b)
-{
-    return ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
-}
+//static unsigned int rgb_to_pixel24(unsigned int r, unsigned int g,
+//                                          unsigned int b)
+//{
+//    return (r << 16) | (g << 8) | b;
+//}
+//
+//static unsigned int rgb_to_pixel24bgr(unsigned int r, unsigned int g,
+//                                             unsigned int b)
+//{
+//    return (b << 16) | (g << 8) | r;
+//}
 
-static unsigned int rgb_to_pixel15bgr(unsigned int r, unsigned int g,
-                                             unsigned int b)
-{
-    return ((b >> 3) << 10) | ((g >> 3) << 5) | (r >> 3);
-}
+//static unsigned int rgb_to_pixel32(unsigned int r, unsigned int g,
+//                                          unsigned int b)
+//{
+//    return (r << 16) | (g << 8) | b;
+//}
+//
+//static unsigned int rgb_to_pixel32bgr(unsigned int r, unsigned int g,
+//                                             unsigned int b)
+//{
+//    return (b << 16) | (g << 8) | r;
+//}
 
-static unsigned int rgb_to_pixel16(unsigned int r, unsigned int g,
-                                          unsigned int b)
-{
-    return ((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3);
-}
+//static unsigned int rgb_to_pixel8_dup(unsigned int r, unsigned int g, unsigned b)
+//{
+//    unsigned int col;
+//    col = rgb_to_pixel8(r, g, b);
+//    col |= col << 8;
+//    col |= col << 16;
+//    return col;
+//}
+//
+//static unsigned int rgb_to_pixel15_dup(unsigned int r, unsigned int g, unsigned b)
+//{
+//    unsigned int col;
+//    col = rgb_to_pixel15(r, g, b);
+//    col |= col << 16;
+//    return col;
+//}
 
-static unsigned int rgb_to_pixel16bgr(unsigned int r, unsigned int g,
-                                             unsigned int b)
-{
-    return ((b >> 3) << 11) | ((g >> 2) << 5) | (r >> 3);
-}
-
-static unsigned int rgb_to_pixel24(unsigned int r, unsigned int g,
-                                          unsigned int b)
-{
-    return (r << 16) | (g << 8) | b;
-}
-
-static unsigned int rgb_to_pixel24bgr(unsigned int r, unsigned int g,
-                                             unsigned int b)
-{
-    return (b << 16) | (g << 8) | r;
-}
-
-static unsigned int rgb_to_pixel32(unsigned int r, unsigned int g,
-                                          unsigned int b)
-{
-    return (r << 16) | (g << 8) | b;
-}
-
-static unsigned int rgb_to_pixel32bgr(unsigned int r, unsigned int g,
-                                             unsigned int b)
-{
-    return (b << 16) | (g << 8) | r;
-}
-
-static unsigned int rgb_to_pixel8_dup(unsigned int r, unsigned int g, unsigned b)
-{
-    unsigned int col;
-    col = rgb_to_pixel8(r, g, b);
-    col |= col << 8;
-    col |= col << 16;
-    return col;
-}
-
-static unsigned int rgb_to_pixel15_dup(unsigned int r, unsigned int g, unsigned b)
-{
-    unsigned int col;
-    col = rgb_to_pixel15(r, g, b);
-    col |= col << 16;
-    return col;
-}
-
-static unsigned int rgb_to_pixel15bgr_dup(unsigned int r, unsigned int g,
-                                          unsigned int b)
-{
-    unsigned int col;
-    col = rgb_to_pixel15bgr(r, g, b);
-    col |= col << 16;
-    return col;
-}
-
-static unsigned int rgb_to_pixel16_dup(unsigned int r, unsigned int g, unsigned b)
-{
-    unsigned int col;
-    col = rgb_to_pixel16(r, g, b);
-    col |= col << 16;
-    return col;
-}
-
-static unsigned int rgb_to_pixel16bgr_dup(unsigned int r, unsigned int g,
-                                          unsigned int b)
-{
-    unsigned int col;
-    col = rgb_to_pixel16bgr(r, g, b);
-    col |= col << 16;
-    return col;
-}
-
-static unsigned int rgb_to_pixel32_dup(unsigned int r, unsigned int g, unsigned b)
-{
-    unsigned int col;
-    col = rgb_to_pixel32(r, g, b);
-    return col;
-}
-
-static unsigned int rgb_to_pixel32bgr_dup(unsigned int r, unsigned int g, unsigned b)
-{
-    unsigned int col;
-    col = rgb_to_pixel32bgr(r, g, b);
-    return col;
-}
+//static unsigned int rgb_to_pixel15bgr_dup(unsigned int r, unsigned int g,
+//                                          unsigned int b)
+//{
+//    unsigned int col;
+//    col = rgb_to_pixel15bgr(r, g, b);
+//    col |= col << 16;
+//    return col;
+//}
+//
+//static unsigned int rgb_to_pixel16_dup(unsigned int r, unsigned int g, unsigned b)
+//{
+//    unsigned int col;
+//    col = rgb_to_pixel16(r, g, b);
+//    col |= col << 16;
+//    return col;
+//}
+//
+//static unsigned int rgb_to_pixel16bgr_dup(unsigned int r, unsigned int g,
+//                                          unsigned int b)
+//{
+//    unsigned int col;
+//    col = rgb_to_pixel16bgr(r, g, b);
+//    col |= col << 16;
+//    return col;
+//}
+//
+//static unsigned int rgb_to_pixel32_dup(unsigned int r, unsigned int g, unsigned b)
+//{
+//    unsigned int col;
+//    col = rgb_to_pixel32(r, g, b);
+//    return col;
+//}
+//
+//static unsigned int rgb_to_pixel32bgr_dup(unsigned int r, unsigned int g, unsigned b)
+//{
+//    unsigned int col;
+//    col = rgb_to_pixel32bgr(r, g, b);
+//    return col;
+//}
 
 
-static int ds_get_linesize(DisplayState *ds)
-{
-    return np2wab.realWidth*4;
-}
+//static int ds_get_linesize(DisplayState *ds)
+//{
+//    return np2wab.realWidth*4;
+//}
+//
+//static uint8_t* ds_get_data(DisplayState *ds)
+//{
+//    return ds->surface->data;
+//}
+//
+//static int ds_get_width(DisplayState *ds)
+//{
+//    return np2wab.realWidth;//ds->surface->width;
+//}
+//
+//static int ds_get_height(DisplayState *ds)
+//{
+//    return np2wab.realHeight;//ds->surface->height;
+//}
 
-static uint8_t* ds_get_data(DisplayState *ds)
-{
-    return ds->surface->data;
-}
+//static int ds_get_bits_per_pixel(DisplayState *ds)
+//{
+//    return 32;//ds->surface->pf.bits_per_pixel;
+//}
 
-static int ds_get_width(DisplayState *ds)
-{
-    return np2wab.realWidth;//ds->surface->width;
-}
+//static int ds_get_bytes_per_pixel(DisplayState *ds)
+//{
+//    return 4;//ds->surface->pf.bytes_per_pixel;
+//}
+//
+//static void dpy_update(DisplayState *s, int x, int y, int w, int h)
+//{
+//    struct DisplayChangeListener *dcl = s->listeners;
+//    while (dcl != NULL) {
+//        dcl->dpy_update(s, x, y, w, h);
+//        dcl = dcl->next;
+//    }
+//}
 
-static int ds_get_height(DisplayState *ds)
-{
-    return np2wab.realHeight;//ds->surface->height;
-}
-
-static int ds_get_bits_per_pixel(DisplayState *ds)
-{
-    return 32;//ds->surface->pf.bits_per_pixel;
-}
-
-static int ds_get_bytes_per_pixel(DisplayState *ds)
-{
-    return 4;//ds->surface->pf.bytes_per_pixel;
-}
-
-static void dpy_update(DisplayState *s, int x, int y, int w, int h)
-{
-    struct DisplayChangeListener *dcl = s->listeners;
-    while (dcl != NULL) {
-        dcl->dpy_update(s, x, y, w, h);
-        dcl = dcl->next;
-    }
-}
-
-static rgb_to_pixel_dup_func *rgb_to_pixel_dup_table[NB_DEPTHS] = {
-    rgb_to_pixel8_dup,
-    rgb_to_pixel15_dup,
-    rgb_to_pixel16_dup,
-    rgb_to_pixel32_dup,
-    rgb_to_pixel32bgr_dup,
-    rgb_to_pixel15bgr_dup,
-    rgb_to_pixel16bgr_dup,
-};
+//static rgb_to_pixel_dup_func *rgb_to_pixel_dup_table[NB_DEPTHS] = {
+//    rgb_to_pixel8_dup,
+//    rgb_to_pixel15_dup,
+//    rgb_to_pixel16_dup,
+//    rgb_to_pixel32_dup,
+//    rgb_to_pixel32bgr_dup,
+//    rgb_to_pixel15bgr_dup,
+//    rgb_to_pixel16bgr_dup,
+//};
 
 /***************************************
  *
@@ -2255,7 +2255,7 @@ cirrus_hook_write_gr(CirrusVGAState * s, unsigned reg_index, int reg_value)
 		break;
     case 0x33:			// BLT MODEEXT
 		if(s->device_id != CIRRUS_ID_CLGD5446 ||
-		   ((s->gr[0x0e] & 0x20) || (s->gr[0x31] & 0x80)) && (s->cr[0x5e] & 0x20)) {
+           (((s->gr[0x0e] & 0x20) || (s->gr[0x31] & 0x80)) && (s->cr[0x5e] & 0x20))) {
 			s->gr[reg_index] = reg_value;
 		}
 		
@@ -3033,17 +3033,17 @@ void cirrus_vga_mem_writel(void *opaque, target_phys_addr_t addr, uint32_t_ val)
 #endif
 }
 
-static CPUReadMemoryFunc *cirrus_vga_mem_read[3] = {
-    cirrus_vga_mem_readb,
-    cirrus_vga_mem_readw,
-    cirrus_vga_mem_readl,
-};
-
-static CPUWriteMemoryFunc *cirrus_vga_mem_write[3] = {
-    cirrus_vga_mem_writeb,
-    cirrus_vga_mem_writew,
-    cirrus_vga_mem_writel,
-};
+//static CPUReadMemoryFunc *cirrus_vga_mem_read[3] = {
+//    cirrus_vga_mem_readb,
+//    cirrus_vga_mem_readw,
+//    cirrus_vga_mem_readl,
+//};
+//
+//static CPUWriteMemoryFunc *cirrus_vga_mem_write[3] = {
+//    cirrus_vga_mem_writeb,
+//    cirrus_vga_mem_writew,
+//    cirrus_vga_mem_writel,
+//};
 
 /***************************************
  *
@@ -3109,14 +3109,17 @@ static void cirrus_cursor_compute_yrange(CirrusVGAState *s)
     }
 }
 
-/* NOTE: we do not currently handle the cursor bitmap change, so we
-   update the cursor only if it moves. */
+/**
+ 하드웨어 커서의 표시 여부(`CIRRUS_CURSOR_SHOW`)와 크기/위치 변경을 확인해 커서 영역을 무효화합니다.
+ - Parameter s1: VGA 상태 구조체 포인터(`CirrusVGAState *`로 캐스팅하여 사용)
+ - Note: 현재 커서 비트맵 변경은 처리하지 않으며 위치 또는 크기 변경 시에만 갱신합니다.
+ */
 static void cirrus_cursor_invalidate(VGAState *s1)
 {
     CirrusVGAState *s = (CirrusVGAState *)s1;
     int size;
 
-    if (!s->sr[0x12] & CIRRUS_CURSOR_SHOW) {
+    if (!(s->sr[0x12] & CIRRUS_CURSOR_SHOW)) {
         size = 0;
     } else {
         if (s->sr[0x12] & CIRRUS_CURSOR_LARGE)
@@ -3141,20 +3144,20 @@ static void cirrus_cursor_invalidate(VGAState *s1)
     }
 }
 
-static int get_depth_index(DisplayState *s)
-{
-    switch(ds_get_bits_per_pixel(s)) {
-    default:
-    case 8:
-		return 0;
-    case 15:
-        return 1;
-    case 16:
-        return 2;
-    case 32:
-        return 3;
-    }
-}
+//static int get_depth_index(DisplayState *s)
+//{
+//    switch(ds_get_bits_per_pixel(s)) {
+//    default:
+//    case 8:
+//		return 0;
+//    case 15:
+//        return 1;
+//    case 16:
+//        return 2;
+//    case 32:
+//        return 3;
+//    }
+//}
 static void cirrus_cursor_draw_line(VGAState *s1, uint8_t *d1, int scr_y)
 {
 }
@@ -3479,17 +3482,17 @@ void cirrus_linear_writel(void *opaque, target_phys_addr_t addr,
 }
 
 
-static CPUReadMemoryFunc *cirrus_linear_read[3] = {
-    cirrus_linear_readb,
-    cirrus_linear_readw,
-    cirrus_linear_readl,
-};
-
-static CPUWriteMemoryFunc *cirrus_linear_write[3] = {
-    cirrus_linear_writeb,
-    cirrus_linear_writew,
-    cirrus_linear_writel,
-};
+//static CPUReadMemoryFunc *cirrus_linear_read[3] = {
+//    cirrus_linear_readb,
+//    cirrus_linear_readw,
+//    cirrus_linear_readl,
+//};
+//
+//static CPUWriteMemoryFunc *cirrus_linear_write[3] = {
+//    cirrus_linear_writeb,
+//    cirrus_linear_writew,
+//    cirrus_linear_writel,
+//};
 
 void cirrus_linear_mem_writeb(void *opaque, target_phys_addr_t addr,
                                      uint32_t_ val)
@@ -3683,7 +3686,7 @@ int cirrus_linear_memwnd_addr_convert_iodata(void *opaque, target_phys_addr_t *a
 void cirrus_linear_memwnd_writeb(void *opaque, target_phys_addr_t addr,
                                      uint32_t_ val)
 {
-    CirrusVGAState *s = (CirrusVGAState *) opaque;
+//    CirrusVGAState *s = (CirrusVGAState *) opaque;
 
 	if((np2clvga.gd54xxtype & CIRRUS_98ID_GA98NBMASK) != CIRRUS_98ID_GA98NBIC){
 		cirrus_linear_memwnd_addr_convert(opaque, &addr);
@@ -3703,7 +3706,7 @@ void cirrus_linear_memwnd_writeb(void *opaque, target_phys_addr_t addr,
 void cirrus_linear_memwnd_writew(void *opaque, target_phys_addr_t addr,
                                      uint32_t_ val)
 {
-    CirrusVGAState *s = (CirrusVGAState *) opaque;
+//    CirrusVGAState *s = (CirrusVGAState *) opaque;
 	
 	if((np2clvga.gd54xxtype & CIRRUS_98ID_GA98NBMASK) != CIRRUS_98ID_GA98NBIC){
 		cirrus_linear_memwnd_addr_convert(opaque, &addr);
@@ -3723,7 +3726,7 @@ void cirrus_linear_memwnd_writew(void *opaque, target_phys_addr_t addr,
 void cirrus_linear_memwnd_writel(void *opaque, target_phys_addr_t addr,
                                      uint32_t_ val)
 {
-    CirrusVGAState *s = (CirrusVGAState *) opaque;
+//    CirrusVGAState *s = (CirrusVGAState *) opaque;
 	
 	if((np2clvga.gd54xxtype & CIRRUS_98ID_GA98NBMASK) != CIRRUS_98ID_GA98NBIC){
 		cirrus_linear_memwnd_addr_convert(opaque, &addr);
@@ -3742,7 +3745,7 @@ void cirrus_linear_memwnd_writel(void *opaque, target_phys_addr_t addr,
 
 uint32_t_ cirrus_linear_memwnd_readb(void *opaque, target_phys_addr_t addr)
 {
-    CirrusVGAState *s = (CirrusVGAState *) opaque;
+//    CirrusVGAState *s = (CirrusVGAState *) opaque;
 	
 	if((np2clvga.gd54xxtype & CIRRUS_98ID_GA98NBMASK) != CIRRUS_98ID_GA98NBIC){
 		cirrus_linear_memwnd_addr_convert(opaque, &addr);
@@ -3763,7 +3766,7 @@ uint32_t_ cirrus_linear_memwnd_readb(void *opaque, target_phys_addr_t addr)
 
 uint32_t_ cirrus_linear_memwnd_readw(void *opaque, target_phys_addr_t addr)
 {
-    CirrusVGAState *s = (CirrusVGAState *) opaque;
+//    CirrusVGAState *s = (CirrusVGAState *) opaque;
 	
 	if((np2clvga.gd54xxtype & CIRRUS_98ID_GA98NBMASK) != CIRRUS_98ID_GA98NBIC){
 		cirrus_linear_memwnd_addr_convert(opaque, &addr);
@@ -3784,7 +3787,7 @@ uint32_t_ cirrus_linear_memwnd_readw(void *opaque, target_phys_addr_t addr)
 
 uint32_t_ cirrus_linear_memwnd_readl(void *opaque, target_phys_addr_t addr)
 {
-    CirrusVGAState *s = (CirrusVGAState *) opaque;
+//    CirrusVGAState *s = (CirrusVGAState *) opaque;
 	
 	if((np2clvga.gd54xxtype & CIRRUS_98ID_GA98NBMASK) != CIRRUS_98ID_GA98NBIC){
 		cirrus_linear_memwnd_addr_convert(opaque, &addr);
@@ -3888,7 +3891,7 @@ int cirrus_linear_memwnd3_addr_convert_iodata(void *opaque, target_phys_addr_t *
 void cirrus_linear_memwnd3_writeb(void *opaque, target_phys_addr_t addr,
                                      uint32_t_ val)
 {
-    CirrusVGAState *s = (CirrusVGAState *) opaque;
+//    CirrusVGAState *s = (CirrusVGAState *) opaque;
 	
 	if((np2clvga.gd54xxtype & CIRRUS_98ID_GA98NBMASK) != CIRRUS_98ID_GA98NBIC){
 		cirrus_linear_memwnd3_addr_convert(opaque, &addr);
@@ -3910,7 +3913,7 @@ void cirrus_linear_memwnd3_writeb(void *opaque, target_phys_addr_t addr,
 void cirrus_linear_memwnd3_writew(void *opaque, target_phys_addr_t addr,
                                      uint32_t_ val)
 {
-    CirrusVGAState *s = (CirrusVGAState *) opaque;
+//    CirrusVGAState *s = (CirrusVGAState *) opaque;
 	
 	if((np2clvga.gd54xxtype & CIRRUS_98ID_GA98NBMASK) != CIRRUS_98ID_GA98NBIC){
 		cirrus_linear_memwnd3_addr_convert(opaque, &addr);
@@ -3932,7 +3935,7 @@ void cirrus_linear_memwnd3_writew(void *opaque, target_phys_addr_t addr,
 void cirrus_linear_memwnd3_writel(void *opaque, target_phys_addr_t addr,
                                      uint32_t_ val)
 {
-    CirrusVGAState *s = (CirrusVGAState *) opaque;
+//    CirrusVGAState *s = (CirrusVGAState *) opaque;
 	
 	if((np2clvga.gd54xxtype & CIRRUS_98ID_GA98NBMASK) != CIRRUS_98ID_GA98NBIC){
 		cirrus_linear_memwnd3_addr_convert(opaque, &addr);
@@ -3953,7 +3956,7 @@ void cirrus_linear_memwnd3_writel(void *opaque, target_phys_addr_t addr,
 
 uint32_t_ cirrus_linear_memwnd3_readb(void *opaque, target_phys_addr_t addr)
 {
-    CirrusVGAState *s = (CirrusVGAState *) opaque;
+//    CirrusVGAState *s = (CirrusVGAState *) opaque;
 	
 	if((np2clvga.gd54xxtype & CIRRUS_98ID_GA98NBMASK) != CIRRUS_98ID_GA98NBIC){
 		cirrus_linear_memwnd3_addr_convert(opaque, &addr);
@@ -3974,7 +3977,7 @@ uint32_t_ cirrus_linear_memwnd3_readb(void *opaque, target_phys_addr_t addr)
 
 uint32_t_ cirrus_linear_memwnd3_readw(void *opaque, target_phys_addr_t addr)
 {
-    CirrusVGAState *s = (CirrusVGAState *) opaque;
+//    CirrusVGAState *s = (CirrusVGAState *) opaque;
 	
 	if((np2clvga.gd54xxtype & CIRRUS_98ID_GA98NBMASK) != CIRRUS_98ID_GA98NBIC){
 		cirrus_linear_memwnd3_addr_convert(opaque, &addr);
@@ -3995,7 +3998,7 @@ uint32_t_ cirrus_linear_memwnd3_readw(void *opaque, target_phys_addr_t addr)
 
 uint32_t_ cirrus_linear_memwnd3_readl(void *opaque, target_phys_addr_t addr)
 {
-    CirrusVGAState *s = (CirrusVGAState *) opaque;
+//    CirrusVGAState *s = (CirrusVGAState *) opaque;
 	
 	if((np2clvga.gd54xxtype & CIRRUS_98ID_GA98NBMASK) != CIRRUS_98ID_GA98NBIC){
 		cirrus_linear_memwnd3_addr_convert(opaque, &addr);
@@ -4111,17 +4114,17 @@ void cirrus_linear_bitblt_writel(void *opaque, target_phys_addr_t addr,
 }
 
 
-static CPUReadMemoryFunc *cirrus_linear_bitblt_read[3] = {
-    cirrus_linear_bitblt_readb,
-    cirrus_linear_bitblt_readw,
-    cirrus_linear_bitblt_readl,
-};
-
-static CPUWriteMemoryFunc *cirrus_linear_bitblt_write[3] = {
-    cirrus_linear_bitblt_writeb,
-    cirrus_linear_bitblt_writew,
-    cirrus_linear_bitblt_writel,
-};
+//static CPUReadMemoryFunc *cirrus_linear_bitblt_read[3] = {
+//    cirrus_linear_bitblt_readb,
+//    cirrus_linear_bitblt_readw,
+//    cirrus_linear_bitblt_readl,
+//};
+//
+//static CPUWriteMemoryFunc *cirrus_linear_bitblt_write[3] = {
+//    cirrus_linear_bitblt_writeb,
+//    cirrus_linear_bitblt_writew,
+//    cirrus_linear_bitblt_writel,
+//};
 
 static void map_linear_vram(CirrusVGAState *s)
 {
@@ -5490,18 +5493,18 @@ int cirrusvga_drawGraphic(){
 	static INT32 sysmemmode = 0; // DEBUG 
 	static INT32 tabon = 0; // DEBUG 
 #endif
-	int i, j, width, height, bpp;
+	int /*i, j,*/ width, height, bpp;
 	uint32_t_ line_offset = 0;
 #if defined(_WIN32)
 	LOGPALETTE * lpPalette;
 	HDC hdc = np2wabwnd.hDCBuf;
 #endif
-	static int waitscreenchange = 0;
-	int r;
+//	static int waitscreenchange = 0;
+//	int r;
 	int scanW = 0; // VRAM上の1ラインのデータ幅(byte)
 	int scanpixW = 0; // 実際に転送すべき1ラインのピクセル数(pixel)
 	int scanshift = 0;
-	uint8_t *scanptr;
+//	uint8_t *scanptr;
 	uint8_t *vram_ptr;
 	
 #if defined(NP2_X11)
@@ -5905,28 +5908,28 @@ int cirrusvga_drawGraphic(){
 	
 	// CL-GD544x Video Window
 	if(cirrusvga->cr[0x3e] & 0x01){ // Check Video Window Master Enable bit
-		uint32_t_* bitfleld;
+//		uint32_t_* bitfleld;
 		int vidwnd_format = ((cirrusvga->cr[0x3e] >> 1) & 0x7);
 		int vidwnd_bpp = (vidwnd_format==0 || vidwnd_format==4 || vidwnd_format==5) ? 16 : 8;
 		int vidwnd_horizontalZoom = (cirrusvga->cr[0x31]);
 		int vidwnd_verticalZoom = (cirrusvga->cr[0x32]);
-		int vidwnd_region1Adj = (cirrusvga->cr[0x5d]>>0) & 0x3;
-		int vidwnd_region2Adj = (cirrusvga->cr[0x5d]>>4) & 0x3;
-		int vidwnd_region1Size = (((cirrusvga->cr[0x36] >> 0) & 0x03) << 8)|(cirrusvga->cr[0x33]);
-		int vidwnd_region2Size = (((cirrusvga->cr[0x36] >> 2) & 0x03) << 8)|(cirrusvga->cr[0x34]);
+//		int vidwnd_region1Adj = (cirrusvga->cr[0x5d]>>0) & 0x3;
+//		int vidwnd_region2Adj = (cirrusvga->cr[0x5d]>>4) & 0x3;
+//		int vidwnd_region1Size = (((cirrusvga->cr[0x36] >> 0) & 0x03) << 8)|(cirrusvga->cr[0x33]);
+//		int vidwnd_region2Size = (((cirrusvga->cr[0x36] >> 2) & 0x03) << 8)|(cirrusvga->cr[0x34]);
 		int vidwnd_region2SDSize = (((cirrusvga->cr[0x36] >> 4) & 0x03) << 8)|(cirrusvga->cr[0x35]);
 		int vidwnd_verticalStart = (((cirrusvga->cr[0x39] >> 0) & 0x03) << 8)|(cirrusvga->cr[0x37]);
 		int vidwnd_verticalEnd = (((cirrusvga->cr[0x39] >> 2) & 0x03) << 8)|(cirrusvga->cr[0x38]);
-		int vidwnd_startAddress = ((cirrusvga->cr[0x3c] & 0x0f) << 18)|(cirrusvga->cr[0x3b] << 10)|(cirrusvga->cr[0x3a] << 2);
-		int vidwnd_bufAddressOffset = (((cirrusvga->cr[0x3c] >> 5) & 0x01) << 11)|(cirrusvga->cr[0x3d] << 3);
+//		int vidwnd_startAddress = ((cirrusvga->cr[0x3c] & 0x0f) << 18)|(cirrusvga->cr[0x3b] << 10)|(cirrusvga->cr[0x3a] << 2);
+//		int vidwnd_bufAddressOffset = (((cirrusvga->cr[0x3c] >> 5) & 0x01) << 11)|(cirrusvga->cr[0x3d] << 3);
 		int vidwnd_srcwidth = vidwnd_region2SDSize * vidwnd_bpp/8;
 		int vidwnd_srcheight = vidwnd_verticalEnd - vidwnd_verticalStart;
-		int vidwnd_srcpitch = vidwnd_bufAddressOffset;
+//		int vidwnd_srcpitch = vidwnd_bufAddressOffset;
 		int vidwnd_dstwidth = vidwnd_srcwidth;//vidwnd_region2Size * bpp/8;
 		int vidwnd_dstheight = vidwnd_verticalEnd - vidwnd_verticalStart;
-		int vidwnd_dstX = vidwnd_region1Size * 32 / bpp + vidwnd_region1Adj * 8 / bpp;
-		int vidwnd_dstY = vidwnd_verticalStart;
-		int vidwnd_yuv = 0;
+//		int vidwnd_dstX = vidwnd_region1Size * 32 / bpp + vidwnd_region1Adj * 8 / bpp;
+//		int vidwnd_dstY = vidwnd_verticalStart;
+//		int vidwnd_yuv = 0;
 		if(vidwnd_horizontalZoom > 0) vidwnd_dstwidth = vidwnd_srcwidth * 256 / vidwnd_horizontalZoom;
 		if(vidwnd_verticalZoom > 0) vidwnd_srcheight = vidwnd_dstheight * vidwnd_verticalZoom / 256;
 #if defined(NP2_WIN)
@@ -6024,7 +6027,7 @@ int cirrusvga_drawGraphic(){
 	}
 
     if ((cirrusvga->sr[0x12] & CIRRUS_CURSOR_SHOW)){
-		int hwcur_x = cirrusvga->hw_cursor_x + cursot_ofs_x;
+//		int hwcur_x = cirrusvga->hw_cursor_x + cursot_ofs_x;
 		int hwcur_y = cirrusvga->hw_cursor_y + cursot_ofs_y;
 		// GA-98NB用 カーソル位置調整
 		if((np2clvga.gd54xxtype & CIRRUS_98ID_GA98NBMASK) == CIRRUS_98ID_GA98NBIC){
@@ -6055,18 +6058,18 @@ int cirrusvga_drawGraphic(){
 		}else{
 			//HPALETTE oldCurPalette;
 			int cursize = 32;
-			int x, y;
-			int x1, x2, h, w;
+//			int x, y;
+//			int x1, x2, h, w;
 			//unsigned int basecolor;
-			unsigned int color0, color1;
-			uint8_t *d1 = cirrusvga->vram_ptr;
-			uint8_t *palette, *src, *base;
-			uint32_t_ *dst;
-			uint32_t_ content;
-			uint32_t_ colortmp;
-			const uint8_t *plane0, *plane1;
-			int b0, b1;
-			int poffset;
+//			unsigned int color0, color1;
+//			uint8_t *d1 = cirrusvga->vram_ptr;
+//			uint8_t *palette, *src, *base;
+//			uint32_t_ *dst;
+//			uint32_t_ content;
+//			uint32_t_ colortmp;
+//			const uint8_t *plane0, *plane1;
+//			int b0, b1;
+//			int poffset;
 			if (cirrusvga->sr[0x12] & CIRRUS_CURSOR_LARGE) {
 				cursize = 64;
 			}
@@ -6588,16 +6591,16 @@ static REG8 IOINPCALL cirrusvga_iff82(UINT port) {
 }
 
 int cirrusvga_reg0904 = 0x00;
-static void IOOUTCALL cirrusvga_o0904(UINT port, REG8 dat) {
-	TRACEOUT(("CIRRUS VGA: out %04X d=%02X", port, dat));
-	cirrusvga_reg0904 = dat;
-	(void)port;
-	(void)dat;
-}
-static REG8 IOINPCALL cirrusvga_i0904(UINT port) {
-	TRACEOUT(("CIRRUS VGA: inp %04X", port));
-	return cirrusvga_reg0904;
-}
+//static void IOOUTCALL cirrusvga_o0904(UINT port, REG8 dat) {
+//	TRACEOUT(("CIRRUS VGA: out %04X d=%02X", port, dat));
+//	cirrusvga_reg0904 = dat;
+//	(void)port;
+//	(void)dat;
+//}
+//static REG8 IOINPCALL cirrusvga_i0904(UINT port) {
+//	TRACEOUT(("CIRRUS VGA: inp %04X", port));
+//	return cirrusvga_reg0904;
+//}
 
 // WAB, WSN用
 static void cirrusvga_setAutoWABID() {
@@ -6707,7 +6710,7 @@ static REG8 IOINPCALL cirrusvga_i40e1(UINT port) {
 }
 static void IOOUTCALL cirrusvga_o40e1(UINT port, REG8 dat) {
 	if((np2clvga.gd54xxtype & CIRRUS_98ID_AUTOMSK) == CIRRUS_98ID_AUTOMSK || 
-		(np2clvga.defgd54xxtype & CIRRUS_98ID_AUTOMSK) == CIRRUS_98ID_AUTOMSK && (np2clvga.gd54xxtype == CIRRUS_98ID_Xe10 || np2clvga.gd54xxtype == CIRRUS_98ID_PCI)){ // 強制変更を許す
+       ((np2clvga.defgd54xxtype & CIRRUS_98ID_AUTOMSK) == CIRRUS_98ID_AUTOMSK && (np2clvga.gd54xxtype == CIRRUS_98ID_Xe10 || np2clvga.gd54xxtype == CIRRUS_98ID_PCI))){ // 強制変更を許す
 		cirrusvga_setAutoWABID();
 	}
 	cirrusvga_wab_40e1 = dat;

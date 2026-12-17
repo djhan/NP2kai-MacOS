@@ -46,7 +46,7 @@ static void trace_fmt_ex(const char *fmt, ...)
 
 #define G_OPL3_INDEX	1
 
-static const UINT8 sb16base[] = {0xd2,0xd4,0xd6,0xd8,0xda,0xdc,0xde};
+//static const UINT8 sb16base[] = {0xd2,0xd4,0xd6,0xd8,0xda,0xdc,0xde};
 
 static UINT8 seq[] = {0x60, 0x80, 0xff, 0x21}; // XXX: Win2kドライバのチェックを通すためだけの暫定シーケンス
 static int forceopl3mode = 0;
@@ -105,18 +105,18 @@ static int seqpos = 0;
 static int samplerate;
 #endif
 
-static void IOOUTCALL sb16_o0400(UINT port, REG8 dat) {
-	port = dat;
-}
-static void IOOUTCALL sb16_o0500(UINT port, REG8 dat) {
-	port = dat;
-}
-static void IOOUTCALL sb16_o0600(UINT port, REG8 dat) {
-	port = dat;
-}
-static void IOOUTCALL sb16_o0700(UINT port, REG8 dat) {
-	port = dat;
-}
+//static void IOOUTCALL sb16_o0400(UINT port, REG8 dat) {
+//	port = dat;
+//}
+//static void IOOUTCALL sb16_o0500(UINT port, REG8 dat) {
+//	port = dat;
+//}
+//static void IOOUTCALL sb16_o0600(UINT port, REG8 dat) {
+//	port = dat;
+//}
+//static void IOOUTCALL sb16_o0700(UINT port, REG8 dat) {
+//	port = dat;
+//}
 static void IOOUTCALL sb16_o8000(UINT port, REG8 dat) {
 	/* MIDI Data Port */
 //	TRACEOUT(("SB16-midi commands: %.2x", dat));
@@ -213,18 +213,18 @@ static void IOOUTCALL sb16_o2900(UINT port, REG8 dat) {
 	opl3_writeRegister(&g_opl3[G_OPL3_INDEX], g_opl3[G_OPL3_INDEX].s.addrl, dat); // Key Display用
 }
 
-static REG8 IOINPCALL sb16_i0400(UINT port) {
-	return 0xff;
-}
-static REG8 IOINPCALL sb16_i0500(UINT port) {
-	return 0;
-}
-static REG8 IOINPCALL sb16_i0600(UINT port) {
-	return 0;
-}
-static REG8 IOINPCALL sb16_i0700(UINT port) {
-	return 0;
-}
+//static REG8 IOINPCALL sb16_i0400(UINT port) {
+//	return 0xff;
+//}
+//static REG8 IOINPCALL sb16_i0500(UINT port) {
+//	return 0;
+//}
+//static REG8 IOINPCALL sb16_i0600(UINT port) {
+//	return 0;
+//}
+//static REG8 IOINPCALL sb16_i0700(UINT port) {
+//	return 0;
+//}
 static REG8 IOINPCALL sb16_i8000(UINT port) {
 	/* Midi Port */
 	//if(g_sb16.dsp_info.uartmode){
@@ -486,9 +486,9 @@ static void SOUNDCALL opl3gen_getpcm(void* opl3, SINT32 *pcm, UINT count) {
 }
 
 static void SOUNDCALL opl3gen_getpcm_dummy(void* opl3, SINT32* pcm, UINT count) {
-	UINT i;
+//	UINT i;
 	INT16* buf[4];
-	INT16 s1l, s1r, s2l, s2r;
+//	INT16 s1l, s1r, s2l, s2r;
 	buf[0] = oplfm_s1ls;
 	buf[1] = oplfm_s1rs;
 	buf[2] = oplfm_s2ls;

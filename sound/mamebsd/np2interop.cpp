@@ -191,7 +191,7 @@ int YMF262FlagSave(void *chipptr, void *dstbuf) {
     memcpy(dstbuf, &(buffer[0]), buffer.size());
   }
 
-  return buffer.size();
+  return (int)buffer.size();
 }
 int YMF262FlagLoad(void *chipptr, void *srcbuf, int size) {
   if (!chipptr)
@@ -207,7 +207,7 @@ int YMF262FlagLoad(void *chipptr, void *srcbuf, int size) {
   std::vector<uint8_t> dummybuffer;
   ymfm::ymfm_saved_state saver(dummybuffer, true);
   chipcore.save_restore(saver);
-  const int fmbufsize = dummybuffer.size();
+  const int fmbufsize = (const int)dummybuffer.size();
   dummybuffer.insert(dummybuffer.end(), (uint8_t *)&chipbsd->m_data,
                      (uint8_t *)(&chipbsd->m_data + 1));
 
@@ -221,7 +221,7 @@ int YMF262FlagLoad(void *chipptr, void *srcbuf, int size) {
     if (ret)
       return ret;
 
-    return dummybuffer.size();
+    return (int)dummybuffer.size();
   }
 
   // データ読み取りバッファへ送る
@@ -237,7 +237,7 @@ int YMF262FlagLoad(void *chipptr, void *srcbuf, int size) {
   // 再生サンプリングレートはsoundcfgに合わせる
   chipbsd->m_data.playrate = soundcfg.rate;
 
-  return dummybuffer.size();
+  return (int)dummybuffer.size();
 }
 
 #define OPL3_VOLUME_ADJUST 2

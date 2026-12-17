@@ -127,7 +127,7 @@ sw_float32_t
     if ( ! expC ) {
         if ( ! sigC ) {
             expZ = expProd - 1;
-            sigZ = softfloat_shortShiftRightJam64( sigProd, 31 );
+            sigZ = (uint_fast32_t)softfloat_shortShiftRightJam64( sigProd, 31 );
             goto roundPack;
         }
         normExpSig = softfloat_normSubnormalF32Sig( sigC );
@@ -143,14 +143,14 @@ sw_float32_t
         *--------------------------------------------------------------------*/
         if ( expDiff <= 0 ) {
             expZ = expC;
-            sigZ = sigC + softfloat_shiftRightJam64( sigProd, 32 - expDiff );
+            sigZ = sigC + (uint_fast32_t)softfloat_shiftRightJam64( sigProd, 32 - expDiff );
         } else {
             expZ = expProd;
             sig64Z =
                 sigProd
                     + softfloat_shiftRightJam64(
                           (uint_fast64_t) sigC<<32, expDiff );
-            sigZ = softfloat_shortShiftRightJam64( sig64Z, 32 );
+            sigZ = (uint_fast32_t)softfloat_shortShiftRightJam64( sig64Z, 32 );
         }
         if ( sigZ < 0x40000000 ) {
             --expZ;
@@ -180,7 +180,7 @@ sw_float32_t
         expZ -= shiftDist;
         shiftDist -= 32;
         if ( shiftDist < 0 ) {
-            sigZ = softfloat_shortShiftRightJam64( sig64Z, -shiftDist );
+            sigZ = (uint_fast32_t)softfloat_shortShiftRightJam64( sig64Z, -shiftDist );
         } else {
             sigZ = (uint_fast32_t) sig64Z<<shiftDist;
         }

@@ -244,7 +244,7 @@ static REG8 scsibios_read(UINT type, SXSIDEV sxsi) {
   UINT r;
   UINT8 work[SXSIBIOS_WORKSIZE];
   FILEPOS posbase;
-  UINT8 oldAL = CPU_AL;
+//  UINT8 oldAL = CPU_AL;
 
   size = CPU_BX;
   if (!size) {
@@ -456,7 +456,7 @@ static const SXSIFUNC sasifunc[16] = {
 REG8 sasibios_operate(void) {
 
   UINT type;
-  SXSIDEV sxsi;
+  SXSIDEV sxsi = NULL;
 
   if (pccore.hddif & PCHDD_IDE) {
     type = SXSIBIOS_IDE;

@@ -32,7 +32,7 @@ unsigned GetTickCount()
         if(gettimeofday(&tv, NULL) != 0)
                 return 0;
 
-        return (tv.tv_sec * 1000) + (tv.tv_usec / 1000);
+        return ((unsigned int)tv.tv_sec * 1000) + ((unsigned int)tv.tv_usec / 1000);
 }
 #endif	/* _WIN32 */
 

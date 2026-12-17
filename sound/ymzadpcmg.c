@@ -89,7 +89,7 @@ static SINT32 SOUNDCALL ymzadpcm_decode_ymz_nibble(ADPCM ad, UINT data)
 int mmo_irqflag = 0;
 int mmo_playing = 0;
 int mmo_stoppending = 0;
-static UINT cpu_stream_bytes_since_irq = 0;
+//static UINT cpu_stream_bytes_since_irq = 0;
 
 static int SOUNDCALL ymzadpcm_cpugetnibble(ADPCM ad, UINT* data) {
 

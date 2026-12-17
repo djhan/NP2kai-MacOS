@@ -2,7 +2,7 @@
 
 #if 1
 #undef TRACEOUT
-#define TRACEOUT(s) (void)(s)
+#define TRACEOUT(s) ((void)0) // `(void)(s)` with a parenthesized arg list is a comma expression (-Wunused-value)
 // static void trace_fmt_ex(const char *fmt, ...)
 //{
 //	char stmp[2048];

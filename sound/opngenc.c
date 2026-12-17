@@ -63,11 +63,11 @@ void opngen_initialize(UINT rate)
 	SINT32	detune;
 	double	freq;
 
-	if (rate > (OPNA_CLOCK / 144.0))
+	if (rate > ((double)OPNA_CLOCK / 144.0))
 	{
 		ratebit = 0;
 	}
-	else if (rate > (OPNA_CLOCK / 288.0))
+	else if (rate > ((double)OPNA_CLOCK / 288.0))
 	{
 		ratebit = 1;
 	}
@@ -75,7 +75,7 @@ void opngen_initialize(UINT rate)
 	{
 		ratebit = 2;
 	}
-	opncfg.calc1024 = (SINT32)((FMDIV_ENT * (rate << ratebit) / (OPNA_CLOCK / 72.0)) + 0.5);
+	opncfg.calc1024 = (SINT32)((FMDIV_ENT * (rate << ratebit) / ((double)OPNA_CLOCK / 72.0)) + 0.5);
 
 	for (i = 0; i < EVC_ENT; i++)
 	{

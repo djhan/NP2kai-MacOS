@@ -293,7 +293,7 @@ void cs4231_datasend(REG8 dat) {
 
 // DMA再生開始・終了・中断時に呼ばれる（つもり）
 REG8 DMACCALL cs4231dmafunc(REG8 func) {
-	DMACH	dmach;
+//	DMACH	dmach;
 	SINT32	cnt;
 	switch(func) {
 		case DMAEXT_START:
@@ -457,7 +457,7 @@ UINT dmac_getdata_(DMACH dmach, UINT8 *buf, UINT offset, UINT size) {
 	REG8	channelbit;
 	UINT32	addr;
 	UINT	i;
-	SINT32	sampleirq = 0;			// 割り込みまでに必要なデータ転送数(byte)
+//	SINT32	sampleirq = 0;			// 割り込みまでに必要なデータ転送数(byte)
 	BOOL	autoinit;
 
 	lengsum = 0;

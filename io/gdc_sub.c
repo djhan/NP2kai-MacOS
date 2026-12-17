@@ -97,7 +97,7 @@ void gdcsub_initialize(void) {
 
 	for (i=0; i<=RT_TABLEMAX; i++) {
 		gdc_rt[i] = (UINT16)((double)(1 << RT_MULBIT) *
-				(1 - sqrt(1 - pow((0.70710678118654 * i) / RT_TABLEMAX, 2))));
+				(1 - sqrt(1 - pow((0.70710678118654 * i) / (double)RT_TABLEMAX, 2))));
 	}
 #endif
 }

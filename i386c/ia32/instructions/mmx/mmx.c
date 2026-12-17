@@ -218,7 +218,7 @@ void MMX_PACKSSWB(void)
 		srcregbuf.d[0] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
 		srcregbuf.d[1] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
 		srcreg1 = (INT16*)(&(FPU_STAT.reg[idx]));
-		srcreg2 = srcregbuf.w;
+		srcreg2 = (INT16*)srcregbuf.w;
 		dstreg = (INT8*)(&(FPU_STAT.reg[idx]));
 	}
 	for(i=0;i<4;i++){
@@ -270,7 +270,7 @@ void MMX_PACKSSDW(void)
 		srcregbuf.d[0] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
 		srcregbuf.d[1] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
 		srcreg1 = (INT32*)(&(FPU_STAT.reg[idx]));
-		srcreg2 = srcregbuf.d;
+		srcreg2 = (INT32*)srcregbuf.d;
 		dstreg = (INT16*)(&(FPU_STAT.reg[idx]));
 	}
 	for(i=0;i<2;i++){
@@ -323,7 +323,7 @@ void MMX_PACKUSWB(void)
 		srcregbuf.d[0] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
 		srcregbuf.d[1] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
 		srcreg1 = (INT16*)(&(FPU_STAT.reg[idx]));
-		srcreg2 = srcregbuf.w;
+		srcreg2 = (INT16*)srcregbuf.w;
 		dstreg = (UINT8*)(&(FPU_STAT.reg[idx]));
 	}
 	for(i=0;i<4;i++){
@@ -464,7 +464,7 @@ void MMX_PADDSB(void)
 		maddr = calc_ea_dst((op));
 		srcregbuf.d[0] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
 		srcregbuf.d[1] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
-		srcreg = srcregbuf.b;
+		srcreg = (INT8*)srcregbuf.b;
 	}
 	dstreg = (INT8*)(&(FPU_STAT.reg[idx]));
 	
@@ -501,7 +501,7 @@ void MMX_PADDSW(void)
 		maddr = calc_ea_dst((op));
 		srcregbuf.d[0] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
 		srcregbuf.d[1] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
-		srcreg = srcregbuf.w;
+		srcreg = (INT16*)srcregbuf.w;
 	}
 	dstreg = (INT16*)(&(FPU_STAT.reg[idx]));
 	
@@ -834,7 +834,7 @@ void MMX_PCMPGTB(void)
 		maddr = calc_ea_dst((op));
 		srcregbuf.d[0] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
 		srcregbuf.d[1] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
-		srcreg = srcregbuf.b;
+		srcreg = (INT8*)srcregbuf.b;
 	}
 	dstreg = (INT8*)(&(FPU_STAT.reg[idx]));
 	
@@ -868,7 +868,7 @@ void MMX_PCMPGTW(void)
 		maddr = calc_ea_dst((op));
 		srcregbuf.d[0] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
 		srcregbuf.d[1] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
-		srcreg = srcregbuf.w;
+		srcreg = (INT16*)srcregbuf.w;
 	}
 	dstreg = (INT16*)(&(FPU_STAT.reg[idx]));
 	
@@ -902,7 +902,7 @@ void MMX_PCMPGTD(void)
 		maddr = calc_ea_dst((op));
 		srcregbuf.d[0] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
 		srcregbuf.d[1] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
-		srcreg = srcregbuf.d;
+		srcreg = (INT32*)srcregbuf.d;
 	}
 	dstreg = (INT32*)(&(FPU_STAT.reg[idx]));
 	
@@ -939,7 +939,7 @@ void MMX_PMADDWD(void)
 		maddr = calc_ea_dst((op));
 		srcregbuf.d[0] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
 		srcregbuf.d[1] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
-		srcreg = srcregbuf.w;
+		srcreg = (INT16*)srcregbuf.w;
 	}
 	dstreg = (INT16*)(&(FPU_STAT.reg[idx]));
 	dstreg32 = (INT32*)(&(FPU_STAT.reg[idx]));
@@ -973,7 +973,7 @@ void MMX_PMULHW(void)
 		maddr = calc_ea_dst((op));
 		srcregbuf.d[0] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
 		srcregbuf.d[1] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
-		srcreg = srcregbuf.w;
+		srcreg = (INT16*)srcregbuf.w;
 	}
 	dstreg = (INT16*)(&(FPU_STAT.reg[idx]));
 	
@@ -1003,7 +1003,7 @@ void MMX_PMULLW(void)
 		maddr = calc_ea_dst((op));
 		srcregbuf.d[0] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
 		srcregbuf.d[1] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
-		srcreg = srcregbuf.w;
+		srcreg = (INT16*)srcregbuf.w;
 	}
 	dstreg = (INT16*)(&(FPU_STAT.reg[idx]));
 	
@@ -1520,7 +1520,7 @@ void MMX_PSUBSB(void)
 		maddr = calc_ea_dst((op));
 		srcregbuf.d[0] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
 		srcregbuf.d[1] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
-		srcreg = srcregbuf.b;
+		srcreg = (INT8*)srcregbuf.b;
 	}
 	dstreg = (INT8*)(&(FPU_STAT.reg[idx]));
 	
@@ -1557,7 +1557,7 @@ void MMX_PSUBSW(void)
 		maddr = calc_ea_dst((op));
 		srcregbuf.d[0] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
 		srcregbuf.d[1] = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
-		srcreg = srcregbuf.w;
+		srcreg = (INT16*)srcregbuf.w;
 	}
 	dstreg = (INT16*)(&(FPU_STAT.reg[idx]));
 	

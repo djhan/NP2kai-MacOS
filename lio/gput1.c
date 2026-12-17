@@ -329,13 +329,13 @@ static UINT getputplanemask(const _GLIO *lio) {
 	return((lio->draw.flag & LIODRAW_4BPP)?0x0f:0x07);
 }
 
-static UINT getputplanes(const _GLIO *lio) {
-
-	if (lio->draw.flag & LIODRAW_MONO) {
-		return(1);
-	}
-	return((lio->draw.flag & LIODRAW_4BPP)?4:3);
-}
+//static UINT getputplanes(const _GLIO *lio) {
+//
+//	if (lio->draw.flag & LIODRAW_MONO) {
+//		return(1);
+//	}
+//	return((lio->draw.flag & LIODRAW_4BPP)?4:3);
+//}
 
 static REG8 putsub(GLIO lio, const LIOPUT *lput) {
 

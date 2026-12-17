@@ -192,7 +192,7 @@ static void IOOUTCALL prt_o14b(UINT port, REG8 dat) {
 }
 static void IOOUTCALL prt_o14c(UINT port, REG8 dat) {
 
-  COMMNG prt;
+//  COMMNG prt;
 
   // if ((i149Data & 0x10)) return;
 

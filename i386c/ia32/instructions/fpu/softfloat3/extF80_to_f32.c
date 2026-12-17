@@ -74,7 +74,8 @@ sw_float32_t extF80_to_f32( sw_extFloat80_t a )
     }
     /*------------------------------------------------------------------------
     *------------------------------------------------------------------------*/
-    sig32 = softfloat_shortShiftRightJam64( sig, 33 );
+    /* A 64-bit sig shifted right by 33 (jam bit included) always fits in 32 bits. */
+    sig32 = (uint_fast32_t)softfloat_shortShiftRightJam64( sig, 33 );
     if ( ! (exp | sig32) ) {
         uiZ = packToF32UI( sign, 0, 0 );
         goto uiZ;

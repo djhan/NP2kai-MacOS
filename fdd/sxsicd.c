@@ -166,10 +166,10 @@ BRESULT sxsicd_readraw(SXSIDEV sxsi, FILEPOS pos, void *buf) {
 
 UINT sxsicd_readraw_forhash(SXSIDEV sxsi, UINT uSecNo, UINT8 *pu8Buf, UINT* puSize) {
   UINT    uRes = 0;
-  CDINFO  cdinfo;
-  FILEH   fh;
+  CDINFO  cdinfo = NULL;
+  FILEH   fh = NULL;
   FILEPOS fpos;
-  UINT16  secsize;
+  UINT16  secsize = 0;
   UINT    i;
   UINT32  secs;
 

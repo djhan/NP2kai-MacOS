@@ -55,7 +55,7 @@ sw_float32_t ui64_to_f32( uint64_t a )
     } else {
         shiftDist += 7;
         sig =
-            (shiftDist < 0) ? softfloat_shortShiftRightJam64( a, -shiftDist )
+            (shiftDist < 0) ? (uint_fast32_t)softfloat_shortShiftRightJam64( a, -shiftDist )
                 : (uint_fast32_t) a<<shiftDist;
         return softfloat_roundPackToF32( 0, 0x9C - shiftDist, sig );
     }

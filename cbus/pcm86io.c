@@ -225,7 +225,7 @@ REG8 IOINPCALL pcm86_ia466(UINT port) {
 	UINT64	cnt;
 	UINT64	stepclock;
 	REG8	ret;
-	int smpsize[0x8] = { 0, 2, 2, 4, 0, 1, 1, 2 };
+//	int smpsize[0x8] = { 0, 2, 2, 4, 0, 1, 1, 2 };
 
 	stepclock = g_pcm86.stepclock;
 

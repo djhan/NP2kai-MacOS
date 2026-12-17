@@ -777,7 +777,7 @@ void OPNABase::SetADPCMBReg(uint addr, uint data)
 				memaddr = startaddr;
 			else
 				ResetCPUADPCM();
-			adpcmx = 0, adpcmd = 127;
+            static_cast<void>(adpcmx = 0), adpcmd = 127;
 			adpcmout = 0;
 			apout0 = 0;
 			apout1 = 0;
@@ -1139,7 +1139,7 @@ int OPNABase::ReadRAMN()
 		{
 			memaddr = startaddr;
 			data = adpcmx;
-			adpcmx = 0, adpcmd = 127;
+            static_cast<void>(adpcmx = 0), adpcmd = 127;
 			return data;
 		}
 		else
@@ -1217,7 +1217,7 @@ void OPNABase::ADPCMBMix(Sample* dest, uint count)
 			{
 				if (adplc < 0)
 				{
-					apout0 = apout1, apout1 = 0;
+                    static_cast<void>(apout0 = apout1), apout1 = 0;
 					adplc += 8192;
 				}
 				int s = (adplc * apout1) >> 13;
@@ -1659,7 +1659,8 @@ void OPNA::RhythmMix(Sample* buffer, uint count)
 		for (int i=0; i<6; i++)
 		{
 			Rhythm& r = rhythm[i];
-			if ((rhythmkey & (1 << i)) && r.level < 128)
+			// `r.level`은 `int8`(0~31)이므로 `< 128` 비교 없이 키 온 상태만 확인한다.
+			if (rhythmkey & (1 << i))
 			{
 				int db = Limit(rhythmtl+rhythmtvol+r.level+r.volume, 127, -31);
 				int vol = tltable[FM_TLPOS+(db << (FM_TLBITS-7))] >> 4;
@@ -1917,7 +1918,7 @@ void OPNB::SetReg(uint addr, uint data)
 		{
 			adpcmplay = true;
 			memaddr = startaddr;
-			adpcmx = 0, adpcmd = 127;
+            static_cast<void>(adpcmx = 0), adpcmd = 127;
 			adplc = 0;
 		}
 		if (data & 1)
@@ -2029,7 +2030,8 @@ void OPNB::ADPCMAMix(Sample* buffer, uint count)
 		for (int i=0; i<6; i++)
 		{
 			ADPCMA& r = adpcma[i];
-			if ((adpcmakey & (1 << i)) && r.level < 128)
+			// `r.level`은 `int8`(0~31)이므로 `< 128` 비교 없이 키 온 상태만 확인한다.
+			if (adpcmakey & (1 << i))
 			{
 				uint maskl = r.pan & 2 ? -1 : 0;
 				uint maskr = r.pan & 1 ? -1 : 0;

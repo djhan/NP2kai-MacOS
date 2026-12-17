@@ -15,7 +15,8 @@
 
 #if 1
 #undef	TRACEOUT
-#define	TRACEOUT(s)	(void)(s)
+/// 괄호 인자 목록이 쉼표 연산자로 평가되어 발생하는 `-Wunused-value` 경고를 방지하기 위해 `((void)0)`으로 비활성화한다.
+#define	TRACEOUT(s)	((void)0)
 #endif	/* 0 */
 
 static int fdc_lasttreg[4] = {0}; // 暫定：Win用　Seek後にはtregをfdc.Cで更新　本当はfdc構造体の中に入れるべき
@@ -63,10 +64,10 @@ static void fdc_interruptreset(void) {
 	fdc.intreq = FALSE;
 }
 
-static BOOL fdc_isfdcinterrupt(void) {
-
-	return(fdc.intreq);
-}
+//static BOOL fdc_isfdcinterrupt(void) {
+//
+//	return(fdc.intreq);
+//}
 
 REG8 DMACCALL fdc_dmafunc(REG8 func) {
 
@@ -825,7 +826,7 @@ static void FDC_Seek(void) {							// cmd: 0f
 				fdc.int_stat[fdc.us] |= FDCRLT_IC0 | FDCRLT_NR;
 			}
 			else {
-				UINT8 sdiff = fdc.cmds[1] - fdc.ncn;
+//				UINT8 sdiff = fdc.cmds[1] - fdc.ncn;
 				fdc.ncn = fdc.cmds[1];
 				fdc.treg[fdc.us] = fdc.ncn;
 				fdc.R = 1;

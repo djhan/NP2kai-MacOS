@@ -28,7 +28,7 @@ static void trace_fmt_ex(const char *fmt, ...)
 #define	TRACEOUT(s)	trace_fmt_ex s
 #else
 #undef	TRACEOUT
-#define	TRACEOUT(s)	(void)(s)
+#define	TRACEOUT(s)	((void)0)	/* 콤마 연산자(-Wunused-value) 경고 방지 */
 #endif	/* 1 */
 
 /* サンプリングレートに8掛けた物 */
@@ -148,7 +148,7 @@ void pcm86_cb(NEVENTITEM item)
 		//		RECALC_NOWCLKP;
 
 		adjustbuf = (SINT32)(((SINT64)pcm86->virbuf * 4 + pcm86->realbuf) / 5);
-		if (pcm86->virbuf <= pcm86->fifosize || pcm86->realbuf > pcm86->stepmask && adjustbuf <= pcm86->fifosize)
+        if (pcm86->virbuf <= pcm86->fifosize || (pcm86->realbuf > pcm86->stepmask && adjustbuf <= pcm86->fifosize))
 		{
 			pcm86->reqirq = 0;
 			pcm86->irqflag = 1;
@@ -459,7 +459,7 @@ void SOUNDCALL pcm86gen_checkbuf(PCM86 pcm86, UINT nCount)
 		bufunferflag = 0;
 	}
 
-	lastClock = curClock;
+	lastClock = (UINT32)curClock;
 }
 
 BOOL pcm86gen_intrq(int fromFMTimer)
@@ -479,7 +479,7 @@ BOOL pcm86gen_intrq(int fromFMTimer)
 	}
 	if (!nevent_iswork(NEVENT_86PCM)) {
 		sound_sync();
-		if (!(pcm86->irqflag) && (pcm86->virbuf <= pcm86->fifosize || pcm86->realbuf > pcm86->stepmask && pcm86->realbuf <= pcm86->fifosize))
+        if (!(pcm86->irqflag) && (pcm86->virbuf <= pcm86->fifosize || (pcm86->realbuf > pcm86->stepmask && pcm86->realbuf <= pcm86->fifosize)))
 		{
 			//pcm86->reqirq = 0;
 			pcm86->irqflag = 1;

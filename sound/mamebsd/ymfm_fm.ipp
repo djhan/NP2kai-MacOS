@@ -310,7 +310,7 @@ inline uint32_t opm_key_code_to_phase_step(uint32_t block_freq, int32_t delta)
 		{
 			eff_freq -= 768;
 			if (eff_freq >= 768)
-				block++, eff_freq -= 768;
+                static_cast<void>(block++), eff_freq -= 768;
 			if (block++ >= 7)
 				return s_phase_step[767];
 		}

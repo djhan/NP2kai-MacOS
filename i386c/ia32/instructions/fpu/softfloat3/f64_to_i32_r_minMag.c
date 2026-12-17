@@ -86,7 +86,7 @@ int_fast32_t f64_to_i32_r_minMag( sw_float64_t a, bool exact )
     /*------------------------------------------------------------------------
     *------------------------------------------------------------------------*/
     sig |= UINT64_C( 0x0010000000000000 );
-    absZ = sig>>shiftDist;
+    absZ = (uint_fast32_t)sig>>shiftDist;
     if ( exact && ((uint_fast64_t) (uint_fast32_t) absZ<<shiftDist != sig) ) {
         softfloat_exceptionFlags |= softfloat_flag_inexact;
     }

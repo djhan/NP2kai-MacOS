@@ -117,7 +117,7 @@ sw_float64_t f64_rem( sw_float64_t a, sw_float64_t b )
             if ( q ) rem -= sigB;
         }
     } else {
-        recip32 = softfloat_approxRecip32_1( sigB>>21 );
+        recip32 = softfloat_approxRecip32_1((uint32_t) sigB>>21 );
         /*--------------------------------------------------------------------
         | Changing the shift of `rem' here requires also changing the initial
         | subtraction from `expDiff'.

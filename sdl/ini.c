@@ -422,20 +422,20 @@ iwss_extend:
 	}
 }
 
-static void iniwrsetarg8(OEMCHAR *work, int size, const UINT8 *ptr, int arg) {
-
-	int		i;
-	OEMCHAR	tmp[8];
-
-	if (arg > 0) {
-		OEMSNPRINTF(tmp, sizeof(tmp), OEMTEXT("%.2x"), ptr[0]);
-		milstr_ncpy(work, tmp, size);
-	}
-	for (i=1; i<arg; i++) {
-		OEMSNPRINTF(tmp, sizeof(tmp), OEMTEXT("%.2x"), ptr[i]);
-		milstr_ncat(work, tmp, size);
-	}
-}
+//static void iniwrsetarg8(OEMCHAR *work, int size, const UINT8 *ptr, int arg) {
+//
+//	int		i;
+//	OEMCHAR	tmp[8];
+//
+//	if (arg > 0) {
+//		OEMSNPRINTF(tmp, sizeof(tmp), OEMTEXT("%.2x"), ptr[0]);
+//		milstr_ncpy(work, tmp, size);
+//	}
+//	for (i=1; i<arg; i++) {
+//		OEMSNPRINTF(tmp, sizeof(tmp), OEMTEXT("%.2x"), ptr[i]);
+//		milstr_ncat(work, tmp, size);
+//	}
+//}
 
 static const OEMCHAR *
 iniwrinterp(UINT8 interp)
@@ -984,7 +984,7 @@ calc_index(const INITBL *p)
 	UINT idx;
 
 	if (p) {
-		offset = (const OEMCHAR *)p - (const OEMCHAR *)iniitem;
+		offset = (UINT)((const OEMCHAR *)p - (const OEMCHAR *)iniitem);
 		if ((offset % sizeof(iniitem[0])) == 0) {
 			idx = offset / sizeof(iniitem[0]);
 			if (idx < INIITEMS) {

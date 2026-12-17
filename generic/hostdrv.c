@@ -1747,7 +1747,7 @@ static void ext_openfile(INTRST intrst)
 	UINT		mode;
 	BOOL		create;
 	REG16 		act;
-	REG16		cx;
+    REG16		cx = 0;
 	FILEH		fh;
 	HDRVHANDLE	hdf;
 

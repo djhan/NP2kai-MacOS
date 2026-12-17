@@ -16,7 +16,7 @@ const OEMCHAR str_index[] = OEMTEXT("INDEX");
 
 static const OEMCHAR str_file[] = OEMTEXT("FILE");
 static const OEMCHAR str_binary[] = OEMTEXT("BINARY");
-static const OEMCHAR str_wave[] = OEMTEXT("WAVE");
+//static const OEMCHAR str_wave[] = OEMTEXT("WAVE");
 //static const OEMCHAR str_track[] = OEMTEXT("TRACK");
 static const OEMCHAR str_pregap[] = OEMTEXT("PREGAP");
 //static const OEMCHAR str_index[] = OEMTEXT("INDEX");

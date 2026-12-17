@@ -31,14 +31,14 @@ static UINT cbuspnp_card_count(void)
 	return count;
 }
 
-static const char *cbuspnp_card_name(UINT slot)
-{
-	if ((slot < CBUSPNP_MAX_CARDS) && (s_cards[slot] != NULL) &&
-		(s_cards[slot]->name != NULL)) {
-		return s_cards[slot]->name;
-	}
-	return "C-Bus PnP";
-}
+//static const char *cbuspnp_card_name(UINT slot)
+//{
+//	if ((slot < CBUSPNP_MAX_CARDS) && (s_cards[slot] != NULL) &&
+//		(s_cards[slot]->name != NULL)) {
+//		return s_cards[slot]->name;
+//	}
+//	return "C-Bus PnP";
+//}
 
 static int cbuspnp_find_isolation_card(void)
 {

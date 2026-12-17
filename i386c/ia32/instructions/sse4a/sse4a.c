@@ -66,27 +66,6 @@ SSE4a_setTag(void)
 {
 }
 
-static INLINE void
-MMX_setTag(void)
-{
-	int i;
-	
-	if(!FPU_STAT.mmxenable){
-		FPU_STAT.mmxenable = 1;
-		//FPU_CTRLWORD = 0x27F;
-		for (i = 0; i < FPU_REG_NUM; i++) {
-			FPU_STAT.tag[i] = TAG_Valid;
-#ifdef SUPPORT_FPU_DOSBOX2
-			FPU_STAT.int_regvalid[i] = 0;
-#endif
-			FPU_STAT.reg[i].ul.ext = 0xffff;
-		}
-	}
-	FPU_STAT_TOP = 0;
-	FPU_STATUSWORD &= ~0x3800;
-	FPU_STATUSWORD |= (FPU_STAT_TOP&7)<<11;
-}
-
 /*
  * SSE4a interface
  */
@@ -114,27 +93,27 @@ static INLINE void SSE_PART_GETDATA1DATA2_PD(double **data1, double **data2, dou
 	}
 }
 
-static INLINE void MMX_PART_GETDATA1DATA2_PD(float **data1, float **data2, float *data2buf){
-	UINT32 op;
-	UINT idx, sub;
-	
-	SSE4a_check_NM_EXCEPTION();
-	SSE4a_setTag();
-	CPU_SSE4AWORKCLOCK;
-	GET_MODRM_PCBYTE((op));
-	idx = (op >> 3) & 7;
-	sub = (op & 7);
-	*data1 = (float*)(&(FPU_STAT.reg[idx]));
-	if ((op) >= 0xc0) {
-		*data2 = (float*)(&(FPU_STAT.reg[sub]));
-	} else {
-		UINT32 maddr;
-		maddr = calc_ea_dst((op));
-		*((UINT32*)(data2buf+ 0)) = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
-		*((UINT32*)(data2buf+ 1)) = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
-		*data2 = data2buf;
-	}
-}
+//static INLINE void MMX_PART_GETDATA1DATA2_PD(float **data1, float **data2, float *data2buf){
+//	UINT32 op;
+//	UINT idx, sub;
+//	
+//	SSE4a_check_NM_EXCEPTION();
+//	SSE4a_setTag();
+//	CPU_SSE4AWORKCLOCK;
+//	GET_MODRM_PCBYTE((op));
+//	idx = (op >> 3) & 7;
+//	sub = (op & 7);
+//	*data1 = (float*)(&(FPU_STAT.reg[idx]));
+//	if ((op) >= 0xc0) {
+//		*data2 = (float*)(&(FPU_STAT.reg[sub]));
+//	} else {
+//		UINT32 maddr;
+//		maddr = calc_ea_dst((op));
+//		*((UINT32*)(data2buf+ 0)) = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr);
+//		*((UINT32*)(data2buf+ 1)) = cpu_vmemoryread_d(CPU_INST_SEGREG_INDEX, maddr + 4);
+//		*data2 = data2buf;
+//	}
+//}
 
 void SSE4a_MOVNTSD(void)
 {
@@ -203,9 +182,9 @@ void SSE4a_MOVNTSS(void)
 }
 void SSE4a_INSERTQimm(void)
 {
-	UINT32 op, op2, op3;
-	UINT idx, sub;
-	UINT32 madr;
+	UINT32 /*op,*/ op2, op3;
+//	UINT idx, sub;
+//	UINT32 madr;
 	UINT64 data2buf[2];
 	UINT64* data1, * data2;
 	UINT64 bitrangedx;
@@ -220,9 +199,9 @@ void SSE4a_INSERTQimm(void)
 }
 void SSE4a_INSERTQxmm(void)
 {
-	UINT32 op, op2, op3;
-	UINT idx, sub;
-	UINT32 madr;
+	UINT32 /*op,*/ op2, op3;
+//	UINT idx, sub;
+//	UINT32 madr;
 	UINT64 data2buf[2];
 	UINT64* data1, * data2;
 	UINT64 bitrangedx;
@@ -237,9 +216,9 @@ void SSE4a_INSERTQxmm(void)
 }
 void SSE4a_EXTRQimm(void)
 {
-	UINT32 op, op2, op3;
-	UINT idx, sub;
-	UINT32 madr;
+	UINT32 /*op,*/ op2, op3;
+//	UINT idx, sub;
+//	UINT32 madr;
 	UINT64 data2buf[2];
 	UINT64* data1, * data2;
 	UINT64 bitrangedx;
@@ -254,9 +233,9 @@ void SSE4a_EXTRQimm(void)
 }
 void SSE4a_EXTRQxmm(void)
 {
-	UINT32 op, op2, op3;
-	UINT idx, sub;
-	UINT32 madr;
+	UINT32 /*op,*/ op2, op3;
+//	UINT idx, sub;
+//	UINT32 madr;
 	UINT64 data2buf[2];
 	UINT64* data1, * data2;
 	UINT64 bitrangedx;

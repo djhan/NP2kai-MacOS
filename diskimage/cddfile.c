@@ -207,8 +207,8 @@ long issec(FILEH fh, _CDTRK *trk, UINT trks) {
 			return(-1);
 		}
 		else {
-			trk[0].end_sec = total - 1;
-			trk[0].sectors = total;
+			trk[0].end_sec = (UINT32)total - 1;
+			trk[0].sectors = (UINT32)total;
 			return(total);
 		}
 	}
@@ -296,8 +296,8 @@ long set_trkinfo(FILEH fh, _CDTRK *trk, UINT trks, FILELEN imagesize) {
 			return(-1);
 		}
 		else {
-			trk[0].end_sec = total - 1;
-			trk[0].sectors = total;
+			trk[0].end_sec = (UINT32)total - 1;
+			trk[0].sectors = (UINT32)total;
 			return(total);
 		}
 	}

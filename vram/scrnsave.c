@@ -260,15 +260,15 @@ SCRNSAVE scrnsave_create(void)
 	UINT8		*datatext;
 	UINT8		*datagrph;
 	void		(*mix)(PALNUM *dest, const UINT8 *src1, const UINT8 *src2, const int src1ofs);
-	PALNUM		*s;
-	UINT		pals;
-	PALNUM		remap[NP2PAL_MAX];
-	UINT8		remapflag[NP2PAL_MAX];
-	int			x;
-	int			y;
-	PALNUM		col;
-	BMPPAL		curpal;
-	UINT		pos;
+//	PALNUM		*s;
+//	UINT		pals;
+//	PALNUM		remap[NP2PAL_MAX];
+//	UINT8		remapflag[NP2PAL_MAX];
+//	int			x;
+//	int			y;
+//	PALNUM		col;
+//	BMPPAL		curpal;
+//	UINT		pos;
 	uint8_t*	dirty[SURFACE_HEIGHT];
 	int			normaldisp = 0;
 

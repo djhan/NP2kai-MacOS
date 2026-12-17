@@ -118,9 +118,9 @@ static const UINT8 EXCV_GSRESET[] = {
 static const UINT8 EXCV_XGRESET[] = {
 	0xf0, 0x43, 0x10, 0x4c, 0x00, 0x00, 0x7e, 0x00, 0xf7
 };
-static const UINT8 EXCV_GMVOLUME[] = {
-	0xf0, 0x7f, 0x7f, 0x04, 0x01, 0x00, 0x00, 0xf7
-};
+//static const UINT8 EXCV_GMVOLUME[] = {
+//	0xf0, 0x7f, 0x7f, 0x04, 0x01, 0x00, 0x00, 0xf7
+//};
 
 enum {
 	MIDI_EXCLUSIVE		= 0xf0,
@@ -327,7 +327,7 @@ midi_write(CMMIDI midi, const UINT8 *cmd, UINT cnt)
 
 	for (;;) {
 		gettimeofday(&ct, NULL);
-		ds = ct.tv_sec - midi->hmidiout_nextstart.tv_sec;
+		ds = (int)ct.tv_sec - (int)midi->hmidiout_nextstart.tv_sec;
 		if (ds > 0)
 			break;
 		du = ct.tv_usec - midi->hmidiout_nextstart.tv_usec;
@@ -353,7 +353,7 @@ midi_write(CMMIDI midi, const UINT8 *cmd, UINT cnt)
 					rv = 0;
 			}
 #else	/* __LIBRETRO__ */
-			rv = write(midi->hmidiout, cmd + i, 1);
+			rv = (int)write(midi->hmidiout, cmd + i, 1);
 #endif	/* __LIBRETRO__ */
 		} while (rv != 1);
 	}

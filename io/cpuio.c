@@ -25,14 +25,14 @@ static void IOOUTCALL cpuio_of0(UINT port, REG8 dat) {
 	(void)dat;
 }
 
-static void IOINPCALL cpuio_of1(UINT port, REG8 dat) {
+//static void IOINPCALL cpuio_of1(UINT port, REG8 dat) {
 	
 //#ifdef SUPPORT_IDEIO
 //	ide_f0portread = 1;
 //#endif
-	(void)port;
-	(void)dat;
-}
+//	(void)port;
+//	(void)dat;
+//}
 
 static void IOOUTCALL cpuio_of2(UINT port, REG8 dat) {
 

@@ -255,8 +255,8 @@ void nevent_changeclock(UINT32 oldclock, UINT32 newclock)
 	UINT i;
 	NEVENTID id;
 	NEVENTITEM item;
-	SINT32 baseClock;
-	SINT32 remClock;
+//	SINT32 baseClock;
+//	SINT32 remClock;
 	
 #if defined(SUPPORT_MULTITHREAD)
 	nevent_enter_criticalsection();
@@ -287,8 +287,8 @@ void nevent_changeclock(UINT32 oldclock, UINT32 newclock)
 			}
 			else {
 				// I/O経由の場合はずれている場合あり。この場合はスケール
-				CPU_BASECLOCK = ((SINT64)CPU_BASECLOCK * newclock + oldclock / 2) / oldclock;
-				CPU_REMCLOCK = ((SINT64)CPU_REMCLOCK * newclock + oldclock / 2) / oldclock;
+				CPU_BASECLOCK = ((SINT32)CPU_BASECLOCK * newclock + oldclock / 2) / oldclock;
+				CPU_REMCLOCK = ((SINT32)CPU_REMCLOCK * newclock + oldclock / 2) / oldclock;
 			}
 		}
 	}

@@ -78,7 +78,7 @@ uint_fast32_t extF80_to_ui32_r_minMag( sw_extFloat80_t a, bool exact )
     }
     /*------------------------------------------------------------------------
     *------------------------------------------------------------------------*/
-    z = sig>>shiftDist;
+    z = (uint_fast32_t)sig>>shiftDist;
     if ( exact && ((uint_fast64_t) z<<shiftDist != sig) ) {
         softfloat_exceptionFlags |= softfloat_flag_inexact;
     }
