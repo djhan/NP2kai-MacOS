@@ -3273,12 +3273,13 @@
 					"third_party/nuked-sc55",
 				);
 				INFOPLIST_FILE = "sdl/macos/np2kai/np2kai-Info.plist";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.2;
-				MARKETING_VERSION = 0.2;
+				MARKETING_VERSION = 0.3;
 				OTHER_CFLAGS = (
 					"-Wno-implicit-function-declaration",
 					"-Wno-incompatible-pointer-types",
@@ -3410,12 +3411,13 @@
 					"third_party/nuked-sc55",
 				);
 				INFOPLIST_FILE = "sdl/macos/np2kai/np2kai-Info.plist";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.entertainment";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 27.2;
-				MARKETING_VERSION = 0.2;
+				MARKETING_VERSION = 0.3;
 				OTHER_CFLAGS = (
 					"-Wno-implicit-function-declaration",
 					"-Wno-incompatible-pointer-types",

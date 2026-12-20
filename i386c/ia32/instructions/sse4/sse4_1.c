@@ -25,7 +25,9 @@
 
 #include "compiler.h"
 #pragma GCC diagnostic ignored "-Wint-to-pointer-cast"
+#if defined(__GNUC__) && !defined(__clang__) && (__GNUC__ >= 7)
 #pragma GCC diagnostic ignored "-Wstringop-overflow"
+#endif
 
 #include <math.h>
 #include <float.h>

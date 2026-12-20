@@ -13,7 +13,7 @@
 * 네이티브 앱 아이콘 (고양이귀! 고양이귀! 고양이귀! 소리질러!!!!)
 * 메뉴에서 각종 기능 접근 가능.
 * GLSlang Shader 지원
-* CoreMIDI 지원
+* CoreMIDI 지원 + SC55 지원 내장
 
 ## 동작사양
 MacOS 27.2 이상에서 실행 가능합니다.
@@ -45,10 +45,11 @@ FONT.ROM
 
 CPU 아키텍쳐를 286으로 설정하고 대용량 NHD 이미지를 하드디스크로 지정하는 경우, `Disk/Use IDE Bios`를 꺼야 합니다. 이게 켜져 있으면 40MB 이하의 HDI 이미지만 정상적으로 부팅 가능합니다.
 
-`Screen/Screen Option/Shader` 에서 GLSlang 쉐이더를 적용할 수 있습니다. 쉐이더 파일은 `~/Library/Application Support/np2kai/shaders` 에 추가할 수 있습니다.
+`Screen/Screen Option/Shader` 에서 GLSlang 쉐이더를 적용할 수 있습니다. 쉐이더 파일은 `~/Library/Application Support/np2kai/shaders` 에 추가할 수 있습니다. Shader를 업데이트해서 이제 다양한 GLSlang 쉐이더를 자유롭게 사용할 수 있습니다.
 
 맥 Audio Midi Setting 에서 연결된 미디 장비가 있는 경우, `Device/Midi Output`에서 미디 장비를 연결할 수 있습니다. 이 옵션이 활성화되면 Pricess Maker 2 등에서 MIDI 음악을 재생하는 게 가능합니다.
-
+또한 YosAwed 씨의 [MPX68K](https://github.com/YosAwed/MPX68K) 프로젝트의 SC55 지원 기능을 추가했습니다. `Device/Midi Output/Choose SC55 Rom Folder...`를 실행해서 SC55의 롬 파일 4개가 들어있는 폴더를 선택하면 됩니다. 이후에는 `Device/Midi Output/SC55`를 체크하는 것만으로 기능을 껐다켰다 할 수 있습니다.
+ 
 `Device/Use Mac Keyboard Layout`이 켜져 있으면 현재 맥 키보드 레이아웃 기준으로 키 입력이 가능합니다. 이걸 끄면 PC98 키보드 레이아웃이 적용됩니다.
 `Device/Gamepad Option`에선 연결된 게임패드의 키 매핑이 가능합니다.
 
@@ -67,7 +68,7 @@ AI가 없었다면 제가 이렇게까지 만들진 못했을 겁니다. 궁금�
 * Native app icon (Cat ears! Cat ears! Cat ears! Scream it out!!!!)
 * Various features accessible from the menu.
 * GLSlang Shader support
-* CoreMIDI support
+* CoreMIDI support + Internal SC55 support
 
 ## Specification
 Runs on macOS 27.2 or later.
@@ -106,6 +107,7 @@ If you set the CPU architecture to 286 and assign a large NHD image as a hard di
 You can apply GLSlang shaders under `Screen/Screen Option/Shader`. Shader files can be added to `~/Library/Application Support/np2kai/shaders`.
 
 If you have MIDI devices connected in macOS Audio MIDI Setup, you can connect a MIDI device under `Device/Midi Output`. When this option is enabled, you can play MIDI music in games like Princess Maker 2.
+Additionally, SC55 support from YosAwed's [MPX68K](https://github.com/YosAwed/MPX68K) project has been added. Run `Device/Midi Output/Choose SC55 Rom Folder...` and select the folder containing the four SC55 ROM files. After that, you can toggle this feature on or off simply by checking or unchecking `Device/Midi Output/SC55`.
 
 When `Device/Use Mac Keyboard Layout` is turned on, key input follows your current Mac keyboard layout. Turning it off applies the PC98 keyboard layout.
 Under `Device/Gamepad Option`, you can map keys for a connected gamepad.
@@ -128,7 +130,7 @@ Without AI, I wouldn't have been able to build this far. If you have any questio
 * ネイティブアプリアイコン（猫耳！猫耳！猫耳！叫べぇぇぇ！！！！）
 * メニューから各種機能にアクセス可能。
 * GLSlang Shader 対応
-* CoreMIDI 対応
+* CoreMIDI 対応 + 内装のSC55
 
 ## 動作仕様
 macOS 27.2 以降で動作します。
@@ -167,6 +169,7 @@ CPUアーキテクチャを286に設定し、大容量のNHDイメージをハ�
 `Screen/Screen Option/Shader` からGLSlangシェーダーを適用できます。シェーダーファイルは `~/Library/Application Support/np2kai/shaders` に追加できます。
 
 MacのAudio MIDI設定で接続されているMIDI機器がある場合、`Device/Midi Output` からMIDI機器を接続できます。このオプションを有効にすると、プリンセスメーカー2などでMIDI音楽を再生できます。
+また、YosAwed氏の[MPX68K](https://github.com/YosAwed/MPX68K)プロジェクトにおけるSC55サポート機能を追加しました。Device/Midi Output/Choose SC55 Rom Folder...を実行し、4つのSC55用ROMファイルが入ったフォルダを選択してください。その後は、Device/Midi Output/SC55にチェックを入れるだけで機能のオン・オフを切り替えられます。
 
 `Device/Use Mac Keyboard Layout` がオンになっていると、現在のMacのキーボードレイアウト基準でキー入力ができます。これをオフにするとPC98のキーボードレイアウトが適用されます。
 `Device/Gamepad Option` では、接続したゲームパッドのキーマッピングが可能です。
@@ -179,6 +182,7 @@ AIがなかったらここまで作れなかったと思います。気になる
 
 ## Change Log
 
+- 2026-12-20: `SC-55` 기능 지원 및 OpenEmuShader 포크의 기능 업데이트.
 - 2026-12-17: `OpenEmu-Shaders` 포크(`v1.30.1`)로 공백 전용 `#pragma parameter` 설명 및 `parameters` 키 생략 프리셋 오버라이드를 지원하고, `third_party/OpenEmu-Shaders` 서브모듈을 제거해 Remote Swift Package(`XCFramework`) 연동으로 전환. 상세는 [Docs](Docs/openemu_shaders_spm_migration.md) 참조.
 - 2026-12-15: Xcode 27.2 기준 potential-bug 경고 4건 수정 (`wab.c` `-Wuninitialized`, `videofilter.c`/`sxsi.c` `-Wreturn-type` ×3). 상세는 [Docs](Docs/potential_bug_warnings_fix.md) 참조.
 - 2026-12-15: `sdl/dosio.c`의 `file_attr_c()` 무한 재귀 및 `debugsub386.c`의 `debugsub_flags()` 손상(업스트림 회귀) 수정. 빌드 경고 감소를 위해 `CLANG_WARN_STRICT_PROTOTYPES = NO` 설정 적용.
