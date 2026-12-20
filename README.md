@@ -49,6 +49,14 @@ CPU 아키텍쳐를 286으로 설정하고 대용량 NHD 이미지를 하드디�
 
 맥 Audio Midi Setting 에서 연결된 미디 장비가 있는 경우, `Device/Midi Output`에서 미디 장비를 연결할 수 있습니다. 이 옵션이 활성화되면 Pricess Maker 2 등에서 MIDI 음악을 재생하는 게 가능합니다.
 또한 YosAwed 씨의 [MPX68K](https://github.com/YosAwed/MPX68K) 프로젝트의 SC55 지원 기능을 추가했습니다. `Device/Midi Output/Choose SC55 Rom Folder...`를 실행해서 SC55의 롬 파일 4개가 들어있는 폴더를 선택하면 됩니다. 이후에는 `Device/Midi Output/SC55`를 체크하는 것만으로 기능을 껐다켰다 할 수 있습니다.
+SC55 의 롬 파일은 다음과 같습니다.
+| File | Required size |
+| --- | --- |
+| `sc55_rom1.bin` | 32,768 bytes |
+| `sc55_rom2.bin` | 262,144 or 524,288 bytes |
+| `sc55_waverom1.bin` | 1,048,576 bytes |
+| `sc55_waverom2.bin` | 1,048,576 bytes |
+| `sc55_waverom3.bin` | 1,048,576 bytes |
  
 `Device/Use Mac Keyboard Layout`이 켜져 있으면 현재 맥 키보드 레이아웃 기준으로 키 입력이 가능합니다. 이걸 끄면 PC98 키보드 레이아웃이 적용됩니다.
 `Device/Gamepad Option`에선 연결된 게임패드의 키 매핑이 가능합니다.
@@ -108,6 +116,14 @@ You can apply GLSlang shaders under `Screen/Screen Option/Shader`. Shader files 
 
 If you have MIDI devices connected in macOS Audio MIDI Setup, you can connect a MIDI device under `Device/Midi Output`. When this option is enabled, you can play MIDI music in games like Princess Maker 2.
 Additionally, SC55 support from YosAwed's [MPX68K](https://github.com/YosAwed/MPX68K) project has been added. Run `Device/Midi Output/Choose SC55 Rom Folder...` and select the folder containing the four SC55 ROM files. After that, you can toggle this feature on or off simply by checking or unchecking `Device/Midi Output/SC55`.
+The ROM files for the SC-55 are as follows:
+| File | Required size |
+| --- | --- |
+| `sc55_rom1.bin` | 32,768 bytes |
+| `sc55_rom2.bin` | 262,144 or 524,288 bytes |
+| `sc55_waverom1.bin` | 1,048,576 bytes |
+| `sc55_waverom2.bin` | 1,048,576 bytes |
+| `sc55_waverom3.bin` | 1,048,576 bytes |
 
 When `Device/Use Mac Keyboard Layout` is turned on, key input follows your current Mac keyboard layout. Turning it off applies the PC98 keyboard layout.
 Under `Device/Gamepad Option`, you can map keys for a connected gamepad.
@@ -170,6 +186,14 @@ CPUアーキテクチャを286に設定し、大容量のNHDイメージをハ�
 
 MacのAudio MIDI設定で接続されているMIDI機器がある場合、`Device/Midi Output` からMIDI機器を接続できます。このオプションを有効にすると、プリンセスメーカー2などでMIDI音楽を再生できます。
 また、YosAwed氏の[MPX68K](https://github.com/YosAwed/MPX68K)プロジェクトにおけるSC55サポート機能を追加しました。Device/Midi Output/Choose SC55 Rom Folder...を実行し、4つのSC55用ROMファイルが入ったフォルダを選択してください。その後は、Device/Midi Output/SC55にチェックを入れるだけで機能のオン・オフを切り替えられます。
+SC-55のROMファイルは以下の通りです。
+| File | Required size |
+| --- | --- |
+| `sc55_rom1.bin` | 32,768 bytes |
+| `sc55_rom2.bin` | 262,144 or 524,288 bytes |
+| `sc55_waverom1.bin` | 1,048,576 bytes |
+| `sc55_waverom2.bin` | 1,048,576 bytes |
+| `sc55_waverom3.bin` | 1,048,576 bytes |
 
 `Device/Use Mac Keyboard Layout` がオンになっていると、現在のMacのキーボードレイアウト基準でキー入力ができます。これをオフにするとPC98のキーボードレイアウトが適用されます。
 `Device/Gamepad Option` では、接続したゲームパッドのキーマッピングが可能です。
