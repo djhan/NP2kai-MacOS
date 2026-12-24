@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/djhan/OpenEmu-Shaders.git",
       "state" : {
-        "revision" : "fd65ec8ff9a17926a0b4b296bec5e6927c64f3bb",
-        "version" : "1.30.1"
+        "revision" : "35bee982b3fbdcc4be53820cd0ee5d0c709d4476",
+        "version" : "1.30.2"
       }
     }
   ],
