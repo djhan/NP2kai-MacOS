@@ -25,13 +25,13 @@ macOS 네이티브 빌드(`NP2_MACOS_NATIVE`)에서 에뮬레이터 창 내부 �
 
 | 항목 | 기본값 | 이유 |
 | --- | --- | --- |
-| `Raw Input Mode` (`MOUSERAW`) | `0` (OFF) | AppKit `NSEvent` + 창 배율 정규화로 트랙패드·매직마우스·일반 마우스 모두 호스트 커서와 동일한 체감 속도로 동작 |
-| `Mouse Speed` (`MOUSESPD`) | `100` (`x1.0`) | 창 배율 정규화와 결합해 창 크기(`x1`/`x2`/전체화면)와 무관하게 1:1 이동 |
+| `Raw Input Mode` (`MOUSERAW`) | `0` (OFF) | AppKit `NSEvent` + 해상도 기준 등방 정규화로 트랙패드·매직마우스·일반 마우스 모두 호스트 커서와 동일한 체감 속도로 동작 |
+| `Mouse Speed` (`MOUSESPD`) | `100` (`x1.0`) | PC-98 기준 해상도(`640×400`) 고정 계수(`0.5`)와 결합해 창 크기(`x1`/`x2`/6K 대형 창·전체화면)와 무관하게 일정한 속도로 이동 |
 | `Limit Max Mouse Speed` (`slowmous`) | `0` (OFF) | 8-bit 초과분 이월로 고속 이동 왜곡을 해결했으므로 기본 해제 (폭주하는 구형 게임용으로 토글 제공) |
 
-### 2. 창 배율 정규화 (`sdl/macos/np2kai/macscrn.h`, `sdl/macos/np2kai/macscrn.m`)
+### 2. 해상도 기준 마우스 스케일 정규화 (`sdl/macos/np2kai/macscrn.h`, `sdl/macos/np2kai/macscrn.m`)
 
-- `macscrn_mouse_scale(double *scaleX, double *scaleY)` 추가: 현재 뷰포트(`calcViewRect`) 대비 PC-98 논리 해상도(`scrnmng.width`, `scrnmng.height`) 비율을 반환.
+- `macscrn_mouse_scale(double *scaleX, double *scaleY)` 추가: 창 포인트 너비로 나누면 6K 대형 창/전체화면(`3072×1728 pt`)에서 약 `0.23~0.25`까지 과감속되므로, PC-98 기준 해상도(`640×400`) 대비 고정 기준 계수 `0.5`를 논리 너비에 등방 비례(`clamp(0.5 * logicalWidth / 640.0, 0.25, 2.0)`)해 반환. WAB 고해상도(`800×600`, `1024×768` 등)에서도 대각선 각도 왜곡 없이 자동 비례 보정.
 - `windowDidChangeOcclusionState:`에서 `mactask_recentercursor()`를 호출하지 않도록 분리해 가시성 알림 시 불필요한 커서 워프/25ms 드롭을 방지.
 - `refreshAfterGeometryChange`에서 전체화면 전환 애니메이션 중(`s_isTransitioningFullScreen`)에는 `mactask_recentercursor()` 반복 호출을 생략하고 전환 완료 시점에 1회만 고정.
 
@@ -91,3 +91,4 @@ Device
 - `xcodebuild -project np2kai.xcodeproj -scheme np2kai -configuration Debug build` 통과 (`** BUILD SUCCEEDED **`, 컴파일 경고 0건; `appintentsmetadataprocessor` 미사용 안내만 출력).
 - 별도 코드 리뷰 서브에이전트를 통해 1차 리뷰 지적 사항 6건(`CGEventSource` no-op 제거 및 `CGAssociate` 순서, `clampMouseAxis` 32비트 승격, 타임스탬프 역전 비교, `MOUSESPD` 폴백 통일, `windowDidChangeOcclusionState:` 분리, 락 내부 캡처 플래그 재확인) 수정 및 재빌드 통과.
 - 커밋 `a09fa487` 후속 심층 코드 리뷰 지적 사항(전용 `s_rawMouseQueue` + 틱 끝 AppKit 폴백 판정, `slowmous` 초과분 폐기 분리, `syncRawCaptureFlag` 순서 교정, `mouseif_absflag` 잔여치 클리어, `SINT64` 중간 곱셈 및 `mouseif_rapidlastc` 방어 동기화, 전체화면 전환 중 워프 방지, 종료 시 캡처 해제, `mactask_normalize_mousespeed` 일원화, `mousemng_motion` `SINT16` 포화 보호) 수정 및 재빌드·최종 재리뷰 통과.
+- 6K(3072×1728) 대형 디스플레이 과감속 해결을 위해 `macscrn_mouse_scale()`을 PC-98 기준 해상도(`640×400`) 고정 계수(`0.5`) 등방 정규화로 전환(`mactask.m` 폴백 초기값 `0.5` 통일 포함), 재빌드 및 서브에이전트 리뷰 통과.

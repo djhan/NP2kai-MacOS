@@ -1161,28 +1161,29 @@ BOOL macscrn_content_center(double *globalX, double *globalY) {
 
 BOOL macscrn_mouse_scale(double *scaleX, double *scaleY) {
 
-	NSSize	boundsSize;
-	CGRect	viewRect;
+	double	baseScale;
 
 	if (scaleX != NULL) {
-		*scaleX = 1.0;
+		*scaleX = 0.5;
 	}
 	if (scaleY != NULL) {
-		*scaleY = 1.0;
+		*scaleY = 0.5;
 	}
-	if ((s_view == nil) || (scrnmng.width <= 0) || (scrnmng.height <= 0)) {
+	if ((scrnmng.width <= 0) || (scrnmng.height <= 0)) {
 		return FALSE;
 	}
-	boundsSize = s_view.bounds.size;
-	calcViewRect(boundsSize.width, boundsSize.height, &viewRect);
-	if ((viewRect.size.width <= 0.0) || (viewRect.size.height <= 0.0)) {
-		return FALSE;
+	/* 창 포인트 너비로 나누면 6K 대형 창/전체화면에서 과감속되므로 PC-98 기준 해상도 대비 등방 스케일을 유지한다 */
+	baseScale = 0.5 * ((double)scrnmng.width / 640.0);
+	if (baseScale < 0.25) {
+		baseScale = 0.25;
+	} else if (baseScale > 2.0) {
+		baseScale = 2.0;
 	}
 	if (scaleX != NULL) {
-		*scaleX = (double)scrnmng.width / viewRect.size.width;
+		*scaleX = baseScale;
 	}
 	if (scaleY != NULL) {
-		*scaleY = (double)scrnmng.height / viewRect.size.height;
+		*scaleY = baseScale;
 	}
 	return TRUE;
 }

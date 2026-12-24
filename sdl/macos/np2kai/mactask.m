@@ -223,8 +223,8 @@ static void drainRawMouseDelta(void) {
 	double		rawDeltaY;
 	double		fallbackX;
 	double		fallbackY;
-	double		scaleX = 1.0;
-	double		scaleY = 1.0;
+	double		scaleX = 0.5;
+	double		scaleY = 0.5;
 	double		speedScale;
 	uint64_t	lastRawNs;
 	uint64_t	nowNs;
@@ -552,15 +552,15 @@ static BOOL handleMouseUp(NSEvent *event) {
 	return YES;
 }
 
-/// 마우스 이동을 처리한다 (창 배율 정규화 · 속도 배율 · 트랙패드 소수 델타 누적 및 `GCMouse` 중복 방지).
+/// 마우스 이동을 처리한다 (해상도 기준 정규화 · 속도 배율 · 트랙패드 소수 델타 누적 및 `GCMouse` 중복 방지).
 ///
 /// - Parameters:
 ///   - event: 마우스 이동/드래그 이벤트.
 /// - Returns: 캡처 상태에서 PC-98 로 전달했거나 중복/가드/폴백 버퍼로 소비했으면 `YES`, 아니면 `NO`.
 static BOOL handleMouseMoved(NSEvent *event) {
 
-	double	scaleX = 1.0;
-	double	scaleY = 1.0;
+	double	scaleX = 0.5;
+	double	scaleY = 0.5;
 	double	speedScale;
 	int		moveX;
 	int		moveY;
