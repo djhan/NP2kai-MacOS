@@ -256,7 +256,9 @@ static NSString *const s_shaderSource = @
 - (void)windowDidMove:(NSNotification *)notification {
 
 	(void)notification;
-	mactask_recentercursor();
+	if (!s_isTransitioningFullScreen) {
+		mactask_recentercursor();
+	}
 	saveCurrentWindowFrame();
 }
 

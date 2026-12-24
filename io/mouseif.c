@@ -10,7 +10,9 @@
 // それを救う為に 均等に移動データが伝わるようにしなければならない
 
 static int mouseif_limitcounter = 0;
+#if !defined(VAEG_EXT)
 static UINT32 mouseif_rapidlastc = 0;
+#endif
 //static int mouseif_test = 0;
 
 /// 축 이동량을 지정한 최소·최대 범위로 제한한다.
@@ -71,7 +73,9 @@ void mouseif_sync(void) {
 #else
   mouseif.lastc = CPU_CLOCK + CPU_BASECLOCK + CPU_REMCLOCK;
 #endif
+#if !defined(VAEG_EXT)
   mouseif_rapidlastc = mouseif.lastc;
+#endif
 
   // XXX: 何故かマウスイベントが消えることがあるので復活させる･･･ np21w ver.0.86
   // rev.79
@@ -367,7 +371,9 @@ static void IOOUTCALL mouseif_obfdb(UINT port, REG8 dat) {
 void mouseif_reset(const NP2CFG *pConfig) {
 
   ZeroMemory(&mouseif, sizeof(mouseif));
+#if !defined(VAEG_EXT)
   mouseif_rapidlastc = 0;
+#endif
   mouseif.upd8255.porta = 0x00;
   mouseif.upd8255.portb = 0x00;
   mouseif.upd8255.portc = 0xf0; // ver0.82
@@ -382,7 +388,9 @@ void mouseif_reset(const NP2CFG *pConfig) {
 
 void mouseif_bind(void) {
 
+#if !defined(VAEG_EXT)
   mouseif_rapidlastc = mouseif.lastc;
+#endif
   iocore_attachout(0x7fd9, mouseif_o7fd9);
   iocore_attachout(0x7fdb, mouseif_o7fdb);
   iocore_attachout(0x7fdd, mouseif_o7fdd);
