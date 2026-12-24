@@ -147,17 +147,33 @@ void mousemng_toggle(UINT proc) {
 	mousemng_setcapture(!s_capture);
 }
 
-/// 캡처 중 마우스 상대 이동량을 누적한다.
+/// 캡처 중 마우스 상대 이동량을 16비트 포화 연산으로 누적한다.
 ///
 /// - Parameters:
 ///   - dx: 가로 이동량.
 ///   - dy: 세로 이동량.
 void mousemng_motion(int dx, int dy) {
 
-	if (s_capture) {
-		s_mouseX += (SINT16)dx;
-		s_mouseY += (SINT16)dy;
+	SINT32	nextX;
+	SINT32	nextY;
+
+	if (!s_capture) {
+		return;
 	}
+	nextX = (SINT32)s_mouseX + (SINT32)dx;
+	nextY = (SINT32)s_mouseY + (SINT32)dy;
+	if (nextX > 32767) {
+		nextX = 32767;
+	} else if (nextX < -32768) {
+		nextX = -32768;
+	}
+	if (nextY > 32767) {
+		nextY = 32767;
+	} else if (nextY < -32768) {
+		nextY = -32768;
+	}
+	s_mouseX = (SINT16)nextX;
+	s_mouseY = (SINT16)nextY;
 }
 
 /// 캡처 중 마우스 버튼 상태를 갱신한다 (코어 미샘플링 상태의 빠른 클릭은 해제를 1프레임 보류).

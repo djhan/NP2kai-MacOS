@@ -28,6 +28,13 @@ void mactask_recentercursor(void);
 /// Raw Input 모드 또는 마우스 속도 변경 시 누적 이동 잔여치와 Raw 캡처 플래그를 동기화한다.
 void mactask_refreshmousemode(void);
 
+/// 마우스 속도 백분율 값을 지원 프리셋 목록으로 정규화해 반환한다.
+///
+/// - Parameters:
+///   - speedPercent: 검사할 마우스 속도 백분율(`np2oscfg.MOUSESPD`).
+/// - Returns: 지원 프리셋(`33, 50, 75, 100, 150, 200, 300`) 중 일치하는 값, 없으면 `100`.
+UINT16 mactask_normalize_mousespeed(UINT16 speedPercent);
+
 #ifdef __cplusplus
 }
 #endif

@@ -33,29 +33,37 @@ macOS 네이티브 빌드(`NP2_MACOS_NATIVE`)에서 에뮬레이터 창 내부 �
 
 - `macscrn_mouse_scale(double *scaleX, double *scaleY)` 추가: 현재 뷰포트(`calcViewRect`) 대비 PC-98 논리 해상도(`scrnmng.width`, `scrnmng.height`) 비율을 반환.
 - `windowDidChangeOcclusionState:`에서 `mactask_recentercursor()`를 호출하지 않도록 분리해 가시성 알림 시 불필요한 커서 워프/25ms 드롭을 방지.
+- `refreshAfterGeometryChange`에서 전체화면 전환 애니메이션 중(`s_isTransitioningFullScreen`)에는 `mactask_recentercursor()` 반복 호출을 생략하고 전환 완료 시점에 1회만 고정.
 
 ### 3. macOS 입력 경로 및 `GCMouse` Raw Input (`sdl/macos/np2kai/mactask.h`, `sdl/macos/np2kai/mactask.m`)
 
 - **AppKit 경로**: `event.deltaX/Y * macscrn_mouse_scale * mouseSpeedScale` 후 `s_motionRemainderX/Y`에 소수 누적해 정수부 전달.
 - **Raw Input 경로 (`GameController.framework` `GCMouse`)**:
   - `IOHIDManager`와 달리 macOS 입력 모니터링(Input Monitoring) 권한 요청 없이 OS 포인터 가속을 우회.
-  - `GCMouseDidConnectNotification` / `GCMouseDidDisconnectNotification` 구독 및 `taskmng_exit()` 시 옵저버·핸들러 해제.
+  - 전용 `QOS_CLASS_USER_INTERACTIVE` serial dispatch queue(`com.np2kai.rawmouse`)를 `mouse.handlerQueue`에 지정해 RunLoop 디큐 순서와 분리하고, `taskmng_exit()`에서 `mactask_setmousecapture(FALSE)` 선행 호출 및 `mouseMovedHandler = nil` + `dispatch_sync` 배리어로 안전 종료.
+  - `GCMouseDidConnectNotification` / `GCMouseDidDisconnectNotification` 구독 및 해제.
   - `GCMouseInput.mouseMovedHandler`의 `deltaY`를 PC-98 좌표계에 맞게 `-deltaY`로 반전해 `os_unfair_lock` 보호 버퍼에 누적 후 `taskmng_rol()`에서 drain.
-  - `Raw Input Mode` ON 시 최근 150ms 이내 `GCMouse` 이벤트가 있으면 `NSEvent` 이동을 무시해 이중 카운트를 방지하며, `GCMouse`가 지원하지 않는 장치(일부 트랙패드 등) 입력 시 자동으로 `NSEvent` 경로로 폴백.
-- **워프 가드**: `CGAssociateMouseAndMouseCursorPosition(false)` 선행 호출 후 `CGWarpMouseCursorPosition()`을 수행하고, `CGGetLastMouseDelta()` 폐기 및 25ms 스파이크 가드 적용.
+  - `Raw Input Mode` ON 시 `handleMouseMoved()`는 즉시 전달하지 않고 틱 내 폴백 버퍼(`s_appKitFallbackDeltaX/Y`)에만 누적하고, `drainRawMouseDelta()`에서 **이번 틱 Raw 델타가 도착했거나 최근 150ms 이내 Raw 이벤트가 있었으면 AppKit 버퍼를 폐기**해 이중 카운트를 방지. `GCMouse` 비활성 장치(일부 트랙패드 등) 입력 시에만 스케일 적용 후 폴백 전달.
+- **워프 및 상태 전환 순서**:
+  - 해제/모드 전환 시 `atomic_store(&s_rawCaptureActive, NO)` → 락 내부 버퍼·타임스탬프 초기화 순서로 교정.
+  - 캡처 진입/재중심화는 `CGAssociateMouseAndMouseCursorPosition(false)` 선행 호출 → `CGWarpMouseCursorPosition()` → `CGGetLastMouseDelta()` 폐기 및 25ms 스파이크 가드 → `syncRawCaptureFlag()` 활성화 순서로 처리.
 - `mactask_refreshmousemode()`로 메뉴에서 모드/속도 변경 시 누적 잔여치와 원자적 Raw 캡처 플래그 즉시 동기화.
-- `mouseSpeedScale()`은 지원 프리셋(`33, 50, 75, 100, 150, 200, 300`)에 포함된 값만 사용하고, 비표준 값은 `1.0`으로 폴백해 메뉴 체크 표시와 일치.
+- `mactask_normalize_mousespeed()` 공용 함수로 지원 프리셋(`33, 50, 75, 100, 150, 200, 300`, 비표준 값은 `100` 폴백) 정규화를 `macmenu.m`과 일원화.
 
-### 4. 빠른 클릭 래치 (`sdl/mousemng.c`)
+### 4. 빠른 클릭 래치 및 포화 보호 (`sdl/mousemng.c`)
 
 - `s_buttonSampled`, `s_pendingRelease` 도입: 코어(`mousemng_getstat(..., clear=1)`)가 아직 샘플링하지 않은 눌림 상태에서 `Up`이 오면 해제를 1프레임 보류해 짧은 클릭(트랙패드 탭-투-클릭 등) 유실을 방지.
+- `mousemng_motion()`에서 `SINT16` 포화 클램핑(`[-32768, 32767]`)을 적용해 극단적 누적 시 래핑 방지.
 
 ### 5. PC-98 버스 마우스 코어 보정 (`io/mouseif.c`)
 
 - `_MOUSEIF` 구조체(`io/mouseif.h`) 레이아웃을 변경하지 않아 기존 `statsave` 세이브 파일과 호환 유지.
 - `clampMouseAxis(SINT32 value, SINT16 minValue, SINT16 maxValue)` 헬퍼로 32비트 연산 후 클램핑해 16비트 오버플로우 래핑 방지.
-- `calc_mousexy()`: 프레임 시작 클럭(`mouseif.lastc`) 고정 기준의 누적 목표치에서 기전달량을 빼는 방식으로 변경해 저속 이동 정수 절삭 누락 제거 (`mouseif.rapid`는 별도 정적 타임스탬프 `mouseif_rapidlastc`로 토글).
-- `setportc()`: `latch_x/y`를 `slowmous` 여부에 따라 `[-16, 15]` 또는 `[-128, 127]`로 클램핑하고, 초과분은 버리지 않고 `[-512, 512]` 상한 내 잔여치로 이월.
+- `calc_mousexy()`: 프레임 시작 클럭(`mouseif.lastc`) 고정 기준의 `SINT64` 중간 곱셈 누적 목표치에서 기전달량을 빼는 방식으로 저속 이동 정수 절삭 누락과 오버플로우를 제거하고, `mouseif.x/y`도 `[-512, 512]`로 클램핑 (`mouseif.rapid`는 별도 정적 타임스탬프 `mouseif_rapidlastc`로 토글하며 `mouseif_bind()`에서 방어 동기화).
+- `mouseif_sync()`: `mouseif_absflag > 0` 진입 시 잔여 이월량 `mouseif.x/y`를 `0`으로 초기화해 절대좌표 드리프트 방지.
+- `setportc()`:
+  - `np2cfg.slowmous != 0`: `latch_x/y`를 `[-16, 15]`로 클램핑하고 초과분은 이월하지 않고 폐기(기존 최대 속도 제한 동작 보존, 미끄러짐 회귀 해소).
+  - `np2cfg.slowmous == 0`: `latch_x/y`를 `[-128, 127]`로 클램핑하고, `mouseif_absflag > 0`이면 잔여치를 비우며 일반 상대 모드에서는 초과분을 `[-512, 512]` 상한 내 잔여치로 이월.
 
 ### 6. `Device / Mouse` 서브메뉴 (`sdl/macos/np2kai/macmenu.m`)
 
@@ -81,4 +89,5 @@ Device
 ## 검증 결과
 
 - `xcodebuild -project np2kai.xcodeproj -scheme np2kai -configuration Debug build` 통과 (`** BUILD SUCCEEDED **`, 컴파일 경고 0건; `appintentsmetadataprocessor` 미사용 안내만 출력).
-- 별도 코드 리뷰 서브에이전트를 통해 1차 리뷰 지적 사항 6건(`CGEventSource` no-op 제거 및 `CGAssociate` 순서, `clampMouseAxis` 32비트 승격, 타임스탬프 역전 비교, `MOUSESPD` 폴백 통일, `windowDidChangeOcclusionState:` 분리, 락 내부 캡처 플래그 재확인) 수정 후 재빌드 및 최종 재리뷰 통과.
+- 별도 코드 리뷰 서브에이전트를 통해 1차 리뷰 지적 사항 6건(`CGEventSource` no-op 제거 및 `CGAssociate` 순서, `clampMouseAxis` 32비트 승격, 타임스탬프 역전 비교, `MOUSESPD` 폴백 통일, `windowDidChangeOcclusionState:` 분리, 락 내부 캡처 플래그 재확인) 수정 및 재빌드 통과.
+- 커밋 `a09fa487` 후속 심층 코드 리뷰 지적 사항(전용 `s_rawMouseQueue` + 틱 끝 AppKit 폴백 판정, `slowmous` 초과분 폐기 분리, `syncRawCaptureFlag` 순서 교정, `mouseif_absflag` 잔여치 클리어, `SINT64` 중간 곱셈 및 `mouseif_rapidlastc` 방어 동기화, 전체화면 전환 중 워프 방지, 종료 시 캡처 해제, `mactask_normalize_mousespeed` 일원화, `mousemng_motion` `SINT16` 포화 보호) 수정 및 재빌드·최종 재리뷰 통과.

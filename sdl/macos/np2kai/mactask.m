@@ -35,10 +35,13 @@ static BOOL		s_isCursorHidden = FALSE;
 /// 트랙패드 및 AppKit 경로의 1 미만 소수 이동 델타 누적치.
 static double	s_motionRemainderX = 0.0;
 static double	s_motionRemainderY = 0.0;
-/// `GCMouse` Raw Input 백엔드 델타 동기화 락 및 누적 버퍼.
+/// `GCMouse` Raw Input 백엔드 전용 큐 · 델타 동기화 락 및 누적 버퍼.
+static dispatch_queue_t	s_rawMouseQueue = nil;
 static os_unfair_lock	s_rawMouseLock = OS_UNFAIR_LOCK_INIT;
 static double			s_rawPendingDeltaX = 0.0;
 static double			s_rawPendingDeltaY = 0.0;
+static double			s_appKitFallbackDeltaX = 0.0;
+static double			s_appKitFallbackDeltaY = 0.0;
 static uint64_t			s_lastRawEventNs = 0;
 static _Atomic BOOL		s_rawCaptureActive = NO;
 /// `CGWarpMouseCursorPosition()` 직후 합성 스파이크를 버릴 마감 시각(ns).
@@ -48,20 +51,24 @@ static NSMutableArray<GCMouse *>	*s_rawMice = nil;
 static id							s_rawMouseConnectObserver = nil;
 static id							s_rawMouseDisconnectObserver = nil;
 
+UINT16 mactask_normalize_mousespeed(UINT16 speedPercent) {
+
+	static const UINT16 s_supportedSpeeds[] = { 33, 50, 75, 100, 150, 200, 300 };
+
+	for (size_t index = 0; index < NELEMENTS(s_supportedSpeeds); index++) {
+		if (s_supportedSpeeds[index] == speedPercent) {
+			return speedPercent;
+		}
+	}
+	return 100;
+}
+
 /// 설정된 마우스 속도 백분율(`np2oscfg.MOUSESPD`)을 배율 실수로 변환한다.
 ///
 /// - Returns: 지원 프리셋(`33, 50, 75, 100, 150, 200, 300`)에 포함된 값의 배율 실수. 그 외 값은 `1.0`.
 static double mouseSpeedScale(void) {
 
-	static const UINT16 s_supportedSpeeds[] = { 33, 50, 75, 100, 150, 200, 300 };
-	UINT16	speed = np2oscfg.MOUSESPD;
-
-	for (size_t index = 0; index < NELEMENTS(s_supportedSpeeds); index++) {
-		if (s_supportedSpeeds[index] == speed) {
-			return (double)speed / 100.0;
-		}
-	}
-	return 1.0;
+	return (double)mactask_normalize_mousespeed(np2oscfg.MOUSESPD) / 100.0;
 }
 
 /// 현재 캡처·모달·Raw 설정 상태를 반영해 원자적 Raw 캡처 플래그를 갱신한다.
@@ -72,18 +79,26 @@ static void syncRawCaptureFlag(void) {
 	atomic_store(&s_rawCaptureActive, active);
 }
 
-/// AppKit 소수 누적치와 `GCMouse` 대기 델타를 모두 비운다.
-static void resetPendingMotion(void) {
+/// AppKit 소수 누적치, 틱 내 폴백 버퍼, `GCMouse` 대기 델타를 모두 비운다.
+///
+/// - Parameters:
+///   - clearLastRawTime: `YES`이면 최근 Raw 이벤트 타임스탬프까지 초기화한다.
+static void resetPendingMotion(BOOL clearLastRawTime) {
 
 	s_motionRemainderX = 0.0;
 	s_motionRemainderY = 0.0;
+	s_appKitFallbackDeltaX = 0.0;
+	s_appKitFallbackDeltaY = 0.0;
 	os_unfair_lock_lock(&s_rawMouseLock);
 	s_rawPendingDeltaX = 0.0;
 	s_rawPendingDeltaY = 0.0;
+	if (clearLastRawTime) {
+		s_lastRawEventNs = 0;
+	}
 	os_unfair_lock_unlock(&s_rawMouseLock);
 }
 
-/// 단일 `GCMouse` 장치에 Raw 이동 델타 콜백을 연결한다.
+/// 단일 `GCMouse` 장치에 전용 큐와 Raw 이동 델타 콜백을 연결한다.
 ///
 /// - Parameters:
 ///   - mouse: 등록할 `GCMouse` 인스턴스.
@@ -96,6 +111,9 @@ static void attachRawMouse(GCMouse *mouse) {
 		return;
 	}
 	[s_rawMice addObject:mouse];
+	if (s_rawMouseQueue != nil) {
+		mouse.handlerQueue = s_rawMouseQueue;
+	}
 	mouse.mouseInput.mouseMovedHandler = ^(GCMouseInput *mouseInput, float deltaX, float deltaY) {
 		(void)mouseInput;
 		if (!atomic_load(&s_rawCaptureActive)) {
@@ -127,14 +145,19 @@ static void detachRawMouse(GCMouse *mouse) {
 	[s_rawMice removeObject:mouse];
 }
 
-/// `GCMouse` 연결/분리 알림을 구독하고 현재 연결된 마우스들을 등록한다.
+/// `GCMouse` 전용 큐와 연결/분리 알림을 초기화하고 현재 연결된 마우스들을 등록한다.
 static void initializeRawMouse(void) {
 
 	NSNotificationCenter	*notificationCenter;
+	dispatch_queue_attr_t	queueAttributes;
 
 	if (s_rawMice != nil) {
 		return;
 	}
+	queueAttributes = dispatch_queue_attr_make_with_qos_class(DISPATCH_QUEUE_SERIAL,
+															 QOS_CLASS_USER_INTERACTIVE,
+															 0);
+	s_rawMouseQueue = dispatch_queue_create("com.np2kai.rawmouse", queueAttributes);
 	s_rawMice = [NSMutableArray array];
 	for (GCMouse *mouse in [GCMouse mice]) {
 		attachRawMouse(mouse);
@@ -162,7 +185,7 @@ static void initializeRawMouse(void) {
 									}];
 }
 
-/// 등록된 `GCMouse` 콜백과 연결/분리 알림 옵저버를 정리한다.
+/// 등록된 `GCMouse` 콜백 · 전용 큐 · 연결/분리 알림 옵저버를 정리한다.
 static void shutdownRawMouse(void) {
 
 	NSNotificationCenter	*notificationCenter = [NSNotificationCenter defaultCenter];
@@ -185,21 +208,34 @@ static void shutdownRawMouse(void) {
 		[s_rawMice removeAllObjects];
 		s_rawMice = nil;
 	}
-	resetPendingMotion();
+	if (s_rawMouseQueue != nil) {
+		/* 실행 중인 GCMouse 콜백이 모두 끝나도록 동기화한 뒤 큐를 해제한다 */
+		dispatch_sync(s_rawMouseQueue, ^{});
+		s_rawMouseQueue = nil;
+	}
+	resetPendingMotion(YES);
 }
 
-/// 누적된 `GCMouse` Raw 델타를 꺼내 속도 배율을 적용한 뒤 PC-98 마우스로 전달한다.
+/// 누적된 `GCMouse` Raw 델타를 우선 적용하고, 비활성 장치 입력 시에만 틱 내 AppKit 폴백 델타를 전달한다.
 static void drainRawMouseDelta(void) {
 
 	double		rawDeltaX;
 	double		rawDeltaY;
+	double		fallbackX;
+	double		fallbackY;
+	double		scaleX = 1.0;
+	double		scaleY = 1.0;
 	double		speedScale;
+	uint64_t	lastRawNs;
 	uint64_t	nowNs;
+	BOOL		rawRecentlyActive;
 	int			moveX;
 	int			moveY;
 
 	syncRawCaptureFlag();
 	if (!atomic_load(&s_rawCaptureActive)) {
+		s_appKitFallbackDeltaX = 0.0;
+		s_appKitFallbackDeltaY = 0.0;
 		os_unfair_lock_lock(&s_rawMouseLock);
 		s_rawPendingDeltaX = 0.0;
 		s_rawPendingDeltaY = 0.0;
@@ -209,19 +245,37 @@ static void drainRawMouseDelta(void) {
 	os_unfair_lock_lock(&s_rawMouseLock);
 	rawDeltaX = s_rawPendingDeltaX;
 	rawDeltaY = s_rawPendingDeltaY;
+	lastRawNs = s_lastRawEventNs;
 	s_rawPendingDeltaX = 0.0;
 	s_rawPendingDeltaY = 0.0;
 	os_unfair_lock_unlock(&s_rawMouseLock);
-	if ((rawDeltaX == 0.0) && (rawDeltaY == 0.0)) {
-		return;
-	}
+
+	fallbackX = s_appKitFallbackDeltaX;
+	fallbackY = s_appKitFallbackDeltaY;
+	s_appKitFallbackDeltaX = 0.0;
+	s_appKitFallbackDeltaY = 0.0;
+
 	nowNs = clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
 	if (nowNs < s_ignoreMotionUntilNs) {
 		return;
 	}
 	speedScale = mouseSpeedScale();
-	s_motionRemainderX += rawDeltaX * speedScale;
-	s_motionRemainderY += rawDeltaY * speedScale;
+	if ((rawDeltaX != 0.0) || (rawDeltaY != 0.0)) {
+		/* 이번 틱에 Raw 델타가 도착했으면 AppKit 폴백 버퍼는 이중 카운트 방지를 위해 폐기한다 */
+		s_motionRemainderX += rawDeltaX * speedScale;
+		s_motionRemainderY += rawDeltaY * speedScale;
+	} else if ((fallbackX != 0.0) || (fallbackY != 0.0)) {
+		rawRecentlyActive = ((lastRawNs != 0) &&
+							 ((nowNs < lastRawNs) || ((nowNs - lastRawNs) < 150000000ULL))) ? YES : NO;
+		if (rawRecentlyActive) {
+			return;
+		}
+		macscrn_mouse_scale(&scaleX, &scaleY);
+		s_motionRemainderX += fallbackX * scaleX * speedScale;
+		s_motionRemainderY += fallbackY * scaleY * speedScale;
+	} else {
+		return;
+	}
 	moveX = (int)s_motionRemainderX;
 	moveY = (int)s_motionRemainderY;
 	s_motionRemainderX -= moveX;
@@ -240,6 +294,7 @@ void taskmng_initialize(void) {
 void taskmng_exit(void) {
 
 	task_avail = FALSE;
+	mactask_setmousecapture(FALSE);
 	shutdownRawMouse();
 }
 
@@ -268,17 +323,15 @@ void mactask_setmousecapture(BOOL capture) {
 	if (shouldHide == s_isCursorHidden) {
 		return;
 	}
+	atomic_store(&s_rawCaptureActive, NO);
 	s_isCursorHidden = shouldHide;
 	s_buttonsPressedInContent = 0;
-	resetPendingMotion();
-	os_unfair_lock_lock(&s_rawMouseLock);
-	s_lastRawEventNs = 0;
-	os_unfair_lock_unlock(&s_rawMouseLock);
-	syncRawCaptureFlag();
+	resetPendingMotion(YES);
 	CGAssociateMouseAndMouseCursorPosition(shouldHide ? false : true);
 	if (shouldHide) {
 		warpCursorToContentCenter();
 		[NSCursor hide];
+		syncRawCaptureFlag();
 	} else {
 		[NSCursor unhide];
 	}
@@ -289,17 +342,17 @@ void mactask_recentercursor(void) {
 	if (!s_isCursorHidden) {
 		return;
 	}
+	atomic_store(&s_rawCaptureActive, NO);
 	CGAssociateMouseAndMouseCursorPosition(false);
 	warpCursorToContentCenter();
-	resetPendingMotion();
+	resetPendingMotion(NO);
+	syncRawCaptureFlag();
 }
 
 void mactask_refreshmousemode(void) {
 
-	resetPendingMotion();
-	os_unfair_lock_lock(&s_rawMouseLock);
-	s_lastRawEventNs = 0;
-	os_unfair_lock_unlock(&s_rawMouseLock);
+	atomic_store(&s_rawCaptureActive, NO);
+	resetPendingMotion(YES);
 	syncRawCaptureFlag();
 }
 
@@ -503,31 +556,26 @@ static BOOL handleMouseUp(NSEvent *event) {
 ///
 /// - Parameters:
 ///   - event: 마우스 이동/드래그 이벤트.
-/// - Returns: 캡처 상태에서 PC-98 로 전달했거나 중복/가드로 소비했으면 `YES`, 아니면 `NO`.
+/// - Returns: 캡처 상태에서 PC-98 로 전달했거나 중복/가드/폴백 버퍼로 소비했으면 `YES`, 아니면 `NO`.
 static BOOL handleMouseMoved(NSEvent *event) {
 
-	uint64_t	nowNs;
-	uint64_t	lastRawNs;
-	double		scaleX = 1.0;
-	double		scaleY = 1.0;
-	double		speedScale;
-	int			moveX;
-	int			moveY;
+	double	scaleX = 1.0;
+	double	scaleY = 1.0;
+	double	speedScale;
+	int		moveX;
+	int		moveY;
 
 	if ((!mousemng_iscaptured()) || (macmodal_isactive())) {
 		return NO;
 	}
-	nowNs = clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
-	if (nowNs < s_ignoreMotionUntilNs) {
+	if (clock_gettime_nsec_np(CLOCK_UPTIME_RAW) < s_ignoreMotionUntilNs) {
 		return YES;
 	}
 	if (np2oscfg.MOUSERAW != 0) {
-		os_unfair_lock_lock(&s_rawMouseLock);
-		lastRawNs = s_lastRawEventNs;
-		os_unfair_lock_unlock(&s_rawMouseLock);
-		if ((lastRawNs != 0) && ((nowNs < lastRawNs) || ((nowNs - lastRawNs) < 150000000ULL))) {
-			return YES;
-		}
+		/* Raw 델타와의 이중 카운트를 막기 위해 틱 끝 drainRawMouseDelta() 에서 판정하도록 임시 누적한다 */
+		s_appKitFallbackDeltaX += event.deltaX;
+		s_appKitFallbackDeltaY += event.deltaY;
+		return YES;
 	}
 	macscrn_mouse_scale(&scaleX, &scaleY);
 	speedScale = mouseSpeedScale();

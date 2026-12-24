@@ -46,7 +46,9 @@ void mouseif_sync(void) {
     mouseif.b &= keystat_getmouse(&mouseif.sx, &mouseif.sy);
   }
   if (mouseif_absflag > 0) {
-    // マウスカーソルブレ回避のために移動量を0にする
+    // マウスカーソルブレ回避のために移動量を0にする (직전 이월 잔여분도 함께 비워 드리프트 방지)
+    mouseif.x = 0;
+    mouseif.y = 0;
     if ((mouseif.sx || mouseif.sy)) {
       // 全く動かないと反応しないことがあるので、1pxぶれさせる
       int absx = mouseif.sx >= 0 ? mouseif.sx : -mouseif.sx;
@@ -117,7 +119,7 @@ static void calc_mousexy(void) {
     }
     /* 프레임 시작 클럭 기준으로 누적 목표치를 계산해 소량 이동 정수 절삭 누락을 방지한다 */
     deliveredX = (SINT32)mouseif.sx - (SINT32)mouseif.rx;
-    targetX = ((SINT32)mouseif.sx * elapsed) / (SINT32)mouseif.moveclock;
+    targetX = (SINT32)(((SINT64)mouseif.sx * (SINT64)elapsed) / (SINT64)mouseif.moveclock);
     dx = targetX - deliveredX;
     if (mouseif.sx > 0) {
       if (dx < 0) {
@@ -136,11 +138,11 @@ static void calc_mousexy(void) {
     } else {
       dx = 0;
     }
-    mouseif.x += (SINT16)dx;
+    mouseif.x = clampMouseAxis((SINT32)mouseif.x + dx, -512, 512);
     mouseif.rx -= (SINT16)dx;
 
     deliveredY = (SINT32)mouseif.sy - (SINT32)mouseif.ry;
-    targetY = ((SINT32)mouseif.sy * elapsed) / (SINT32)mouseif.moveclock;
+    targetY = (SINT32)(((SINT64)mouseif.sy * (SINT64)elapsed) / (SINT64)mouseif.moveclock);
     dy = targetY - deliveredY;
     if (mouseif.sy > 0) {
       if (dy < 0) {
@@ -159,7 +161,7 @@ static void calc_mousexy(void) {
     } else {
       dy = 0;
     }
-    mouseif.y += (SINT16)dy;
+    mouseif.y = clampMouseAxis((SINT32)mouseif.y + dy, -512, 512);
     mouseif.ry -= (SINT16)dy;
   }
 
@@ -186,15 +188,25 @@ void mouseint(NEVENTITEM item) {
 static void setportc(REG8 value) {
 
   if ((value & 0x80) && (!(mouseif.upd8255.portc & 0x80))) {
-    SINT16 minLimit = np2cfg.slowmous ? -16 : -128;
-    SINT16 maxLimit = np2cfg.slowmous ? 15 : 127;
-
     calc_mousexy();
-    /* 래치 범위 초과분은 버리지 않고 잔여 이동량으로 이월해 고속 이동 궤적 왜곡을 방지한다 */
-    mouseif.latch_x = clampMouseAxis((SINT32)mouseif.x, minLimit, maxLimit);
-    mouseif.x = clampMouseAxis((SINT32)mouseif.x - (SINT32)mouseif.latch_x, -512, 512);
-    mouseif.latch_y = clampMouseAxis((SINT32)mouseif.y, minLimit, maxLimit);
-    mouseif.y = clampMouseAxis((SINT32)mouseif.y - (SINT32)mouseif.latch_y, -512, 512);
+    if (np2cfg.slowmous) {
+      /* 저속 제한 모드는 커서 폭주 방지를 위해 -16..15 초과분을 이월하지 않고 폐기한다 */
+      mouseif.latch_x = clampMouseAxis((SINT32)mouseif.x, -16, 15);
+      mouseif.x = 0;
+      mouseif.latch_y = clampMouseAxis((SINT32)mouseif.y, -16, 15);
+      mouseif.y = 0;
+    } else {
+      /* 일반 모드는 래치 범위 초과분을 잔여 이동량으로 이월해 고속 이동 궤적 왜곡을 방지한다 */
+      mouseif.latch_x = clampMouseAxis((SINT32)mouseif.x, -128, 127);
+      mouseif.latch_y = clampMouseAxis((SINT32)mouseif.y, -128, 127);
+      if (mouseif_absflag > 0) {
+        mouseif.x = 0;
+        mouseif.y = 0;
+      } else {
+        mouseif.x = clampMouseAxis((SINT32)mouseif.x - (SINT32)mouseif.latch_x, -512, 512);
+        mouseif.y = clampMouseAxis((SINT32)mouseif.y - (SINT32)mouseif.latch_y, -512, 512);
+      }
+    }
     mouseif_limitcounter =
         4; // XXX:
            // カウンタがオーバーフローしてマウスカーソルが暴走するのを回避。ただし、オーバーフロー前提の物があるのでオーバーフローしっぱなしならそのままの値を渡す。
@@ -370,6 +382,7 @@ void mouseif_reset(const NP2CFG *pConfig) {
 
 void mouseif_bind(void) {
 
+  mouseif_rapidlastc = mouseif.lastc;
   iocore_attachout(0x7fd9, mouseif_o7fd9);
   iocore_attachout(0x7fdb, mouseif_o7fdb);
   iocore_attachout(0x7fdd, mouseif_o7fdd);

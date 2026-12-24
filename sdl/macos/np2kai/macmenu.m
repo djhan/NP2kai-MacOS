@@ -141,12 +141,7 @@ static const NP2MouseSpeedMenuEntry s_mouseSpeedEntries[] = {
 /// - Returns: 지원 목록에 포함된 마우스 속도 백분율.
 static UINT16 normalizedMouseSpeed(void) {
 
-	for (size_t index = 0; index < NELEMENTS(s_mouseSpeedEntries); index++) {
-		if (s_mouseSpeedEntries[index].speedPercent == np2oscfg.MOUSESPD) {
-			return np2oscfg.MOUSESPD;
-		}
-	}
-	return 100;
+	return mactask_normalize_mousespeed(np2oscfg.MOUSESPD);
 }
 
 /// 사운드 보드 메뉴 항목과 `SOUNDID` 매핑 엔트리.

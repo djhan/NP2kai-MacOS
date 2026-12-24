@@ -241,7 +241,9 @@ static NSString *const s_shaderSource = @
 	if (scrnmng.enable) {
 		scrndraw_redraw();
 	}
-	mactask_recentercursor();
+	if (!s_isTransitioningFullScreen) {
+		mactask_recentercursor();
+	}
 }
 
 - (void)windowDidResize:(NSNotification *)notification {
