@@ -206,6 +206,7 @@ AIがなかったらここまで作れなかったと思います。気になる
 
 ## Change Log
 
+- 2026-12-24: macOS 마우스 입력 품질 개선(창 배율 정규화, `GCMouse` Raw Input 옵션, 빠른 클릭 래치, 버스 마우스 8-bit 초과분 이월 및 저속 절삭 보정) 및 `Device/Mouse` 서브메뉴 추가. 상세는 [Docs](Docs/macos_mouse_improvement.md) 참조.
 - 2026-12-20: `SC-55` 기능 지원 및 OpenEmuShader 포크의 기능 업데이트.
 - 2026-12-17: `OpenEmu-Shaders` 포크(`v1.30.1`)로 공백 전용 `#pragma parameter` 설명 및 `parameters` 키 생략 프리셋 오버라이드를 지원하고, `third_party/OpenEmu-Shaders` 서브모듈을 제거해 Remote Swift Package(`XCFramework`) 연동으로 전환. 상세는 [Docs](Docs/openemu_shaders_spm_migration.md) 참조.
 - 2026-12-15: Xcode 27.2 기준 potential-bug 경고 4건 수정 (`wab.c` `-Wuninitialized`, `videofilter.c`/`sxsi.c` `-Wreturn-type` ×3). 상세는 [Docs](Docs/potential_bug_warnings_fix.md) 참조.

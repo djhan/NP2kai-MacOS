@@ -141,7 +141,9 @@ NP2OSCFG np2oscfg = {
 	"",			/* MIDIOUT */
 	0,			/* SLANGON */
 	"",			/* SLANGSHD */
-	1			/* MACKBD */
+	1,			/* MACKBD */
+	0,			/* MOUSERAW */
+	100			/* MOUSESPD */
 #endif
 };
 static	UINT		framecnt;

@@ -51,6 +51,7 @@
 #import "macpaddlg.h"
 #import "macscrdlg.h"
 #import "macsnddlg.h"
+#import "mactask.h"
 #import "macwabdlg.h"
 #import "newdiskdlg.h"
 
@@ -65,6 +66,15 @@ enum {
 	MID_MAC_SCANLINE_75,
 	MID_MAC_SMOOTH,
 	MID_MAC_MOUSE_CAPTURE,
+	MID_MAC_MOUSE_RAW,
+	MID_MAC_MOUSE_SLOW,
+	MID_MAC_MOUSE_SPD_300,
+	MID_MAC_MOUSE_SPD_200,
+	MID_MAC_MOUSE_SPD_150,
+	MID_MAC_MOUSE_SPD_100,
+	MID_MAC_MOUSE_SPD_75,
+	MID_MAC_MOUSE_SPD_50,
+	MID_MAC_MOUSE_SPD_33,
 	MID_MAC_KBD_LAYOUT,
 	MID_MAC_PAD_OPT,
 	MID_MAC_F12_MOUSE,
@@ -107,6 +117,36 @@ static void enqueueCommand(MACMENUID menuIdentifier) {
 		s_commandQueue[s_queueTail] = menuIdentifier;
 		s_queueTail = nextTail;
 	}
+}
+
+/// 마우스 속도 메뉴 항목과 백분율 배율 매핑 엔트리.
+typedef struct {
+	MACMENUID	menuId;
+	const char	*title;
+	UINT16		speedPercent;
+} NP2MouseSpeedMenuEntry;
+
+static const NP2MouseSpeedMenuEntry s_mouseSpeedEntries[] = {
+	{ MID_MAC_MOUSE_SPD_300,	"x3.0",		300 },
+	{ MID_MAC_MOUSE_SPD_200,	"x2.0",		200 },
+	{ MID_MAC_MOUSE_SPD_150,	"x1.5",		150 },
+	{ MID_MAC_MOUSE_SPD_100,	"x1.0",		100 },
+	{ MID_MAC_MOUSE_SPD_75,		"x0.75",	75 },
+	{ MID_MAC_MOUSE_SPD_50,		"x0.5",		50 },
+	{ MID_MAC_MOUSE_SPD_33,		"x0.33",	33 }
+};
+
+/// `np2oscfg.MOUSESPD` 가 지원 목록에 없으면 기본값 `100` 으로 정규화해 반환한다.
+///
+/// - Returns: 지원 목록에 포함된 마우스 속도 백분율.
+static UINT16 normalizedMouseSpeed(void) {
+
+	for (size_t index = 0; index < NELEMENTS(s_mouseSpeedEntries); index++) {
+		if (s_mouseSpeedEntries[index].speedPercent == np2oscfg.MOUSESPD) {
+			return np2oscfg.MOUSESPD;
+		}
+	}
+	return 100;
 }
 
 /// 사운드 보드 메뉴 항목과 `SOUNDID` 매핑 엔트리.
@@ -318,6 +358,8 @@ static BOOL isMenuItemChecked(MACMENUID menuIdentifier) {
 		case MID_JASTSND:		return ((np2oscfg.jastsnd & 1) != 0);
 		case MID_SEEKSND:		return (np2cfg.MOTOR != 0);
 		case MID_MAC_MOUSE_CAPTURE:	return (mousemng_iscaptured() != 0);
+		case MID_MAC_MOUSE_RAW:		return (np2oscfg.MOUSERAW != 0);
+		case MID_MAC_MOUSE_SLOW:	return (np2cfg.slowmous != 0);
 		case MID_MAC_KBD_LAYOUT:	return (np2oscfg.MACKBD != 0);
 		case MID_S98LOGGING:	return (s98logging || S98_isopened()) ? YES : NO;
 		case MID_HF_ENABLE:		return (hf_enable == 1);
@@ -337,6 +379,12 @@ static BOOL isMenuItemChecked(MACMENUID menuIdentifier) {
 #endif
 		default:
 			break;
+	}
+
+	for (size_t index = 0; index < NELEMENTS(s_mouseSpeedEntries); index++) {
+		if (s_mouseSpeedEntries[index].menuId == menuIdentifier) {
+			return (normalizedMouseSpeed() == s_mouseSpeedEntries[index].speedPercent);
+		}
 	}
 
 	for (size_t index = 0; index < NELEMENTS(s_soundBoardEntries); index++) {
@@ -1003,12 +1051,27 @@ static NSMenuItem *buildDeviceMenu(void) {
 	}
 	addSubmenuItem(menu, @"Memory", memoryMenu);
 
-	[menu addItem:[NSMenuItem separatorItem]];
-	addCommandItem(menu,
+	/* Mouse */
+	NSMenu *mouseMenu = [[NSMenu alloc] initWithTitle:@"Mouse"];
+	addCommandItem(mouseMenu,
 				   @"Mouse Capture",
 				   MID_MAC_MOUSE_CAPTURE,
 				   @"m",
 				   (NSEventModifierFlagCommand | NSEventModifierFlagOption));
+	[mouseMenu addItem:[NSMenuItem separatorItem]];
+	addCommandItem(mouseMenu, @"Raw Input Mode", MID_MAC_MOUSE_RAW, @"", 0);
+	addCommandItem(mouseMenu, @"Limit Max Mouse Speed", MID_MAC_MOUSE_SLOW, @"", 0);
+	[mouseMenu addItem:[NSMenuItem separatorItem]];
+	for (size_t index = 0; index < NELEMENTS(s_mouseSpeedEntries); index++) {
+		addCommandItem(mouseMenu,
+					   [NSString stringWithUTF8String:s_mouseSpeedEntries[index].title],
+					   s_mouseSpeedEntries[index].menuId,
+					   @"",
+					   0);
+	}
+	addSubmenuItem(menu, @"Mouse", mouseMenu);
+
+	[menu addItem:[NSMenuItem separatorItem]];
 	addCommandItem(menu, @"Use Mac Keyboard Layout", MID_MAC_KBD_LAYOUT, @"", 0);
 	addCommandItem(menu, @"Gamepad Option…", MID_MAC_PAD_OPT, @"", 0);
 
@@ -1473,6 +1536,17 @@ void macmenu_exec(MACMENUID menuIdentifier) {
 			mousemng_toggle(MOUSEPROC_SYSTEM);
 			return;
 
+		case MID_MAC_MOUSE_RAW:
+			np2oscfg.MOUSERAW ^= 1;
+			mactask_refreshmousemode();
+			updateFlags |= SYS_UPDATEOSCFG;
+			break;
+
+		case MID_MAC_MOUSE_SLOW:
+			np2cfg.slowmous ^= 1;
+			updateFlags |= SYS_UPDATECFG;
+			break;
+
 		case MID_MAC_KBD_LAYOUT:
 			np2oscfg.MACKBD ^= 1;
 			keystat_allrelease();
@@ -1614,6 +1688,15 @@ void macmenu_exec(MACMENUID menuIdentifier) {
 			keystat_senddata(s_sendKeyEntries[index].keyCode);
 			keystat_senddata(s_sendKeyEntries[index].keyCode | 0x80);
 			return;
+		}
+	}
+
+	for (size_t index = 0; index < NELEMENTS(s_mouseSpeedEntries); index++) {
+		if (s_mouseSpeedEntries[index].menuId == menuIdentifier) {
+			np2oscfg.MOUSESPD = s_mouseSpeedEntries[index].speedPercent;
+			mactask_refreshmousemode();
+			updateFlags |= SYS_UPDATEOSCFG;
+			break;
 		}
 	}
 

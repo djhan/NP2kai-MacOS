@@ -25,6 +25,9 @@ void mactask_markcontentleftdown(void);
 /// 마우스 캡처 중이면 커서를 메인 창 콘텐츠 영역 중앙으로 다시 고정한다.
 void mactask_recentercursor(void);
 
+/// Raw Input 모드 또는 마우스 속도 변경 시 누적 이동 잔여치와 Raw 캡처 플래그를 동기화한다.
+void mactask_refreshmousemode(void);
+
 #ifdef __cplusplus
 }
 #endif

@@ -268,7 +268,10 @@ static NSString *const s_shaderSource = @
 
 	(void)notification;
 	if (s_window.occlusionState & NSWindowOcclusionStateVisible) {
-		[self refreshAfterGeometryChange];
+		[s_view updateDrawableSize];
+		if (scrnmng.enable) {
+			scrndraw_redraw();
+		}
 	}
 }
 
@@ -1151,6 +1154,34 @@ BOOL macscrn_content_center(double *globalX, double *globalY) {
 	primaryScreenHeight = NSScreen.screens[0].frame.size.height;
 	*globalX = NSMidX(rectInScreen);
 	*globalY = primaryScreenHeight - NSMidY(rectInScreen);
+	return TRUE;
+}
+
+BOOL macscrn_mouse_scale(double *scaleX, double *scaleY) {
+
+	NSSize	boundsSize;
+	CGRect	viewRect;
+
+	if (scaleX != NULL) {
+		*scaleX = 1.0;
+	}
+	if (scaleY != NULL) {
+		*scaleY = 1.0;
+	}
+	if ((s_view == nil) || (scrnmng.width <= 0) || (scrnmng.height <= 0)) {
+		return FALSE;
+	}
+	boundsSize = s_view.bounds.size;
+	calcViewRect(boundsSize.width, boundsSize.height, &viewRect);
+	if ((viewRect.size.width <= 0.0) || (viewRect.size.height <= 0.0)) {
+		return FALSE;
+	}
+	if (scaleX != NULL) {
+		*scaleX = (double)scrnmng.width / viewRect.size.width;
+	}
+	if (scaleY != NULL) {
+		*scaleY = (double)scrnmng.height / viewRect.size.height;
+	}
 	return TRUE;
 }
 

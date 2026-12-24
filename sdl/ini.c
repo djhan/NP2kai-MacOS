@@ -843,7 +843,11 @@ static const INITBL iniitem[] = {
 #endif
 	{OEMTEXT("CPUSPEED"), INITYPE_UINT32,	&np2cfg.emuspeed,	0},
 	{OEMTEXT("fontface"), INIRO_STR,		np2cfg.fontface, 255},
+#if defined(NP2_MACOS_NATIVE)
+	{OEMTEXT("SLOWMOUS"), INITYPE_BOOL,	&np2cfg.slowmous,	0},
+#else
 	{OEMTEXT("SLOWMOUS"), INIRO_BOOL,	&np2cfg.slowmous,	0},
+#endif
 
 	{OEMTEXT("keyboard"), INITYPE_KB,	&np2oscfg.KEYBOARD,	0},
 #if !defined(__LIBRETRO__)
@@ -969,6 +973,8 @@ static const INITBL iniitem[] = {
 	{OEMTEXT("SlangOn_"), INITYPE_BOOL,	&np2oscfg.SLANGON,	0},
 	{OEMTEXT("SlangShd"), INITYPE_STR,	np2oscfg.SLANGSHD,	sizeof(np2oscfg.SLANGSHD)},
 	{OEMTEXT("MacKbd__"), INITYPE_BOOL,	&np2oscfg.MACKBD,	0},
+	{OEMTEXT("MouseRaw"), INITYPE_BOOL,	&np2oscfg.MOUSERAW,	0},
+	{OEMTEXT("MouseSpd"), INITYPE_UINT16,	&np2oscfg.MOUSESPD,	0},
 #endif
 };
 

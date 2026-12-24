@@ -11,33 +11,47 @@ static BOOL		s_capture = FALSE;
 static SINT16	s_mouseX = 0;
 static SINT16	s_mouseY = 0;
 static UINT8	s_mouseBtn = uPD8255A_LEFTBIT | uPD8255A_RIGHTBIT;
+/// 에뮬레이터 코어에 1회 이상 전달된 눌림 버튼 비트 마스크.
+static UINT8	s_buttonSampled = 0;
+/// 1프레임 내 빠른 `Down -> Up` 유실을 막기 위해 코어 샘플링까지 해제를 보류한 버튼 비트 마스크.
+static UINT8	s_pendingRelease = 0;
 
 /// 현재 누적된 마우스 이동량과 버튼 상태를 읽고, 게임패드 마우스 입력을 합산한다.
 ///
 /// - Parameters:
 ///   - x: X 이동량을 받을 포인터.
 ///   - y: Y 이동량을 받을 포인터.
-///   - clear: 0이 아니면 읽은 뒤 누적 이동량을 초기화한다.
+///   - clear: 0이 아니면 읽은 뒤 누적 이동량을 초기화하고 보류된 버튼 해제를 반영한다.
 /// - Returns: 마우스 및 게임패드 버튼 비트 (0이면 눌림).
 UINT8 mousemng_getstat(SINT16 *x, SINT16 *y, int clear) {
 
 	SINT16	padX = 0;
 	SINT16	padY = 0;
 	UINT8	padBtn;
+	UINT8	currentButtons;
 
 	padBtn = joymng_getmouse(&padX, &padY);
 	s_mouseX += padX;
 	s_mouseY += padY;
 	*x = s_mouseX;
 	*y = s_mouseY;
+	currentButtons = s_mouseBtn & padBtn;
 	if (clear) {
+		UINT8 pressedMask = (UINT8)((~s_mouseBtn) & (uPD8255A_LEFTBIT | uPD8255A_RIGHTBIT));
+
 		s_mouseX = 0;
 		s_mouseY = 0;
+		s_buttonSampled |= pressedMask;
+		if (s_pendingRelease != 0) {
+			s_mouseBtn |= s_pendingRelease;
+			s_buttonSampled &= (UINT8)~s_pendingRelease;
+			s_pendingRelease = 0;
+		}
 	}
 	mousemng.x = *x;
 	mousemng.y = *y;
-	mousemng.btn = s_mouseBtn & padBtn;
-	return mousemng.btn;
+	mousemng.btn = currentButtons;
+	return currentButtons;
 }
 
 /// 마우스 관리자 상태를 초기화한다.
@@ -48,6 +62,8 @@ void mousemng_initialize(void) {
 	s_mouseX = 0;
 	s_mouseY = 0;
 	s_mouseBtn = uPD8255A_LEFTBIT | uPD8255A_RIGHTBIT;
+	s_buttonSampled = 0;
+	s_pendingRelease = 0;
 	mousemng.btn = s_mouseBtn;
 	mousemng.flag = (1 << MOUSEPROC_SYSTEM);
 }
@@ -80,6 +96,8 @@ void mousemng_setcapture(BOOL capture) {
 	s_mouseX = 0;
 	s_mouseY = 0;
 	s_mouseBtn = uPD8255A_LEFTBIT | uPD8255A_RIGHTBIT;
+	s_buttonSampled = 0;
+	s_pendingRelease = 0;
 	mousemng.x = 0;
 	mousemng.y = 0;
 	mousemng.btn = s_mouseBtn;
@@ -142,19 +160,26 @@ void mousemng_motion(int dx, int dy) {
 	}
 }
 
-/// 캡처 중 마우스 버튼 상태를 갱신한다.
+/// 캡처 중 마우스 버튼 상태를 갱신한다 (코어 미샘플링 상태의 빠른 클릭은 해제를 1프레임 보류).
 ///
 /// - Parameters:
 ///   - bit: `uPD8255A_LEFTBIT` 또는 `uPD8255A_RIGHTBIT`.
 ///   - down: 눌렸으면 `TRUE`, 떼었으면 `FALSE`.
 void mousemng_button(UINT8 bit, BOOL down) {
 
-	if (s_capture) {
-		if (down) {
-			s_mouseBtn &= ~bit;
-		} else {
-			s_mouseBtn |= bit;
-		}
+	if (!s_capture) {
+		return;
+	}
+	if (down) {
+		s_mouseBtn &= (UINT8)~bit;
+		s_pendingRelease &= (UINT8)~bit;
+		s_buttonSampled &= (UINT8)~bit;
+	} else if (((s_mouseBtn & bit) == 0) && ((s_buttonSampled & bit) == 0)) {
+		s_pendingRelease |= bit;
+	} else {
+		s_mouseBtn |= bit;
+		s_pendingRelease &= (UINT8)~bit;
+		s_buttonSampled &= (UINT8)~bit;
 	}
 }
 

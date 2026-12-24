@@ -45,6 +45,14 @@ extern "C" {
 /// - Returns: 창이 있어 좌표를 구했으면 `TRUE`.
 BOOL macscrn_content_center(double *globalX, double *globalY);
 
+/// 현재 표시 뷰포트(포인트 단위) 대비 PC-98 논리 해상도의 마우스 이동 스케일을 구한다.
+///
+/// - Parameters:
+///   - scaleX: 가로 스케일(`logicalWidth / viewWidth`)을 받을 포인터 (`NULL` 허용).
+///   - scaleY: 세로 스케일(`logicalHeight / viewHeight`)을 받을 포인터 (`NULL` 허용).
+/// - Returns: 유효한 뷰포트와 해상도가 있어 스케일을 계산했으면 `TRUE`, 아니면 `FALSE`(기본값 `1.0` 설정).
+BOOL macscrn_mouse_scale(double *scaleX, double *scaleY);
+
 /// Slang 쉐이더 활성 여부와 프리셋을 실시간으로 적용하고 메인 창 화면을 즉시 갱신한다.
 ///
 /// - Parameters:
