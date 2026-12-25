@@ -17,7 +17,7 @@
 #include <vram/palettes.h>
 
 /// Screen Option 4탭 대화상자의 컨트롤과 설정 반영을 관리하는 컨트롤러.
-@interface NP2ScreenDialogController : NSObject <NSTabViewDelegate>
+@interface NP2ScreenDialogController : NSObject <NSTabViewDelegate, NSMenuItemValidation>
 @property (strong) NSPanel *panel;
 @property (strong) NSTabView *tabView;
 @property (strong) NSLayoutConstraint *tabViewHeightConstraint;
@@ -51,6 +51,7 @@
 @property (strong) NSPopUpButton *slangShaderPopup;
 @property (strong) NSTextField *slangStatusLabel;
 @property (copy) NSArray<NSString *> *slangPresets;
+@property (copy) NSString *selectedSlangPresetPath;
 @property (assign) BOOL initialSlangEnabled;
 @property (copy) NSString *initialSlangPreset;
 @property (assign) BOOL slangPreviewModified;
@@ -344,30 +345,19 @@ static void collectShaderPresetCallback(const char *relativePath, void *context)
 												   self,
 												   @selector(slangOptionChanged:));
 
-	NSPopUpButton *shaderPopup = [[NSPopUpButton alloc] initWithFrame:NSZeroRect pullsDown:NO];
+	NSPopUpButton *shaderPopup = [[NSPopUpButton alloc] initWithFrame:NSZeroRect pullsDown:YES];
 	[shaderPopup setControlSize:NSControlSizeRegular];
-	shaderPopup.target = self;
-	shaderPopup.action = @selector(slangOptionChanged:);
 	[shaderPopup.widthAnchor constraintGreaterThanOrEqualToConstant:260.0].active = YES;
 
+	_slangShaderPopup = shaderPopup;
 	if (_slangPresets.count > 0) {
-		NSInteger selectedIndex = 0;
-		for (NSInteger index = 0; index < (NSInteger)_slangPresets.count; index++) {
-			NSString *relativePath = _slangPresets[(NSUInteger)index];
-			NSString *displayTitle = [relativePath stringByDeletingPathExtension];
-			[shaderPopup addItemWithTitle:displayTitle];
-			NSMenuItem *addedItem = [shaderPopup lastItem];
-			addedItem.representedObject = relativePath;
-			if ([relativePath isEqualToString:_initialSlangPreset]) {
-				selectedIndex = index;
-			}
-		}
-		[shaderPopup selectItemAtIndex:selectedIndex];
+		// 풀다운 버튼의 첫 항목은 메뉴에 나오지 않고 버튼 제목으로 쓰인다.
+		[shaderPopup addItemWithTitle:@""];
+		[self addSlangPresetItemsToMenu:shaderPopup.menu];
+		[self selectSlangPreset:[_slangPresets containsObject:_initialSlangPreset] ? _initialSlangPreset : _slangPresets.firstObject];
 	} else {
 		[shaderPopup addItemWithTitle:@"(No shaders found)"];
-		shaderPopup.lastItem.enabled = NO;
 	}
-	_slangShaderPopup = shaderPopup;
 
 	NSTextField *statusLabel = macmodal_create_label(@"",
 													 NSTextAlignmentLeft,
@@ -424,19 +414,63 @@ static void collectShaderPresetCallback(const char *relativePath, void *context)
 	_smoothCheckbox.enabled = !slangEnabled;
 }
 
-/// 현재 팝업 메뉴에서 선택된 `.slangp` 상대 경로를 반환한다.
+/// 프리셋을 폴더별 서브 메뉴로 묶어 추가한다. 폴더에 없는 프리셋은 메뉴에 바로 추가한다.
 ///
-/// - Returns: 선택된 프리셋 상대 경로 문자열. 선택 가능한 프리셋이 없으면 `nil`.
-- (NSString *)selectedSlangPresetPath {
+/// - Parameters:
+///   - menu: 항목을 추가할 메뉴.
+- (void)addSlangPresetItemsToMenu:(NSMenu *)menu {
 
-	id representedObject = _slangShaderPopup.selectedItem.representedObject;
-	if ([representedObject isKindOfClass:[NSString class]]) {
-		return (NSString *)representedObject;
+	NSMutableDictionary<NSString *, NSMenu *> *folderMenus = [NSMutableDictionary dictionaryWithObject:menu forKey:@""];
+	for (NSString *relativePath in _slangPresets) {
+		NSString *folder = relativePath.stringByDeletingLastPathComponent;
+		if (folderMenus[folder] == nil) {
+			folderMenus[folder] = [[NSMenu alloc] initWithTitle:folder];
+		}
+		NSMenuItem *presetItem = [folderMenus[folder] addItemWithTitle:relativePath.lastPathComponent.stringByDeletingPathExtension
+																action:@selector(slangPresetChosen:)
+														 keyEquivalent:@""];
+		presetItem.target = self;
+		presetItem.representedObject = relativePath;
 	}
-	return nil;
+	[folderMenus removeObjectForKey:@""];
+	for (NSString *folder in [folderMenus.allKeys sortedArrayUsingSelector:@selector(localizedStandardCompare:)]) {
+		[menu addItemWithTitle:folder action:nil keyEquivalent:@""].submenu = folderMenus[folder];
+	}
 }
 
-/// Slang 쉐이더 체크박스 또는 팝업 메뉴 변경 시 즉시 화면에 반영한다.
+/// 프리셋을 선택 상태로 기억하고 버튼 제목을 바꾼다.
+///
+/// `NSPopUpButton` 은 서브 메뉴의 항목을 선택할 수 없으므로 선택한 경로를 직접 보관한다.
+///
+/// - Parameters:
+///   - relativePath: 선택할 프리셋 상대 경로.
+- (void)selectSlangPreset:(NSString *)relativePath {
+
+	self.selectedSlangPresetPath = relativePath;
+	[_slangShaderPopup itemAtIndex:0].title = relativePath.stringByDeletingPathExtension;
+	[_slangShaderPopup synchronizeTitleAndSelectedItem];
+}
+
+/// 메뉴를 열 때 선택한 프리셋에 체크 표시를 한다.
+- (BOOL)validateMenuItem:(NSMenuItem *)menuItem {
+
+	if (menuItem.action == @selector(slangPresetChosen:)) {
+		menuItem.state = [menuItem.representedObject isEqual:_selectedSlangPresetPath] ? NSControlStateValueOn : NSControlStateValueOff;
+	}
+	return YES;
+}
+
+/// 메뉴에서 고른 프리셋을 즉시 화면에 반영한다.
+///
+/// - Parameters:
+///   - sender: 선택한 메뉴 항목.
+- (void)slangPresetChosen:(NSMenuItem *)sender {
+
+	[self selectSlangPreset:sender.representedObject];
+	[self slangOptionChanged:sender];
+}
+
+/// Slang 쉐이더 체크박스 또는 프리셋 변경 시 즉시 화면에 반영한다.
 ///
 /// - Parameters:
 ///   - sender: 이벤트를 발생시킨 컨트롤.
