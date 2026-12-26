@@ -41,6 +41,11 @@ void sound_sync(void);
 const SINT32 *sound_pcmlock(void);
 void sound_pcmunlock(const SINT32 *hdl);
 
+#if defined(NP2_MACOS_NATIVE)
+BOOL sound_isblockready(void);
+void sound_skip(UINT samples);
+#endif
+
 #if defined(SUPPORT_WAVEREC)
 BRESULT sound_recstart(const OEMCHAR *filename);
 void sound_recstop(void);

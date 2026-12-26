@@ -13,7 +13,8 @@
 
 enum {
 	MACCFG_MULT_MIN	= 1,
-	MACCFG_MULT_MAX	= 100
+	MACCFG_MULT_MAX	= 100,
+	MACCFG_LATENCY_MIN	= 40		/* 출력 대기열이 낼 수 있는 가장 짧은 지연(ms) */
 };
 
 /// Preferences 대화상자의 컨트롤 상태 및 반영 로직을 관리하는 컨트롤러.
@@ -96,12 +97,12 @@ enum {
 	NSStackView *soundRateGroup = macmodal_create_hstack(_soundRateRadios, 12.0);
 
 	UINT initialDelay = np2cfg.delayms;
-	if (initialDelay < 20) {
-		initialDelay = 20;
+	if (initialDelay < MACCFG_LATENCY_MIN) {
+		initialDelay = MACCFG_LATENCY_MIN;
 	} else if (initialDelay > 1000) {
 		initialDelay = 1000;
 	}
-	_soundBufferSlider = macmodal_create_slider(20, 1000, (double)initialDelay, self, @selector(soundBufferChanged:));
+	_soundBufferSlider = macmodal_create_slider(MACCFG_LATENCY_MIN, 1000, (double)initialDelay, self, @selector(soundBufferChanged:));
 	[_soundBufferSlider.widthAnchor constraintEqualToConstant:210.0].active = YES;
 	_soundBufferLabel = macmodal_create_label(@"", NSTextAlignmentRight, numericFont);
 	[_soundBufferLabel.widthAnchor constraintEqualToConstant:56.0].active = YES;
@@ -178,8 +179,8 @@ enum {
 - (void)refreshBufferLabel {
 
 	UINT bufferMilliseconds = (UINT)llround(_soundBufferSlider.doubleValue);
-	if (bufferMilliseconds < 20) {
-		bufferMilliseconds = 20;
+	if (bufferMilliseconds < MACCFG_LATENCY_MIN) {
+		bufferMilliseconds = MACCFG_LATENCY_MIN;
 	} else if (bufferMilliseconds > 1000) {
 		bufferMilliseconds = 1000;
 	}
@@ -283,8 +284,8 @@ enum {
 	}
 
 	UINT targetDelay = (UINT)llround(_soundBufferSlider.doubleValue);
-	if (targetDelay < 20) {
-		targetDelay = 20;
+	if (targetDelay < MACCFG_LATENCY_MIN) {
+		targetDelay = MACCFG_LATENCY_MIN;
 	} else if (targetDelay > 1000) {
 		targetDelay = 1000;
 	}

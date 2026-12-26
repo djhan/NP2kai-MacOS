@@ -31,6 +31,9 @@ typedef struct {
 	UINT	samples;
 	UINT	reserve;
 	UINT	remain;
+#if defined(NP2_MACOS_NATIVE)
+	UINT	skip;
+#endif
 #if defined(SUPPORT_WAVEREC)
 	WAVEFILEH rec;
 #endif	/* defined(SUPPORT_WAVEREC) */
@@ -46,6 +49,9 @@ static void streamreset(void) {
 	sndstream.ptr = sndstream.buffer;
 	sndstream.remain = sndstream.samples + sndstream.reserve;
 	sndstream.cbreg = sndstream.cb;
+#if defined(NP2_MACOS_NATIVE)
+	sndstream.skip = 0;
+#endif
 	SNDCSEC_LEAVE;
 }
 
@@ -328,6 +334,26 @@ void sound_streamregist(void *hdl, SOUNDCB cbfn) {
 
 // ----
 
+#if defined(NP2_MACOS_NATIVE)
+/// VM 이 진행한 시간만으로 출력 블록 하나가 다 만들어졌는지 확인한다.
+///
+/// - Returns: `sound_pcmlock()` 이 모자란 샘플을 앞당겨 만들지 않아도 되면 `TRUE`.
+BOOL sound_isblockready(void) {
+
+	return ((sndstream.buffer != NULL) && (sndstream.remain <= sndstream.reserve)) ? TRUE : FALSE;
+}
+
+/// 밀린 출력 지연을 줄이기 위해 앞으로 만들 샘플을 건너뛴다.
+///
+/// - Parameters:
+///   - samples: 건너뛸 스테레오 프레임 수.
+/// - Note: 만든 소리를 버리지 않고 음원을 잠시 멈추므로 파형이 끊어지지 않는다.
+void sound_skip(UINT samples) {
+
+	sndstream.skip = samples;
+}
+#endif
+
 void sound_sync(void)
 {
 
@@ -370,7 +396,15 @@ void sound_sync(void)
 	}
 	else
 #endif	/* defined(SUPPORT_WAVEREC) */
+	{
+#if defined(NP2_MACOS_NATIVE)
+		UINT skipped = MIN(sndstream.skip, length);
+		sndstream.skip -= skipped;
+		streamprepare(length - skipped);
+#else
 		streamprepare(length);
+#endif
+	}
 	soundcfg.lastclock += length * soundcfg.clockbase / soundcfg.hzbase;
 	beep_eventreset();
 	SNDCSEC_LEAVE;
@@ -426,7 +460,8 @@ void sound_pcmunlock(const SINT32 *hdl) {
 			//CopyMemory(sndstream.buffer,
 			//			sndstream.buffer + (sndstream.samples * 2),
 			//									(sndstream.samples * 2));
-			CopyMemory(sndstream.buffer,
+			/* reserve 가 samples 보다 크면 두 영역이 겹친다 */
+			memmove(sndstream.buffer,
 						sndstream.buffer + (sndstream.samples * 2),
 												leng * 2 * sizeof(SINT32));
 		}

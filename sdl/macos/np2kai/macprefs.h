@@ -35,6 +35,11 @@ BOOL macprefs_is_legacy_migrated(void);
 /// 구형 `.cfg` 파일 마이그레이션 완료 플래그를 기록한다.
 void macprefs_mark_legacy_migrated(void);
 
+/// 저장된 사운드 버퍼가 이전 기본값(150ms)이면 새 기본값(50ms)으로 한 번만 바꾼다.
+///
+/// - Note: 이후 사용자가 150ms 를 다시 고르면 그대로 유지한다. `macprefs_load()` 전에 호출한다.
+void macprefs_migrate_sound_latency(void);
+
 /// macOS 표준 Application Support 아래 `np2kai` 디렉터리 경로(`~/Library/Application Support/np2kai`)를 반환한다.
 ///
 /// - Returns: 디렉터리 UTF-8 경로 문자열 (최초 호출 시 자동 생성). 조회 실패 시 `NULL`.

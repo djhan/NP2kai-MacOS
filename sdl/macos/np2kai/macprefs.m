@@ -16,6 +16,8 @@ static NSString *const kPrefWindowRectY = @"WindowRectY";
 static NSString *const kPrefWindowRectWidth = @"WindowRectWidth";
 static NSString *const kPrefWindowRectHeight = @"WindowRectHeight";
 static NSString *const kPrefLegacyMigrated = @"NP2KaiLegacyConfigMigrated";
+static NSString *const kPrefSoundLatency = @"Latencys";
+static NSString *const kPrefSoundLatencyMigrated = @"NP2KaiSoundLatencyMigrated";
 
 /// `~/Library/Application Support/np2kai` 경로를 조회하고, 없으면 최초 1회 자동 생성한다.
 ///
@@ -406,6 +408,20 @@ BOOL macprefs_is_legacy_migrated(void) {
 void macprefs_mark_legacy_migrated(void) {
 
 	[[NSUserDefaults standardUserDefaults] setBool:YES forKey:kPrefLegacyMigrated];
+}
+
+void macprefs_migrate_sound_latency(void) {
+
+	@autoreleasepool {
+		NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
+		if ([defaults boolForKey:kPrefSoundLatencyMigrated]) {
+			return;
+		}
+		if ([defaults integerForKey:kPrefSoundLatency] == 150) {
+			[defaults setInteger:50 forKey:kPrefSoundLatency];
+		}
+		[defaults setBool:YES forKey:kPrefSoundLatencyMigrated];
+	}
 }
 
 const char *macprefs_app_support_dir(void) {

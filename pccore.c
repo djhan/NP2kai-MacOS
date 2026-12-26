@@ -164,7 +164,11 @@ NP2CFG np2cfg = {
     0x000000,
     0xffffff,
     44100,
+#if defined(NP2_MACOS_NATIVE)
+    50,
+#else
     150,
+#endif
     4,
     0,
     {0, 0, 0},

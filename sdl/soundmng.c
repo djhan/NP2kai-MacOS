@@ -152,7 +152,11 @@ int pcm_volume_default = PCM_VOULE_DEFAULT;
  * buffer
  */
 #ifndef	NSOUNDBUFFER
+#if defined(NP2_MACOS_NATIVE)
+#define	NSOUNDBUFFER	256
+#else
 #define	NSOUNDBUFFER	4
+#endif
 #endif
 static struct sndbuf {
 	struct sndbuf *next;
@@ -160,6 +164,9 @@ static struct sndbuf {
 	UINT size;
 	UINT remain;
 } sound_buffer[NSOUNDBUFFER];
+
+/* 실제로 쓰는 버퍼 수 */
+static UINT sndbuf_count = NSOUNDBUFFER;
 
 static struct sndbuf *sndbuf_freelist;
 #define	SNDBUF_FREELIST_FIRST()		(sndbuf_freelist)
@@ -212,6 +219,32 @@ do {									\
 static BRESULT buffer_init(void);
 static void buffer_destroy(void);
 static void buffer_clear(void);
+
+#if defined(NP2_MACOS_NATIVE)
+#define	MACAUDIO_NQUEUEBUF			3
+#define	MACAUDIO_BLOCK_MSEC			5		/* 2의 거듭제곱으로 올림한다 (44.1/48kHz 에서 256프레임) */
+#define	MACAUDIO_MIN_LOW_BLOCKS		2
+#define	MACAUDIO_BURST_BLOCKS		6		/* VM 이 한 프레임을 몰아서 만드는 동안 더 쌓일 수 있는 블록 수 */
+#define	MACAUDIO_TRIM_INTERVAL_NSEC	1000000000ull
+#define	MACAUDIO_LOG_INTERVAL_NSEC	1000000000ull
+
+/* 아래 값은 드라이버 락으로 보호한다 */
+static UINT		s_macFilledBlocks = 0;
+static UINT		s_macUnderrunCount = 0;
+static UINT		s_macMissingFrames = 0;
+static BOOL		s_macPrimed = FALSE;	/* 첫 블록을 넘기기 전의 무음은 고갈로 세지 않는다 */
+/* 아래 값은 에뮬레이션 스레드에서만 쓴다 */
+static UINT		s_macLowBlocks = MACAUDIO_MIN_LOW_BLOCKS;
+static UINT		s_macMinFilledBlocks = NSOUNDBUFFER;
+static UINT64	s_macTrimTime = 0;
+static UINT64	s_macLogTime = 0;
+static UINT64	s_macSyncTime = 0;
+static UINT64	s_macMaxSyncInterval = 0;
+static BOOL		s_macSyncing = FALSE;
+
+static UINT macaudio_configure_latency(UINT rate, UINT latencyMsec);
+static void macaudio_sync(void);
+#endif
 
 
 static UINT
@@ -344,8 +377,12 @@ soundmng_create(UINT rate, UINT bufmsec)
 
 	snddrv_setup();
 
+#if defined(NP2_MACOS_NATIVE)
+	samples = macaudio_configure_latency(rate, bufmsec);
+#else
 	samples = (rate * bufmsec) / 1000 / 2;
 	samples = calc_blocksize(samples);
+#endif
 	opna_frame = samples * 2 * sizeof(SINT16);
 
 	if ((*snddrv.drvinit)(rate, samples) != SUCCESS) {
@@ -469,6 +506,11 @@ soundmng_deinitialize(void)
 void
 soundmng_sync(void)
 {
+#if defined(NP2_MACOS_NATIVE)
+	if (opened) {
+		macaudio_sync();
+	}
+#else
 	struct sndbuf *sndbuf;
 	const SINT32 *pcm;
 
@@ -491,6 +533,7 @@ soundmng_sync(void)
 		}
 		sounddrv_unlock();
 	}
+#endif
 }
 
 void
@@ -657,6 +700,8 @@ buffer_init(void)
 			_MFREE(sound_buffer[i].buf);
 			sound_buffer[i].buf = NULL;
 		}
+	}
+	for (i = 0; i < (int)sndbuf_count; i++) {
 		sound_buffer[i].buf = _MALLOC(opna_frame, "sound buffer");
 		if (sound_buffer[i].buf == NULL) {
 			g_printerr("buffer_init: can't alloc memory\n");
@@ -681,14 +726,18 @@ buffer_clear(void)
 
 	SNDBUF_FREELIST_INIT();
 	SNDBUF_FILLED_QUEUE_INIT();
+#if defined(NP2_MACOS_NATIVE)
+	s_macFilledBlocks = 0;
+	s_macPrimed = FALSE;
+#endif
 
-	for (i = 0; i < NSOUNDBUFFER; i++) {
+	for (i = 0; i < (int)sndbuf_count; i++) {
 		sound_buffer[i].next = &sound_buffer[i + 1];
 		if (sound_buffer[i].buf != NULL)
 			memset(sound_buffer[i].buf, 0, opna_frame);
 		sound_buffer[i].size = sound_buffer[i].remain = opna_frame;
 	}
-	sound_buffer[NSOUNDBUFFER - 1].next = NULL;
+	sound_buffer[sndbuf_count - 1].next = NULL;
 
 	sndbuf_freelist = sound_buffer;
 }
@@ -1284,8 +1333,6 @@ sdlaudio_callback(void *userdata, unsigned char *stream, int len)
 #include <AudioToolbox/AudioToolbox.h>
 #include <pthread.h>
 
-#define	MACAUDIO_NQUEUEBUF	3
-
 static	AudioQueueRef		s_macAudioQueue = NULL;
 static	AudioQueueBufferRef	s_macAudioBuffers[MACAUDIO_NQUEUEBUF];
 static	pthread_mutex_t		s_macAudioMutex = PTHREAD_MUTEX_INITIALIZER;
@@ -1334,6 +1381,10 @@ macaudio_callback(void *userdata, AudioQueueRef queue, AudioQueueBufferRef buffe
 
 		sndbuf = SNDBUF_FILLED_QUEUE_FIRST();
 		if (sndbuf == NULL) {
+			if (s_macPrimed) {
+				s_macUnderrunCount++;
+				s_macMissingFrames += remain / (2 * sizeof(SINT16));
+			}
 			break;
 		}
 		copyBytes = (sndbuf->remain < remain) ? sndbuf->remain : remain;
@@ -1354,12 +1405,134 @@ macaudio_callback(void *userdata, AudioQueueRef queue, AudioQueueBufferRef buffe
 		if (sndbuf->remain == 0) {
 			SNDBUF_FILLED_QUEUE_REMOVE_HEAD();
 			SNDBUF_FREELIST_INSERT_HEAD(sndbuf);
+			s_macFilledBlocks--;
 		}
 	}
 	macaudio_unlock();
 
 	buffer->mAudioDataByteSize = s_macAudioFrameBytes;
 	AudioQueueEnqueueBuffer(queue, buffer, 0, NULL);
+}
+
+/// 목표 지연에 맞춰 출력 블록 크기와 대기 블록 수를 정한다.
+///
+/// - Parameters:
+///   - rate: 샘플링 레이트(Hz).
+///   - latencyMsec: 장치 지연을 뺀 목표 지연(ms).
+/// - Returns: 1 블록당 스테레오 프레임 수.
+/// - Note: `AudioQueue` 와 VM 의 프레임 단위 생성에 평균 4.6 블록이 더 걸린다. 하한은 44.1kHz 에서 약 40ms 이다.
+static UINT
+macaudio_configure_latency(UINT rate, UINT latencyMsec)
+{
+	UINT blockFrames = calc_blocksize(rate * MACAUDIO_BLOCK_MSEC / 1000);
+	SINT32 lowBlocks = (SINT32)((double)latencyMsec * rate / 1000.0 / blockFrames - 4.6 + 0.5);
+
+	lowBlocks = MAX(lowBlocks, MACAUDIO_MIN_LOW_BLOCKS);
+	lowBlocks = MIN(lowBlocks, NSOUNDBUFFER - MACAUDIO_BURST_BLOCKS);
+	s_macLowBlocks = (UINT)lowBlocks;
+	sndbuf_count = s_macLowBlocks + MACAUDIO_BURST_BLOCKS;
+	s_macMinFilledBlocks = NSOUNDBUFFER;
+	return blockFrames;
+}
+
+/// 버퍼 고갈을 최대 1초에 한 번 콘솔에 기록한다.
+///
+/// - Parameters:
+///   - now: 현재 단조 시각(ns).
+/// - Note: `max sync interval` 이 대기량보다 길면 VM 이 늦은 것이고, 짧으면 오디오 출력 쪽 문제이다.
+static void
+macaudio_log_underrun(UINT64 now)
+{
+	UINT underrunCount;
+	UINT missingFrames;
+
+	if ((now - s_macLogTime) < MACAUDIO_LOG_INTERVAL_NSEC) {
+		return;
+	}
+	s_macLogTime = now;
+	macaudio_lock();
+	underrunCount = s_macUnderrunCount;
+	missingFrames = s_macMissingFrames;
+	s_macUnderrunCount = 0;
+	s_macMissingFrames = 0;
+	macaudio_unlock();
+	if (underrunCount > 0) {
+		fprintf(stderr, "np2kai: FM/PCM underrun: %u time(s), %.1fms of silence, max sync interval %.1fms\n",
+				underrunCount,
+				(double)missingFrames * 1000.0 / soundcfg.rate,
+				(double)s_macMaxSyncInterval / 1000000.0);
+	}
+	s_macMaxSyncInterval = 0;
+}
+
+/// VM 이 만든 소리를 블록 단위로 재생 대기열에 넘긴다.
+///
+/// 블록이 다 찼을 때만 넘기고, 대기 블록이 `s_macLowBlocks` 보다 적을 때만 모자란 샘플을 앞당겨 만든다.
+/// 빈 버퍼가 보일 때마다 앞당겨 만들면 그만큼 뒤이어 온 VM 의 소리가 버려져 끊겨 들린다.
+static void
+macaudio_sync(void)
+{
+	UINT64 now = clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
+	UINT filledBlocks;
+	struct sndbuf *sndbuf;
+	const SINT32 *pcm;
+
+	if (s_macSyncing) {
+		return;
+	}
+	/* `sound_pcmlock()` 은 아직 소리로 만들지 않은 VM 시간을 버리므로 먼저 반영한다. `sound_sync()` 는 이 함수를 다시 부른다 */
+	s_macSyncing = TRUE;
+	sound_sync();
+	s_macSyncing = FALSE;
+
+	if (s_macSyncTime != 0) {
+		s_macMaxSyncInterval = MAX(s_macMaxSyncInterval, now - s_macSyncTime);
+	}
+	s_macSyncTime = now;
+	macaudio_log_underrun(now);
+
+	sounddrv_lock();
+	filledBlocks = s_macFilledBlocks;
+	sounddrv_unlock();
+	s_macMinFilledBlocks = MIN(s_macMinFilledBlocks, filledBlocks);
+	if ((now - s_macTrimTime) >= MACAUDIO_TRIM_INTERVAL_NSEC) {
+		/* VM 이 멈췄다 따라잡으면 대기량이 늘어난 채로 남으므로 한 블록씩 줄인다 */
+		if ((s_macTrimTime != 0) && (s_macMinFilledBlocks < NSOUNDBUFFER) &&
+			(s_macMinFilledBlocks > (s_macLowBlocks + 1))) {
+			sound_skip(opna_frame / (2 * sizeof(SINT16)));
+		}
+		s_macTrimTime = now;
+		s_macMinFilledBlocks = NSOUNDBUFFER;
+	}
+
+	for (;;) {
+		sounddrv_lock();
+		sndbuf = SNDBUF_FREELIST_FIRST();
+		if ((sndbuf == NULL) || ((s_macFilledBlocks >= s_macLowBlocks) && (!sound_isblockready()))) {
+			sounddrv_unlock();
+			break;
+		}
+		SNDBUF_FREELIST_REMOVE_HEAD();
+		sounddrv_unlock();
+
+		pcm = sound_pcmlock();
+		if (pcm != NULL) {
+			(*fnmix)((SINT16 *)sndbuf->buf, pcm, opna_frame);
+		}
+		sound_pcmunlock(pcm);
+		sndbuf->remain = sndbuf->size;
+
+		sounddrv_lock();
+		if (pcm == NULL) {
+			SNDBUF_FREELIST_INSERT_HEAD(sndbuf);
+			sounddrv_unlock();
+			break;
+		}
+		SNDBUF_FILLED_QUEUE_INSERT_TAIL(sndbuf);
+		s_macFilledBlocks++;
+		s_macPrimed = TRUE;
+		sounddrv_unlock();
+	}
 }
 
 /// AudioToolbox `AudioQueue` 를 생성하고 무음 버퍼 3개를 사전 적재한다.
@@ -1425,6 +1598,8 @@ static void
 macaudio_play(void)
 {
 	if (s_macAudioQueue != NULL) {
+		/* 멈춰 있던 시간은 VM 지연으로 세지 않는다 */
+		s_macSyncTime = 0;
 		AudioQueueStart(s_macAudioQueue, NULL);
 	}
 }

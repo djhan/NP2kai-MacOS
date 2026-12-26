@@ -1042,6 +1042,7 @@ void initload(void) {
 		}
 		macprefs_mark_legacy_migrated();
 	}
+	macprefs_migrate_sound_latency();
 	macprefs_load(iniitem, INIITEMS);
 	if (np2oscfg.snddrv == SNDDRV_SDL) {
 		np2oscfg.snddrv = SNDDRV_MACOS;
