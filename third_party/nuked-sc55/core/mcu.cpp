@@ -32,6 +32,9 @@
 #include <limits.h>
 #endif
 
+// Rendering runs in the real-time audio thread, where stdio must not be used.
+#define printf(...) ((void)0)
+
 const char* rs_name[ROM_SET_COUNT] = {
     "SC-55mk2",
     "SC-55st",

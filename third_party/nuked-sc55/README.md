@@ -18,19 +18,24 @@ Local changes dated 2026-09-07:
   high-pass at about 5 Hz, reset with the module. The emulated DAC idles at a constant
   1/64 full-scale offset, which the real module's coupling capacitors remove; left in,
   every host buffer gap made it a steady low buzz.
+- `core/mcu.cpp`, `core/submcu.cpp` (2026-12-26): compile out `printf`, because rendering now
+  runs in the real-time audio thread.
 - `core/mcu.h`: replace SDL atomic button type with a worker-owned integer.
 - `core/submcu.cpp`: remove an unused SDL audio include.
 - `core/mcu_timer.h`: expose the existing timer reset function.
 - Other upstream files are unchanged.
 
-The bridge is single-instance and not internally thread-safe: all calls must be
-serialized by SC55Synthesizer's worker. It renders stereo float audio at 64 kHz,
+The bridge is single-instance and not internally thread-safe: `macsc55.m` serializes all
+calls with one lock. It renders stereo float audio at 64 kHz,
 matching the upstream original-SC-55 output. Core files use -O2 in Debug as well
 as Release because instruction-by-instruction emulation is time-sensitive.
 
 Only SC-55 mk1 ROM sets are offered by this integration. Program ROM2 accepts
 256 or 512 KiB as upstream does. Files are checked by name, size and nonempty
 contents, not by a known-ROM hash catalogue. Never add firmware to this directory.
+
+Host tests in this repository: `sh tests/macos_audio/run.sh`. The `tests/sc55` commands below
+belong to the MPX68K project this copy came from.
 
 Validation: `make -C tests/sc55` tests invalid sizes, reset determinism, rendering
 and UART backpressure using synthetic firmware with address/undefined sanitizers.
@@ -53,11 +58,7 @@ make -C tests/sc55 rom ROM_DIR='/path/to/your/SC-55 ROM folder'
 The macOS app's folder selection, test-note action and saved-folder restoration
 were also exercised with this ROM set. No ROM files are stored in the repository.
 
-Timing: internal MIDI delay now uses monotonic arrival deadlines serviced by the
-audio worker, rather than a second wait for a SpriteKit frame. Three reusable
-512-frame buffers replace the former 1024-frame buffers: queued audio is 24 ms
-instead of 48 ms, and MIDI delivery is checked every 8 ms of generated audio.
-Configured MIDI output delay is retained for FM/ADPCM synchronization. The source
-X68000 emulator still hands off MIDI once per emulated frame.
-Host tests cover deadline ordering, long SysEx backpressure and cancellation.
-The optional real-ROM test also measures 512-frame rendering with a 28-note load.
+Timing (NP2kai, 2026-12-26): the host renders directly in the `AVAudioSourceNode` callback, so no
+audio is queued ahead. MIDI bytes reach the callback through a lock-free ring buffer. The core is
+guarded by a lock that the callback only tries; it outputs silence while the worker loads ROMs or
+resets. The former three 512-frame buffers (24 ms) are gone. See `Docs/audio_dropout_fix.md`.

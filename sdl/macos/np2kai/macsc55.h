@@ -20,9 +20,9 @@ void macsc55_deinitialize(void);
 /// - Returns: 저장된 북마크가 있으면 `TRUE`, 없으면 `FALSE`.
 BOOL macsc55_has_saved_rom_folder(void);
 
-/// 현재 SC-55 신디사이저 오디오 렌더링이 활성 실행 중인지 반환한다.
+/// SC-55 신디사이저가 MIDI 메시지를 받을 준비가 되었는지 반환한다.
 ///
-/// - Returns: 활성 실행 중이면 `TRUE`, 아니면 `FALSE`.
+/// - Returns: 준비되었거나 연주 중이면 `TRUE`, 아니면 `FALSE`.
 BOOL macsc55_is_running(void);
 
 /// SC-55 오디오 엔진과 렌더링 워커를 안전하게 정지한다.
@@ -38,6 +38,8 @@ void macsc55_reset(void);
 void macsc55_set_paused(BOOL paused);
 
 /// 완성된 MIDI 메시지 바이트열(채널 메시지 또는 SysEx)을 SC-55 입력 큐에 전송한다.
+///
+/// 준비만 된 상태에서 연주할 메시지를 받으면 오디오 출력을 켠다. 에뮬레이션 스레드에서만 호출한다.
 ///
 /// - Parameters:
 ///   - bytes: 전송할 MIDI 바이트 배열.

@@ -21,6 +21,9 @@
 #include "mcu.h"
 #include "submcu.h"
 
+// Rendering runs in the real-time audio thread, where stdio must not be used.
+#define printf(...) ((void)0)
+
 enum {
     SM_VECTOR_UART3_TX = 0,
     SM_VECTOR_UART2_TX,

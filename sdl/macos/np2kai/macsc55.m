@@ -7,6 +7,7 @@
 #import <AVFoundation/AVFoundation.h>
 #import <Cocoa/Cocoa.h>
 #include <math.h>
+#include <os/lock.h>
 #include <stdatomic.h>
 #include "mousemng.h"
 #include "SC55Bridge.h"
@@ -19,13 +20,11 @@ static NSString *const kSC55RomBookmarkKey = @"SC55ROMFolderBookmark";
 static NSString *const kSC55RomBookmarkScopedKey = @"SC55ROMFolderBookmarkIsScoped";
 
 enum {
-	NP2_SC55_MIDI_QUEUE_CAPACITY_BYTES	= 65536,
+	NP2_SC55_MIDI_QUEUE_CAPACITY_BYTES	= 65536,	/* 2의 거듭제곱 */
 	NP2_SC55_MIDI_CHUNK_MAX_BYTES		= 1024,
-	NP2_SC55_MIDI_COMPACT_THRESHOLD		= 256,
 	NP2_SC55_AUDIO_SAMPLE_RATE			= 64000,
 	NP2_SC55_AUDIO_CHANNEL_COUNT		= 2,
-	NP2_SC55_AUDIO_FRAMES_PER_BUFFER	= 512,
-	NP2_SC55_AUDIO_BUFFER_COUNT			= 3,
+	NP2_SC55_RENDER_MAX_FRAMES			= 4096,		/* `NP2SC55_Render()` 는 한 번에 8192 프레임까지만 만든다 */
 	NP2_SC55_WARMUP_BLOCK_FRAMES		= 1024,
 	NP2_SC55_WARMUP_BLOCK_COUNT			= 250
 };
@@ -90,120 +89,162 @@ static BOOL hasNonBlankRomBytes(NSData *romData) {
 }
 
 
-// ---- MIDI 이벤트 FIFO 큐
+// ---- MIDI 링 버퍼와 실시간 렌더링
 
-/// 데드라인과 MIDI 바이트 페이로드를 보관하는 단일 큐 엔트리.
-@interface NP2SC55MIDIEvent : NSObject
-@property (nonatomic, strong, readonly) NSData *data;
-@property (nonatomic, assign, readonly) NSTimeInterval deadline;
+/// SC-55 재생 단계.
+typedef NS_ENUM(int, NP2SC55State) {
+	/// ROM 을 읽지 않았거나 정지했다.
+	NP2SC55StateIdle = 0,
+	/// 펌웨어 웜업까지 마쳤지만, 연주할 메시지가 없어 CPU 를 쓰지 않는다.
+	NP2SC55StatePrepared,
+	/// 오디오 엔진이 소리를 만들고 있다.
+	NP2SC55StateRunning
+};
 
-- (instancetype)initWithData:(NSData *)data deadline:(NSTimeInterval)deadline;
-@end
+static _Atomic(NP2SC55State) s_playState = NP2SC55StateIdle;
 
-@implementation NP2SC55MIDIEvent
+/// 에뮬레이션 스레드가 쓰고 오디오 콜백이 읽는 단일 생산자/단일 소비자 링 버퍼. 두 위치는 증가하기만 한다.
+static uint8_t s_midiRing[NP2_SC55_MIDI_QUEUE_CAPACITY_BYTES];
+static atomic_uint s_midiWritePosition;
+static atomic_uint s_midiReadPosition;
 
-- (instancetype)initWithData:(NSData *)data deadline:(NSTimeInterval)deadline {
+/// SC-55 코어와 `s_expectedSampleTime` 을 보호한다. 오디오 콜백은 기다리지 않고 `trylock` 만 쓴다.
+static os_unfair_lock s_coreLock = OS_UNFAIR_LOCK_INIT;
+/// 다음 콜백의 예상 시각. 음수이면 재생을 막 시작해 비교할 기준이 없다.
+static double s_expectedSampleTime = -1.0;
 
-	self = [super init];
-	if (self) {
-		_data = data;
-		_deadline = deadline;
-	}
-	return self;
-}
+static atomic_bool s_renderFailed;
+static atomic_uint s_lateRenderCount;
+static atomic_uint s_outputGapCount;
+static atomic_ullong s_maxRenderNanoseconds;
+static atomic_ullong s_maxRenderBudgetNanoseconds;
 
-@end
+/// MIDI 바이트열을 링 버퍼에 넣는다. 에뮬레이션 스레드에서만 호출한다.
+///
+/// - Parameters:
+///   - bytes: 넣을 바이트 배열.
+///   - count: 바이트 길이.
+/// - Returns: 자리가 모자라면 아무것도 넣지 않고 `NO`.
+static BOOL enqueueMidiBytes(const uint8_t *bytes, size_t count) {
 
-/// 모노토닉 데드라인 정렬과 UART 백프레셔 분할 전송을 보장하는 MIDI FIFO 큐.
-@interface NP2SC55MIDIEventQueue : NSObject {
-@private
-	NSMutableArray<NP2SC55MIDIEvent *>	*_events;
-	NSUInteger							_headIndex;
-	NSUInteger							_byteOffset;
-	NSUInteger							_pendingBytes;
-}
-
-/// 큐에 MIDI 바이트열을 삽입한다.
-- (BOOL)enqueueData:(NSData *)data deadline:(NSTimeInterval)deadline;
-
-/// 지정 시각까지 도달한 이벤트를 SC-55 UART로 순차 전송한다.
-- (void)flushDueBy:(NSTimeInterval)now;
-
-/// 대기 중인 모든 MIDI 이벤트를 비운다.
-- (void)removeAll;
-
-@end
-
-@implementation NP2SC55MIDIEventQueue
-
-- (instancetype)init {
-
-	self = [super init];
-	if (self) {
-		_events = [NSMutableArray array];
-		_headIndex = 0;
-		_byteOffset = 0;
-		_pendingBytes = 0;
-	}
-	return self;
-}
-
-- (BOOL)enqueueData:(NSData *)data deadline:(NSTimeInterval)deadline {
-
-	if ((!isfinite(deadline)) || (data == nil)) {
+	unsigned int writePosition = atomic_load_explicit(&s_midiWritePosition, memory_order_relaxed);
+	unsigned int readPosition = atomic_load_explicit(&s_midiReadPosition, memory_order_acquire);
+	if (count > (NP2_SC55_MIDI_QUEUE_CAPACITY_BYTES - (writePosition - readPosition))) {
 		return NO;
 	}
-	NSUInteger byteCount = data.length;
-	if (byteCount > (NP2_SC55_MIDI_QUEUE_CAPACITY_BYTES - _pendingBytes)) {
-		return NO;
+	for (size_t index = 0; index < count; index++) {
+		s_midiRing[(writePosition + index) % NP2_SC55_MIDI_QUEUE_CAPACITY_BYTES] = bytes[index];
 	}
-	if (byteCount == 0) {
-		return YES;
-	}
-	NSTimeInterval orderedDeadline = (_events.count > 0)
-		? fmax(deadline, _events.lastObject.deadline)
-		: deadline;
-	NP2SC55MIDIEvent *event = [[NP2SC55MIDIEvent alloc] initWithData:data deadline:orderedDeadline];
-	[_events addObject:event];
-	_pendingBytes += byteCount;
+	atomic_store_explicit(&s_midiWritePosition, writePosition + (unsigned int)count, memory_order_release);
 	return YES;
 }
 
-- (void)flushDueBy:(NSTimeInterval)now {
+/// 대기 중인 MIDI 바이트를 SC-55 UART 로 보낸다. UART 가 가득 차면 나머지는 다음 콜백에서 보낸다.
+///
+/// - Note: `s_coreLock` 을 잡은 상태에서 호출한다.
+static void flushMidiBytesLocked(void) {
 
-	while ((_headIndex < _events.count) && (_events[_headIndex].deadline <= now)) {
-		NP2SC55MIDIEvent *event = _events[_headIndex];
-		NSUInteger totalLength = event.data.length;
-		NSUInteger remaining = totalLength - _byteOffset;
-		NSUInteger chunkLength = MIN((NSUInteger)NP2_SC55_MIDI_CHUNK_MAX_BYTES, remaining);
-		const uint8_t *chunkPointer = (const uint8_t *)event.data.bytes + _byteOffset;
-
-		if (!NP2SC55_Send(chunkPointer, chunkLength)) {
+	unsigned int writePosition = atomic_load_explicit(&s_midiWritePosition, memory_order_acquire);
+	unsigned int readPosition = atomic_load_explicit(&s_midiReadPosition, memory_order_relaxed);
+	while (readPosition != writePosition) {
+		unsigned int offset = readPosition % NP2_SC55_MIDI_QUEUE_CAPACITY_BYTES;
+		unsigned int chunkLength = MIN(writePosition - readPosition, (unsigned int)NP2_SC55_MIDI_CHUNK_MAX_BYTES);
+		chunkLength = MIN(chunkLength, NP2_SC55_MIDI_QUEUE_CAPACITY_BYTES - offset);
+		if (!NP2SC55_Send(s_midiRing + offset, chunkLength)) {
 			break;
 		}
-		_pendingBytes -= chunkLength;
-		_byteOffset += chunkLength;
-		if (_byteOffset >= totalLength) {
-			_headIndex++;
-			_byteOffset = 0;
-		}
+		readPosition += chunkLength;
 	}
-
-	if ((_headIndex > 0) && ((_headIndex == _events.count) || (_headIndex >= NP2_SC55_MIDI_COMPACT_THRESHOLD))) {
-		[_events removeObjectsInRange:NSMakeRange(0, _headIndex)];
-		_headIndex = 0;
-	}
+	atomic_store_explicit(&s_midiReadPosition, readPosition, memory_order_release);
 }
 
-- (void)removeAll {
+/// 오디오 콜백에서 SC-55 소리를 바로 만든다. 미리 쌓아 두는 버퍼가 없으므로 추가 지연도 없다.
+///
+/// - Parameters:
+///   - timestamp: 출력 시각.
+///   - frameCount: 만들 프레임 수.
+///   - output: 채널별 64kHz `float` 출력 버퍼.
+/// - Returns: 렌더링에 실패하면 `NO`. 이때 출력은 무음이다.
+/// - Warning: 실시간 스레드에서 실행되므로 락 대기, 메모리 할당, Objective-C 호출을 하지 않는다.
+static BOOL renderSc55Output(const AudioTimeStamp *timestamp, AVAudioFrameCount frameCount, AudioBufferList *output) {
 
-	[_events removeAllObjects];
-	_headIndex = 0;
-	_byteOffset = 0;
-	_pendingBytes = 0;
+	for (UInt32 index = 0; index < output->mNumberBuffers; index++) {
+		memset(output->mBuffers[index].mData, 0, output->mBuffers[index].mDataByteSize);
+	}
+	if ((output->mNumberBuffers < NP2_SC55_AUDIO_CHANNEL_COUNT) || atomic_load(&s_renderFailed)) {
+		return YES;
+	}
+	/* 워커가 ROM 교체나 리셋으로 코어를 쓰는 중이면 무음을 낸다 */
+	if (!os_unfair_lock_trylock(&s_coreLock)) {
+		return YES;
+	}
+
+	uint64_t startTime = clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
+	if ((s_expectedSampleTime >= 0.0) && (timestamp->mSampleTime > (s_expectedSampleTime + 1.0))) {
+		atomic_fetch_add_explicit(&s_outputGapCount, 1, memory_order_relaxed);
+	}
+	s_expectedSampleTime = timestamp->mSampleTime + frameCount;
+
+	flushMidiBytesLocked();
+	float *left = (float *)output->mBuffers[0].mData;
+	float *right = (float *)output->mBuffers[1].mData;
+	BOOL isRendered = YES;
+	for (AVAudioFrameCount offset = 0; (offset < frameCount) && isRendered; ) {
+		AVAudioFrameCount chunkFrames = MIN(frameCount - offset, (AVAudioFrameCount)NP2_SC55_RENDER_MAX_FRAMES);
+		isRendered = NP2SC55_Render(left + offset, right + offset, chunkFrames) ? YES : NO;
+		offset += chunkFrames;
+	}
+	os_unfair_lock_unlock(&s_coreLock);
+
+	uint64_t renderTime = clock_gettime_nsec_np(CLOCK_UPTIME_RAW) - startTime;
+	uint64_t budget = (uint64_t)frameCount * 1000000000ull / NP2_SC55_AUDIO_SAMPLE_RATE;
+	if (renderTime > budget) {
+		atomic_fetch_add_explicit(&s_lateRenderCount, 1, memory_order_relaxed);
+	}
+	if (renderTime > atomic_load_explicit(&s_maxRenderNanoseconds, memory_order_relaxed)) {
+		atomic_store_explicit(&s_maxRenderNanoseconds, renderTime, memory_order_relaxed);
+		atomic_store_explicit(&s_maxRenderBudgetNanoseconds, budget, memory_order_relaxed);
+	}
+	return isRendered;
 }
 
-@end
+static const uint8_t kGmResetMessage[] = { 0xf0, 0x7e, 0x7f, 0x09, 0x01, 0xf7 };
+
+/// GM System On(`F0 7E 7F 09 01 F7`) 메시지인지 확인한다.
+static BOOL isGmResetMessage(const uint8_t *bytes, size_t count) {
+
+	return (count == sizeof(kGmResetMessage)) && (memcmp(bytes, kGmResetMessage, sizeof(kGmResetMessage)) == 0);
+}
+
+/// 준비만 된 음원을 켜야 하는 메시지인지 확인한다.
+///
+/// VM 리셋과 MIDI Panic 이 보내는 정리용 컨트롤 체인지는 꺼진 음원에 영향이 없으므로 제외한다.
+///
+/// - Parameters:
+///   - bytes: 완성된 MIDI 메시지.
+///   - count: 바이트 길이.
+/// - Returns: 연주에 필요한 메시지이면 `YES`.
+static BOOL startsSc55Playback(const uint8_t *bytes, size_t count) {
+
+	if ((count == 0) || (bytes[0] >= 0xf8)) {
+		return NO;
+	}
+	if (((bytes[0] & 0xf0) != 0xb0) || (count != 3)) {
+		return YES;
+	}
+	switch (bytes[1]) {
+		case 64:
+			return (bytes[2] >= 64);
+
+		case 120:
+		case 121:
+		case 123:
+			return NO;
+
+		default:
+			return YES;
+	}
+}
 
 
 // ---- SC-55 볼륨 패널 컨트롤러
@@ -331,24 +372,38 @@ static BOOL hasNonBlankRomBytes(NSData *romData) {
 @end
 
 
+/// 최근 1초 동안 소리가 끊겼으면 콘솔에 기록한다.
+///
+/// - Note: `late` 는 계산이 제한 시간을 넘긴 횟수, `gaps` 는 출력 시각이 건너뛴 횟수(실제 끊김)이다.
+static void logSc55Underrun(void) {
+
+	unsigned int lateCount = atomic_exchange(&s_lateRenderCount, 0);
+	unsigned int gapCount = atomic_exchange(&s_outputGapCount, 0);
+	double maxRender = (double)atomic_exchange(&s_maxRenderNanoseconds, 0) / 1000000.0;
+	double budget = (double)atomic_load(&s_maxRenderBudgetNanoseconds) / 1000000.0;
+	if ((lateCount > 0) || (gapCount > 0)) {
+		NSLog(@"np2kai: SC-55 underrun: late %u, gaps %u, max render %.1fms / %.1fms",
+			  lateCount, gapCount, maxRender, budget);
+	}
+}
+
+
 // ---- Nuked SC-55 오디오/워커 호스트 싱글턴
 
-/// 단일 Nuked SC-55 코어 인스턴스와 64kHz `AVAudioEngine` 출력을 직렬 관리하는 클래스.
+/// 단일 Nuked SC-55 코어 인스턴스와 64kHz `AVAudioEngine` 출력을 관리하는 클래스.
+///
+/// 엔진 제어와 ROM 적재는 `_workerQueue` 에서만 하고, 소리는 오디오 콜백(`renderSc55Output`)에서 만든다.
 @interface NP2SC55Synthesizer : NSObject {
 @private
-	dispatch_queue_t					_workerQueue;
-	AVAudioEngine						*_audioEngine;
-	AVAudioPlayerNode					*_playerNode;
-	AVAudioFormat						*_audioFormat;
-	NSMutableArray<AVAudioPCMBuffer *>	*_audioBuffers;
-	NP2SC55MIDIEventQueue				*_pendingMIDI;
-	id									_configurationObserver;
-	NSUInteger							_bufferGeneration;
-	BOOL								_running;
-	BOOL								_paused;
-	atomic_bool							_runningAtomic;
-	atomic_uint_fast64_t				_configurationGeneration;
-	void								(^_failureHandler)(NSString *message);
+	dispatch_queue_t		_workerQueue;
+	AVAudioEngine			*_audioEngine;
+	AVAudioSourceNode		*_sourceNode;
+	id						_configurationObserver;
+	dispatch_source_t		_underrunLogTimer;
+	BOOL					_paused;
+	BOOL					_hasHeldGmReset;
+	atomic_uint_fast64_t	_configurationGeneration;
+	void					(^_failureHandler)(NSString *message);
 }
 
 + (instancetype)sharedInstance;
@@ -362,7 +417,7 @@ static BOOL hasNonBlankRomBytes(NSData *romData) {
 - (void)stop;
 - (void)reset;
 - (void)setPaused:(BOOL)paused;
-- (void)sendData:(NSData *)data;
+- (void)sendBytes:(const UINT8 *)bytes count:(size_t)count;
 - (void)shutdown;
 
 @end
@@ -388,25 +443,36 @@ static BOOL hasNonBlankRomBytes(NSData *romData) {
 			DISPATCH_QUEUE_SERIAL, QOS_CLASS_USER_INTERACTIVE, 0);
 		_workerQueue = dispatch_queue_create("djhan.np2kai.sc55", attributes);
 		_audioEngine = [[AVAudioEngine alloc] init];
-		_playerNode = [[AVAudioPlayerNode alloc] init];
-		_audioFormat = [[AVAudioFormat alloc] initStandardFormatWithSampleRate:(double)NP2_SC55_AUDIO_SAMPLE_RATE
-																	  channels:(AVAudioChannelCount)NP2_SC55_AUDIO_CHANNEL_COUNT];
-		_audioBuffers = [NSMutableArray arrayWithCapacity:NP2_SC55_AUDIO_BUFFER_COUNT];
-		_pendingMIDI = [[NP2SC55MIDIEventQueue alloc] init];
-		_bufferGeneration = 0;
-		_running = NO;
-		_paused = NO;
-		atomic_init(&_runningAtomic, false);
 		atomic_init(&_configurationGeneration, 0);
 
-		[_audioEngine attachNode:_playerNode];
+		__weak NP2SC55Synthesizer *weakSelf = self;
+		dispatch_queue_t workerQueue = _workerQueue;
+		dispatch_block_t reportRenderFailure = ^{
+			[weakSelf handleRenderFailureOnWorker];
+		};
+		AVAudioFormat *audioFormat =
+			[[AVAudioFormat alloc] initStandardFormatWithSampleRate:(double)NP2_SC55_AUDIO_SAMPLE_RATE
+														   channels:(AVAudioChannelCount)NP2_SC55_AUDIO_CHANNEL_COUNT];
+		_sourceNode = [[AVAudioSourceNode alloc] initWithFormat:audioFormat
+													renderBlock:^OSStatus(BOOL *isSilence,
+																		  const AudioTimeStamp *timestamp,
+																		  AVAudioFrameCount frameCount,
+																		  AudioBufferList *output) {
+			(void)isSilence;
+			if ((!renderSc55Output(timestamp, frameCount, output)) && (!atomic_exchange(&s_renderFailed, true))) {
+				/* 재생이 끝나는 오류이므로 실시간 스레드에서 한 번만 GCD 를 쓴다 */
+				dispatch_async(workerQueue, reportRenderFailure);
+			}
+			return noErr;
+		}];
+
+		[_audioEngine attachNode:_sourceNode];
 		NSError *connectError = nil;
-		if (![_audioEngine connect:_playerNode to:_audioEngine.mainMixerNode format:_audioFormat error:&connectError]) {
+		if (![_audioEngine connect:_sourceNode to:_audioEngine.mainMixerNode format:audioFormat error:&connectError]) {
 			NSLog(@"np2kai: SC-55 AVAudioEngine connect failed: %@", connectError);
 		}
 		_audioEngine.mainMixerNode.outputVolume = (float)[self volume];
 
-		__weak NP2SC55Synthesizer *weakSelf = self;
 		_configurationObserver =
 			[[NSNotificationCenter defaultCenter] addObserverForName:AVAudioEngineConfigurationChangeNotification
 															  object:_audioEngine
@@ -439,9 +505,10 @@ static BOOL hasNonBlankRomBytes(NSData *romData) {
 	[self stop];
 }
 
+/// 메시지를 받을 준비가 되었는지 여부. 준비만 되고 아직 소리를 만들지 않는 상태도 포함한다.
 - (BOOL)isRunning {
 
-	return atomic_load(&_runningAtomic) ? YES : NO;
+	return (atomic_load(&s_playState) != NP2SC55StateIdle) ? YES : NO;
 }
 
 - (double)volume {
@@ -469,16 +536,18 @@ static BOOL hasNonBlankRomBytes(NSData *romData) {
 	});
 }
 
-/// 워커 큐 내부에서 SC-55 오디오 엔진과 대기열을 즉시 정지한다.
+/// 워커 큐 내부에서 오디오 출력을 멈추고 대기 중인 MIDI 를 비운다.
 - (void)stopOnWorker {
 
-	_bufferGeneration++;
-	_running = NO;
-	_paused = NO;
-	atomic_store(&_runningAtomic, false);
-	[_playerNode stop];
+	atomic_store(&s_playState, NP2SC55StateIdle);
+	if (_underrunLogTimer != nil) {
+		dispatch_source_cancel(_underrunLogTimer);
+		_underrunLogTimer = nil;
+	}
 	[_audioEngine stop];
-	[_pendingMIDI removeAll];
+	os_unfair_lock_lock(&s_coreLock);
+	atomic_store(&s_midiReadPosition, atomic_load(&s_midiWritePosition));
+	os_unfair_lock_unlock(&s_coreLock);
 }
 
 /// 런타임 SC-55 치명적 오류 발생 시 엔진을 정지하고 메인 큐 핸들러로 오류를 보고한다.
@@ -496,30 +565,67 @@ static BOOL hasNonBlankRomBytes(NSData *romData) {
 	}
 }
 
-/// 오디오 출력 장치 변경(`AVAudioEngineConfigurationChangeNotification`) 시 엔진과 버퍼를 재시작한다.
-- (void)handleAudioConfigurationChangeOnWorker {
+/// 오디오 콜백이 알린 렌더링 실패를 처리한다. 그 사이 정지했거나 새 ROM 으로 바꿨으면 무시한다.
+- (void)handleRenderFailureOnWorker {
 
-	if (!_running) {
+	if ((atomic_load(&s_playState) != NP2SC55StateRunning) || (!atomic_load(&s_renderFailed))) {
 		return;
 	}
-	if (!_audioEngine.isRunning) {
-		NSError *restartError = nil;
-		if (![_audioEngine startAndReturnError:&restartError]) {
-			NSLog(@"np2kai: SC-55 AVAudioEngine restart failed: %@", restartError);
-			return;
-		}
+	[self failOnWorkerWithMessage:NSLocalizedString(
+		@"sc55.error.render_failed",
+		@"SC-55 synthesis stopped unexpectedly. Please verify the ROM set.")];
+}
+
+/// 오디오 엔진을 켠다. 멈춰 있던 시간은 출력 공백으로 세지 않는다.
+///
+/// - Parameters:
+///   - outError: 실패 시 오류 정보를 반환받을 포인터.
+/// - Returns: 엔진이 켜졌으면 `YES`.
+- (BOOL)startEngineOnWorker:(NSError **)outError {
+
+	os_unfair_lock_lock(&s_coreLock);
+	s_expectedSampleTime = -1.0;
+	os_unfair_lock_unlock(&s_coreLock);
+	return [_audioEngine startAndReturnError:outError];
+}
+
+/// 오디오 출력 장치 변경(`AVAudioEngineConfigurationChangeNotification`) 시 엔진을 재시작한다.
+- (void)handleAudioConfigurationChangeOnWorker {
+
+	if ((atomic_load(&s_playState) != NP2SC55StateRunning) || _paused || _audioEngine.isRunning) {
+		return;
 	}
-	_bufferGeneration++;
-	[_playerNode stop];
-	for (AVAudioPCMBuffer *buffer in _audioBuffers) {
-		[self scheduleBuffer:buffer generation:_bufferGeneration];
+	NSError *restartError = nil;
+	if (![self startEngineOnWorker:&restartError]) {
+		NSLog(@"np2kai: SC-55 AVAudioEngine restart failed: %@", restartError);
 	}
-	if (!_paused && _running) {
-		NSError *playError = nil;
-		if (![_playerNode playAndReturnError:&playError]) {
-			NSLog(@"np2kai: SC-55 AVAudioPlayerNode play failed: %@", playError);
-		}
+}
+
+/// 준비된 음원의 오디오 출력을 켠다. 연주할 첫 메시지를 받았을 때 호출된다.
+- (void)activateOnWorker {
+
+	NP2SC55State expectedState = NP2SC55StatePrepared;
+	if (!atomic_compare_exchange_strong(&s_playState, &expectedState, NP2SC55StateRunning)) {
+		return;
 	}
+	NSError *engineError = nil;
+	if ((!_paused) && (![self startEngineOnWorker:&engineError])) {
+		[self failOnWorkerWithMessage:engineError.localizedDescription];
+		return;
+	}
+
+	atomic_store(&s_lateRenderCount, 0);
+	atomic_store(&s_outputGapCount, 0);
+	atomic_store(&s_maxRenderNanoseconds, 0);
+	_underrunLogTimer = dispatch_source_create(DISPATCH_SOURCE_TYPE_TIMER, 0, 0, _workerQueue);
+	dispatch_source_set_timer(_underrunLogTimer,
+							  dispatch_time(DISPATCH_TIME_NOW, NSEC_PER_SEC),
+							  NSEC_PER_SEC,
+							  NSEC_PER_SEC / 10);
+	dispatch_source_set_event_handler(_underrunLogTimer, ^{
+		logSc55Underrun();
+	});
+	dispatch_resume(_underrunLogTimer);
 }
 
 /// SC-55 v1.21 콜드 스타트 초기화 구간(에뮬레이션 4초)을 무음으로 선행 실행한다.
@@ -528,6 +634,7 @@ static BOOL hasNonBlankRomBytes(NSData *romData) {
 ///   - expectedConfigGeneration: 취소 여부를 판별할 구성 세대 번호 (`0`이면 취소 검사 생략).
 ///   - outError: 실패 시 오류 정보를 반환받을 포인터.
 /// - Returns: 웜업 완료 시 `YES`, 실패 또는 취소 시 `NO`.
+/// - Note: `s_coreLock` 을 잡은 상태에서 호출한다.
 - (BOOL)warmUpFirmwareForConfigGeneration:(uint64_t)expectedConfigGeneration error:(NSError **)outError {
 
 	float leftBuffer[NP2_SC55_WARMUP_BLOCK_FRAMES];
@@ -550,56 +657,22 @@ static BOOL hasNonBlankRomBytes(NSData *romData) {
 	return YES;
 }
 
-/// 지정한 `AVAudioPCMBuffer`에 512프레임(8ms) 오디오를 렌더링해 재생 노드에 예약한다.
+/// ROM 을 적재하고 펌웨어를 웜업해 바로 연주할 수 있게 준비한다.
 ///
-/// - Parameters:
-///   - buffer: 재사용할 PCM 오디오 버퍼.
-///   - generation: 정지/리셋 후 구버퍼 콜백을 무시하기 위한 세대 번호.
-- (void)scheduleBuffer:(AVAudioPCMBuffer *)buffer generation:(NSUInteger)generation {
-
-	if ((!_running) || (_bufferGeneration != generation)) {
-		return;
-	}
-	float *const *channels = buffer.floatChannelData;
-	if (channels == NULL) {
-		return;
-	}
-
-	[_pendingMIDI flushDueBy:[NSProcessInfo processInfo].systemUptime];
-	if (!NP2SC55_Render(channels[0], channels[1], (size_t)NP2_SC55_AUDIO_FRAMES_PER_BUFFER)) {
-		[self failOnWorkerWithMessage:NSLocalizedString(
-			@"sc55.error.render_failed",
-			@"SC-55 synthesis stopped unexpectedly. Please verify the ROM set.")];
-		return;
-	}
-
-	buffer.frameLength = (AVAudioFrameCount)NP2_SC55_AUDIO_FRAMES_PER_BUFFER;
-	__weak NP2SC55Synthesizer *weakSelf = self;
-	[_playerNode scheduleBuffer:buffer
-		 completionCallbackType:AVAudioPlayerNodeCompletionDataConsumed
-			  completionHandler:^(AVAudioPlayerNodeCompletionCallbackType callbackType) {
-		(void)callbackType;
-		NP2SC55Synthesizer *strongSelf = weakSelf;
-		if (strongSelf == nil) {
-			return;
-		}
-		dispatch_async(strongSelf->_workerQueue, ^{
-			[strongSelf scheduleBuffer:buffer generation:generation];
-		});
-	}];
-}
-
+/// 오디오 출력은 연주할 메시지가 올 때 켜므로, MIDI 를 쓰지 않는 게임에서는 CPU 를 쓰지 않는다.
 - (void)startWithRoms:(NSArray<NSData *> *)roms completion:(void (^)(NSError *error))completion {
 
-	if (roms.count < NELEMENTS(kRequiredSC55Roms)) {
-		NSError *error = createSC55Error(NSLocalizedString(
-			@"sc55.error.load_failed",
-			@"Failed to load SC-55 ROMs."));
+	void (^finish)(NSError *) = ^(NSError *error) {
 		if (completion != nil) {
 			dispatch_async(dispatch_get_main_queue(), ^{
 				completion(error);
 			});
 		}
+	};
+	if (roms.count < NELEMENTS(kRequiredSC55Roms)) {
+		finish(createSC55Error(NSLocalizedString(
+			@"sc55.error.load_failed",
+			@"Failed to load SC-55 ROMs.")));
 		return;
 	}
 
@@ -616,111 +689,44 @@ static BOOL hasNonBlankRomBytes(NSData *romData) {
 		NSData *wave2 = roms[3];
 		NSData *wave3 = roms[4];
 
-		BOOL loaded = NP2SC55_Load((const uint8_t *)program1.bytes, program1.length,
-								   (const uint8_t *)program2.bytes, program2.length,
-								   (const uint8_t *)wave1.bytes,
-								   (const uint8_t *)wave2.bytes,
-								   (const uint8_t *)wave3.bytes, wave1.length);
-		if (!loaded) {
-			NSError *loadError = createSC55Error(NSLocalizedString(
-				@"sc55.error.load_failed",
-				@"Failed to load SC-55 ROMs."));
-			if (completion != nil) {
-				dispatch_async(dispatch_get_main_queue(), ^{
-					completion(loadError);
-				});
-			}
-			return;
-		}
-
 		NSError *warmupError = nil;
-		if (![self warmUpFirmwareForConfigGeneration:expectedGeneration error:&warmupError]) {
-			[self stopOnWorker];
-			if ((warmupError != nil) && (completion != nil)) {
-				dispatch_async(dispatch_get_main_queue(), ^{
-					completion(warmupError);
-				});
+		BOOL isWarmedUp = NO;
+		os_unfair_lock_lock(&s_coreLock);
+		BOOL isLoaded = NP2SC55_Load((const uint8_t *)program1.bytes, program1.length,
+									 (const uint8_t *)program2.bytes, program2.length,
+									 (const uint8_t *)wave1.bytes,
+									 (const uint8_t *)wave2.bytes,
+									 (const uint8_t *)wave3.bytes, wave1.length);
+		if (isLoaded) {
+			isWarmedUp = [self warmUpFirmwareForConfigGeneration:expectedGeneration error:&warmupError];
+		}
+		os_unfair_lock_unlock(&s_coreLock);
+
+		if (!isLoaded) {
+			finish(createSC55Error(NSLocalizedString(
+				@"sc55.error.load_failed",
+				@"Failed to load SC-55 ROMs.")));
+			return;
+		}
+		if (!isWarmedUp) {
+			if (warmupError != nil) {
+				finish(warmupError);
 			}
 			return;
 		}
-
-		if (self->_audioBuffers.count == 0) {
-			for (NSUInteger index = 0; index < NP2_SC55_AUDIO_BUFFER_COUNT; index++) {
-				AVAudioPCMBuffer *buffer =
-					[[AVAudioPCMBuffer alloc] initWithPCMFormat:self->_audioFormat
-												  frameCapacity:(AVAudioFrameCount)NP2_SC55_AUDIO_FRAMES_PER_BUFFER];
-				if (buffer == nil) {
-					[self stopOnWorker];
-					NSError *bufferError = createSC55Error(NSLocalizedString(
-						@"sc55.error.buffer_failed",
-						@"Failed to allocate SC-55 audio buffers."));
-					if (completion != nil) {
-						dispatch_async(dispatch_get_main_queue(), ^{
-							completion(bufferError);
-						});
-					}
-					return;
-				}
-				[self->_audioBuffers addObject:buffer];
-			}
-		}
-
-		NSError *engineError = nil;
-		if (![self->_audioEngine startAndReturnError:&engineError]) {
-			[self stopOnWorker];
-			if (completion != nil) {
-				dispatch_async(dispatch_get_main_queue(), ^{
-					completion(engineError);
-				});
-			}
-			return;
-		}
-
 		if (atomic_load(&self->_configurationGeneration) != expectedGeneration) {
-			[self stopOnWorker];
 			return;
 		}
-
-		self->_running = YES;
-		self->_paused = NO;
-		atomic_store(&self->_runningAtomic, true);
-
-		for (AVAudioPCMBuffer *buffer in self->_audioBuffers) {
-			[self scheduleBuffer:buffer generation:self->_bufferGeneration];
-		}
-		if (!self->_running) {
-			NSError *initError = createSC55Error(NSLocalizedString(
-				@"sc55.error.init_failed",
-				@"Failed to initialize SC-55 synthesizer."));
-			if (completion != nil) {
-				dispatch_async(dispatch_get_main_queue(), ^{
-					completion(initError);
-				});
-			}
-			return;
-		}
-		NSError *playError = nil;
-		if (![self->_playerNode playAndReturnError:&playError]) {
-			[self stopOnWorker];
-			if (completion != nil) {
-				dispatch_async(dispatch_get_main_queue(), ^{
-					completion(playError);
-				});
-			}
-			return;
-		}
-		if (completion != nil) {
-			dispatch_async(dispatch_get_main_queue(), ^{
-				completion(nil);
-			});
-		}
+		atomic_store(&s_renderFailed, false);
+		atomic_store(&s_playState, NP2SC55StatePrepared);
+		finish(nil);
 	});
 }
 
 - (void)stop {
 
 	atomic_fetch_add(&_configurationGeneration, 1);
-	atomic_store(&_runningAtomic, false);
+	atomic_store(&s_playState, NP2SC55StateIdle);
 	dispatch_async(_workerQueue, ^{
 		[self stopOnWorker];
 	});
@@ -729,66 +735,83 @@ static BOOL hasNonBlankRomBytes(NSData *romData) {
 - (void)reset {
 
 	dispatch_async(_workerQueue, ^{
-		if (!self->_running) {
+		if (atomic_load(&s_playState) == NP2SC55StateIdle) {
 			return;
 		}
-		self->_bufferGeneration++;
-		[self->_playerNode stop];
-		[self->_pendingMIDI removeAll];
-		NP2SC55_Reset();
+		[self stopOnWorker];
 
 		NSError *warmupError = nil;
-		if (![self warmUpFirmwareForConfigGeneration:0 error:&warmupError]) {
+		os_unfair_lock_lock(&s_coreLock);
+		NP2SC55_Reset();
+		BOOL isWarmedUp = [self warmUpFirmwareForConfigGeneration:0 error:&warmupError];
+		os_unfair_lock_unlock(&s_coreLock);
+		if (!isWarmedUp) {
 			[self failOnWorkerWithMessage:warmupError.localizedDescription];
 			return;
 		}
-		for (AVAudioPCMBuffer *buffer in self->_audioBuffers) {
-			[self scheduleBuffer:buffer generation:self->_bufferGeneration];
-		}
-		if (!self->_paused && self->_running) {
-			NSError *playError = nil;
-			if (![self->_playerNode playAndReturnError:&playError]) {
-				[self failOnWorkerWithMessage:playError.localizedDescription];
-			}
-		}
+		atomic_store(&s_renderFailed, false);
+		atomic_store(&s_playState, NP2SC55StatePrepared);
 	});
 }
 
 - (void)setPaused:(BOOL)paused {
 
 	dispatch_async(_workerQueue, ^{
-		if (!self->_running) {
+		self->_paused = paused;
+		if (atomic_load(&s_playState) != NP2SC55StateRunning) {
 			return;
 		}
-		self->_paused = paused;
 		if (paused) {
-			[self->_playerNode pause];
-		} else {
-			NSError *playError = nil;
-			if (![self->_playerNode playAndReturnError:&playError]) {
-				NSLog(@"np2kai: SC-55 resume play failed: %@", playError);
-			}
+			[self->_audioEngine pause];
+			return;
+		}
+		NSError *resumeError = nil;
+		if (![self startEngineOnWorker:&resumeError]) {
+			NSLog(@"np2kai: SC-55 resume play failed: %@", resumeError);
 		}
 	});
 }
 
-- (void)sendData:(NSData *)data {
+/// 완성된 MIDI 메시지를 오디오 콜백에 넘기고, 꺼져 있으면 음원을 켠다. 에뮬레이션 스레드에서만 호출한다.
+- (void)sendBytes:(const UINT8 *)bytes count:(size_t)count {
 
-	if ((data == nil) || (data.length == 0)) {
+	NP2SC55State playState = atomic_load(&s_playState);
+	if (playState == NP2SC55StateIdle) {
 		return;
 	}
-	/* 워커 대기 지연이 데드라인에 전파되지 않도록 호출 시점의 단조 시각을 캡처한다 */
-	NSTimeInterval deadline = [NSProcessInfo processInfo].systemUptime;
-	dispatch_async(_workerQueue, ^{
-		if (!self->_running) {
+	if (playState == NP2SC55StatePrepared) {
+		if (isGmResetMessage(bytes, count)) {
+			/* VM 리셋마다 오므로 켜지 않고, 실제로 연주할 때 먼저 보낸다 */
+			_hasHeldGmReset = YES;
 			return;
 		}
-		if (![self->_pendingMIDI enqueueData:data deadline:deadline]) {
+		if (!startsSc55Playback(bytes, count)) {
+			return;
+		}
+	}
+
+	BOOL isQueued = YES;
+	if (_hasHeldGmReset) {
+		_hasHeldGmReset = NO;
+		isQueued = enqueueMidiBytes(kGmResetMessage, sizeof(kGmResetMessage));
+	}
+	isQueued = isQueued && enqueueMidiBytes(bytes, count);
+	if (!isQueued) {
+		dispatch_async(_workerQueue, ^{
+			if (atomic_load(&s_playState) == NP2SC55StateIdle) {
+				return;
+			}
 			[self failOnWorkerWithMessage:NSLocalizedString(
 				@"sc55.error.midi_overflow",
 				@"SC-55 MIDI input buffer overflowed. Please reselect the MIDI output device.")];
-		}
-	});
+		});
+		return;
+	}
+	if (playState == NP2SC55StatePrepared) {
+		dispatch_async(_workerQueue, ^{
+			[self activateOnWorker];
+		});
+	}
 }
 
 @end
@@ -992,10 +1015,7 @@ void macsc55_send_bytes(const UINT8 *bytes, size_t count) {
 	if ((bytes == NULL) || (count == 0)) {
 		return;
 	}
-	@autoreleasepool {
-		NSData *packetData = [NSData dataWithBytes:bytes length:count];
-		[[NP2SC55Synthesizer sharedInstance] sendData:packetData];
-	}
+	[[NP2SC55Synthesizer sharedInstance] sendBytes:bytes count:count];
 }
 
 double macsc55_get_volume(void) {
