@@ -35,6 +35,7 @@
 #include <soundmng.h>
 #include <sysmng.h>
 #include <taskmng.h>
+#include <timing.h>
 
 #define MICON_USER 0
 #include "sysmenu.res"
@@ -282,6 +283,7 @@ static const NP2SxsiMenuEntry s_sxsiMenuEntries[] = {
 	NSMenuItem *_scsiTopItems[4];
 #endif
 	NSMenuItem *_statTopItem;
+	BOOL	_pausedForMenu;
 }
 
 @property (nonatomic, strong) NSMenu *diskMenu;
@@ -435,6 +437,28 @@ static NSString *displayBasenameForPath(const OEMCHAR *path) {
 	}
 }
 #endif
+
+/// 메뉴가 열리면 메인 루프와 함께 VM 이 멈추므로 소리도 멈춘다. 모달 창 안의 메뉴는 이미 멈춰 있어 무시한다.
+- (void)menuTrackingDidBegin:(NSNotification *)notification {
+	(void)notification;
+	if (_pausedForMenu || macmodal_isactive()) {
+		return;
+	}
+	_pausedForMenu = YES;
+	soundmng_stop();
+	macsc55_set_paused(TRUE);
+}
+
+- (void)menuTrackingDidEnd:(NSNotification *)notification {
+	(void)notification;
+	if (!_pausedForMenu) {
+		return;
+	}
+	_pausedForMenu = NO;
+	timing_reset();
+	soundmng_play();
+	macsc55_set_paused(FALSE);
+}
 
 - (void)onMenuItem:(NSMenuItem *)sender {
 	NSInteger tag = [sender tag];
@@ -1139,6 +1163,14 @@ void macmenu_create(void) {
 	}
 	@autoreleasepool {
 		s_menuController = [[NP2MenuController alloc] init];
+		[[NSNotificationCenter defaultCenter] addObserver:s_menuController
+												 selector:@selector(menuTrackingDidBegin:)
+													 name:NSMenuDidBeginTrackingNotification
+												   object:nil];
+		[[NSNotificationCenter defaultCenter] addObserver:s_menuController
+												 selector:@selector(menuTrackingDidEnd:)
+													 name:NSMenuDidEndTrackingNotification
+												   object:nil];
 
 		NSMenu *mainMenu = [[NSMenu alloc] initWithTitle:@"MainMenu"];
 		[mainMenu setDelegate:s_menuController];
