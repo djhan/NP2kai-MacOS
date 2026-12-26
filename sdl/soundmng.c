@@ -221,8 +221,8 @@ static void buffer_destroy(void);
 static void buffer_clear(void);
 
 #if defined(NP2_MACOS_NATIVE)
-#define	MACAUDIO_NQUEUEBUF			3
 #define	MACAUDIO_BLOCK_MSEC			5		/* 2의 거듭제곱으로 올림한다 (44.1/48kHz 에서 256프레임) */
+#define	MACAUDIO_EXTRA_BLOCKS		3.5		/* 512프레임 장치와 VM 의 프레임 단위 생성에 더 걸리는 평균 블록 수 */
 #define	MACAUDIO_MIN_LOW_BLOCKS		2
 #define	MACAUDIO_BURST_BLOCKS		6		/* VM 이 한 프레임을 몰아서 만드는 동안 더 쌓일 수 있는 블록 수 */
 #define	MACAUDIO_TRIM_INTERVAL_NSEC	1000000000ull
@@ -1331,46 +1331,41 @@ sdlaudio_callback(void *userdata, unsigned char *stream, int len)
 
 #if defined(NP2_MACOS_NATIVE)
 #include <AudioToolbox/AudioToolbox.h>
-#include <pthread.h>
+#include <os/lock.h>
 
-static	AudioQueueRef		s_macAudioQueue = NULL;
-static	AudioQueueBufferRef	s_macAudioBuffers[MACAUDIO_NQUEUEBUF];
-static	pthread_mutex_t		s_macAudioMutex = PTHREAD_MUTEX_INITIALIZER;
-static	UINT				s_macAudioFrameBytes = 0;
+static	AudioUnit			s_macAudioUnit = NULL;
+static	os_unfair_lock		s_macAudioLock = OS_UNFAIR_LOCK_INIT;
 
-/// 사운드 버퍼 큐 접근 뮤텍스를 잠근다.
+/// 사운드 버퍼 큐 접근 락을 잠근다. 실시간 콜백이 기다리면 잠근 스레드의 우선순위가 올라간다.
 static void
 macaudio_lock(void)
 {
-	pthread_mutex_lock(&s_macAudioMutex);
+	os_unfair_lock_lock(&s_macAudioLock);
 }
 
-/// 사운드 버퍼 큐 접근 뮤텍스를 해제한다.
+/// 사운드 버퍼 큐 접근 락을 해제한다.
 static void
 macaudio_unlock(void)
 {
-	pthread_mutex_unlock(&s_macAudioMutex);
+	os_unfair_lock_unlock(&s_macAudioLock);
 }
 
-/// AudioQueue 출력 스레드에서 호출되어 에뮬레이터 오디오 큐 버퍼를 재생 버퍼로 복사한다.
+/// 출력 장치가 요청한 만큼 대기열에서 바로 꺼내 채운다. 모자라면 나머지는 무음이다.
 ///
-/// - Parameters:
-///   - userdata: 사용하지 않음.
-///   - queue: 대상 `AudioQueueRef`.
-///   - buffer: 채워서 다시 큐에 넣을 `AudioQueueBufferRef`.
-static void
-macaudio_callback(void *userdata, AudioQueueRef queue, AudioQueueBufferRef buffer)
+/// 중간 버퍼가 없으므로 장치가 한 번에 가져가는 양이 커도 대기열만 충분하면 끊기지 않는다.
+static OSStatus
+macaudio_callback(void *userdata, AudioUnitRenderActionFlags *actionFlags, const AudioTimeStamp *timeStamp,
+				  UInt32 busNumber, UInt32 frameCount, AudioBufferList *output)
 {
-	UINT8	*dst;
-	UINT	remain;
+	UINT8	*dst = (UINT8 *)output->mBuffers[0].mData;
+	UINT	remain = output->mBuffers[0].mDataByteSize;
 	struct sndbuf *sndbuf;
 
 	(void)userdata;
-	if ((buffer == NULL) || (buffer->mAudioData == NULL)) {
-		return;
-	}
-	dst = (UINT8 *)buffer->mAudioData;
-	remain = s_macAudioFrameBytes;
+	(void)actionFlags;
+	(void)timeStamp;
+	(void)busNumber;
+	(void)frameCount;
 	memset(dst, 0, remain);
 
 	macaudio_lock();
@@ -1409,9 +1404,7 @@ macaudio_callback(void *userdata, AudioQueueRef queue, AudioQueueBufferRef buffe
 		}
 	}
 	macaudio_unlock();
-
-	buffer->mAudioDataByteSize = s_macAudioFrameBytes;
-	AudioQueueEnqueueBuffer(queue, buffer, 0, NULL);
+	return noErr;
 }
 
 /// 목표 지연에 맞춰 출력 블록 크기와 대기 블록 수를 정한다.
@@ -1420,12 +1413,12 @@ macaudio_callback(void *userdata, AudioQueueRef queue, AudioQueueBufferRef buffe
 ///   - rate: 샘플링 레이트(Hz).
 ///   - latencyMsec: 장치 지연을 뺀 목표 지연(ms).
 /// - Returns: 1 블록당 스테레오 프레임 수.
-/// - Note: `AudioQueue` 와 VM 의 프레임 단위 생성에 평균 4.6 블록이 더 걸린다. 하한은 44.1kHz 에서 약 40ms 이다.
+/// - Note: 하한은 44.1kHz 에서 약 35ms 이다. 장치가 한 번에 가져가는 양이 512프레임보다 크면 지연도 그만큼 늘어난다.
 static UINT
 macaudio_configure_latency(UINT rate, UINT latencyMsec)
 {
 	UINT blockFrames = calc_blocksize(rate * MACAUDIO_BLOCK_MSEC / 1000);
-	SINT32 lowBlocks = (SINT32)((double)latencyMsec * rate / 1000.0 / blockFrames - 4.6 + 0.5);
+	SINT32 lowBlocks = (SINT32)((double)latencyMsec * rate / 1000.0 / blockFrames - MACAUDIO_EXTRA_BLOCKS + 0.5);
 
 	lowBlocks = MAX(lowBlocks, MACAUDIO_MIN_LOW_BLOCKS);
 	lowBlocks = MIN(lowBlocks, NSOUNDBUFFER - MACAUDIO_BURST_BLOCKS);
@@ -1535,17 +1528,25 @@ macaudio_sync(void)
 	}
 }
 
-/// AudioToolbox `AudioQueue` 를 생성하고 무음 버퍼 3개를 사전 적재한다.
+/// 기본 출력 장치로 재생하는 `AudioUnit` 을 만든다. 기본 장치가 바뀌면 시스템이 따라 옮긴다.
 ///
 /// - Parameters:
 ///   - rate: 샘플링 레이트(Hz).
-///   - samples: 1 버퍼당 스테레오 프레임 수.
+///   - samples: 사용하지 않음. 한 번에 꺼내는 양은 장치가 정한다.
 /// - Returns: 초기화에 성공하면 `SUCCESS`, 실패 시 `FAILURE`.
 static BRESULT
 macaudio_init(UINT rate, UINT samples)
 {
+	AudioComponentDescription	description;
+	AudioComponent				component;
 	AudioStreamBasicDescription	format;
-	UINT	index;
+	AURenderCallbackStruct		callback;
+
+	(void)samples;
+	ZeroMemory(&description, sizeof(description));
+	description.componentType = kAudioUnitType_Output;
+	description.componentSubType = kAudioUnitSubType_DefaultOutput;
+	description.componentManufacturer = kAudioUnitManufacturer_Apple;
 
 	ZeroMemory(&format, sizeof(format));
 	format.mSampleRate = (Float64)rate;
@@ -1557,59 +1558,66 @@ macaudio_init(UINT rate, UINT samples)
 	format.mFramesPerPacket = 1;
 	format.mBytesPerPacket = format.mBytesPerFrame;
 
-	if (AudioQueueNewOutput(&format, macaudio_callback, NULL, NULL, NULL, 0, &s_macAudioQueue) != noErr) {
-		fprintf(stderr, "Error: AudioQueueNewOutput failed\n");
-		s_macAudioQueue = NULL;
+	callback.inputProc = macaudio_callback;
+	callback.inputProcRefCon = NULL;
+
+	component = AudioComponentFindNext(NULL, &description);
+	if ((component == NULL) || (AudioComponentInstanceNew(component, &s_macAudioUnit) != noErr)) {
+		fprintf(stderr, "Error: AudioComponentInstanceNew failed\n");
+		s_macAudioUnit = NULL;
 		return FAILURE;
 	}
-	s_macAudioFrameBytes = samples * format.mBytesPerFrame;
-	for (index = 0; index < MACAUDIO_NQUEUEBUF; index++) {
-		if (AudioQueueAllocateBuffer(s_macAudioQueue, s_macAudioFrameBytes, &s_macAudioBuffers[index]) != noErr) {
-			fprintf(stderr, "Error: AudioQueueAllocateBuffer failed\n");
-			AudioQueueDispose(s_macAudioQueue, true);
-			s_macAudioQueue = NULL;
-			return FAILURE;
-		}
-		memset(s_macAudioBuffers[index]->mAudioData, 0, s_macAudioFrameBytes);
-		s_macAudioBuffers[index]->mAudioDataByteSize = s_macAudioFrameBytes;
-		AudioQueueEnqueueBuffer(s_macAudioQueue, s_macAudioBuffers[index], 0, NULL);
+	if ((AudioUnitSetProperty(s_macAudioUnit, kAudioUnitProperty_StreamFormat,
+							  kAudioUnitScope_Input, 0, &format, sizeof(format)) != noErr) ||
+		(AudioUnitSetProperty(s_macAudioUnit, kAudioUnitProperty_SetRenderCallback,
+							  kAudioUnitScope_Input, 0, &callback, sizeof(callback)) != noErr) ||
+		(AudioUnitInitialize(s_macAudioUnit) != noErr)) {
+		fprintf(stderr, "Error: AudioUnit initialization failed\n");
+		AudioComponentInstanceDispose(s_macAudioUnit);
+		s_macAudioUnit = NULL;
+		return FAILURE;
 	}
 	return SUCCESS;
 }
 
-/// 진행 중인 `AudioQueue` 콜백이 종료될 때까지 동기 정지한 뒤 자원을 해제한다.
+/// 출력을 멈추고 `AudioUnit` 을 해제한다.
 ///
 /// - Returns: 항상 `SUCCESS`.
-/// - Note: `macaudio_lock()` 을 잡은 상태에서 호출하면 콜백 종료 대기와 데드락이 발생하므로 락 없이 호출한다.
+/// - Note: 진행 중인 콜백이 끝날 때까지 기다리므로 `macaudio_lock()` 을 잡지 않고 호출한다.
 static BRESULT
 macaudio_term(void)
 {
-	if (s_macAudioQueue != NULL) {
-		AudioQueueStop(s_macAudioQueue, true);
-		AudioQueueDispose(s_macAudioQueue, true);
-		s_macAudioQueue = NULL;
+	if (s_macAudioUnit != NULL) {
+		AudioOutputUnitStop(s_macAudioUnit);
+		AudioUnitUninitialize(s_macAudioUnit);
+		AudioComponentInstanceDispose(s_macAudioUnit);
+		s_macAudioUnit = NULL;
 	}
-	s_macAudioFrameBytes = 0;
 	return SUCCESS;
 }
 
-/// `AudioQueue` 오디오 재생을 시작하거나 재개한다.
+/// 오디오 재생을 시작하거나 재개한다.
 static void
 macaudio_play(void)
 {
-	if (s_macAudioQueue != NULL) {
-		/* 멈춰 있던 시간은 VM 지연으로 세지 않는다 */
-		s_macSyncTime = 0;
-		AudioQueueStart(s_macAudioQueue, NULL);
+	if (s_macAudioUnit != NULL) {
+		if (s_macSyncTime == 0) {
+			s_macSyncTime = clock_gettime_nsec_np(CLOCK_UPTIME_RAW);
+		}
+		AudioOutputUnitStart(s_macAudioUnit);
 	}
 }
 
-/// `AudioQueue` 오디오 재생을 일시 정지한다.
+/// 오디오 재생을 일시 정지한다. 멈춰 있는 시간은 VM 지연으로 세지 않는다.
 static void
 macaudio_stop(void)
 {
-	if (s_macAudioQueue != NULL) {
-		AudioQueuePause(s_macAudioQueue);
+	if (s_macAudioUnit != NULL) {
+		AudioOutputUnitStop(s_macAudioUnit);
+		if (s_macSyncTime != 0) {
+			s_macMaxSyncInterval = MAX(s_macMaxSyncInterval, clock_gettime_nsec_np(CLOCK_UPTIME_RAW) - s_macSyncTime);
+			s_macSyncTime = 0;
+		}
 	}
 }
 
