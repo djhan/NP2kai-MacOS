@@ -604,8 +604,8 @@ static void logSc55Underrun(void) {
 /// 준비된 음원의 오디오 출력을 켠다. 연주할 첫 메시지를 받았을 때 호출된다.
 - (void)activateOnWorker {
 
-	NP2SC55State expectedState = NP2SC55StatePrepared;
-	if (!atomic_compare_exchange_strong(&s_playState, &expectedState, NP2SC55StateRunning)) {
+	/* 그 사이 정지했거나 리셋했거나, 이미 켰으면 무시한다 */
+	if ((atomic_load(&s_playState) != NP2SC55StateRunning) || (_underrunLogTimer != nil)) {
 		return;
 	}
 	NSError *engineError = nil;
@@ -807,7 +807,9 @@ static void logSc55Underrun(void) {
 		});
 		return;
 	}
-	if (playState == NP2SC55StatePrepared) {
+	/* 켜지는 동안 오는 음 끄기 메시지를 거르지 않도록 바로 연주 상태로 바꾼다 */
+	if ((playState == NP2SC55StatePrepared) &&
+		atomic_compare_exchange_strong(&s_playState, &playState, NP2SC55StateRunning)) {
 		dispatch_async(_workerQueue, ^{
 			[self activateOnWorker];
 		});

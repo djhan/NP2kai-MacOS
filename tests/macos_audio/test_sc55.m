@@ -127,7 +127,9 @@ static void testLifecycle(void) {
 
 	/* 연주할 메시지를 받으면 켜지고, 보관한 GM Reset(6바이트)을 먼저 보낸다 */
 	sendMessage(synthesizer, @[@0x90, @60, @100]);
-	CHECK(waitUntil(^BOOL { return atomic_load(&s_testSentBytes) == 9; }));
+	/* 켜지는 동안 바로 뒤따라온 음 끄기 메시지도 버리지 않는다 */
+	sendMessage(synthesizer, @[@0xb0, @123, @0]);
+	CHECK(waitUntil(^BOOL { return atomic_load(&s_testSentBytes) == 12; }));
 	CHECK(atomic_load(&s_playState) == NP2SC55StateRunning);
 
 	/* 정상 재생 중에는 기록할 것이 없다 */
@@ -140,9 +142,9 @@ static void testLifecycle(void) {
 	usleep(300000);
 	sendMessage(synthesizer, @[@0x80, @60, @0]);
 	usleep(100000);
-	CHECK(atomic_load(&s_testSentBytes) == 9);
+	CHECK(atomic_load(&s_testSentBytes) == 12);
 	[synthesizer setPaused:NO];
-	CHECK(waitUntil(^BOOL { return atomic_load(&s_testSentBytes) == 12; }));
+	CHECK(waitUntil(^BOOL { return atomic_load(&s_testSentBytes) == 15; }));
 	CHECK(atomic_load(&s_outputGapCount) == 0);
 
 	/* 계산이 늦으면 late 와 gaps 를 센다 */
