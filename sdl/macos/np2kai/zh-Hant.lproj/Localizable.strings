@@ -5,7 +5,7 @@
 /* SC-55 Internal MIDI */
 "sc55.alert.title" = "SC-55 內建 MIDI";
 "sc55.rom_panel.title" = "選擇 SC-55 ROM 資料夾";
-"sc55.rom_panel.message" = "請選擇包含初代 SC-55 mk1 ROM 的資料夾：sc55_rom1.bin、sc55_rom2.bin、sc55_waverom1.bin 至 sc55_waverom3.bin（不支援 mkII）。";
+"sc55.rom_panel.message" = "請選擇包含初代 SC-55 mk1 ROM 的資料夾（不支援 mkII）。\nsc55_rom1.bin、sc55_rom2.bin、\nsc55_waverom1.bin 至 sc55_waverom3.bin";
 "sc55.error.select_folder" = "請選擇 SC-55 ROM 資料夾。";
 "sc55.error.invalid_size" = "%@: ROM 大小無效（需要：%@ 位元組）。";
 "sc55.error.empty_rom" = "%@: 空檔案或無效的 ROM 檔案。";

@@ -1143,9 +1143,10 @@ NSURL *macsc55_run_rom_folder_panel(void) {
 	@autoreleasepool {
 		NSOpenPanel *openPanel = [NSOpenPanel openPanel];
 		openPanel.title = NSLocalizedString(@"sc55.rom_panel.title", @"Choose SC-55 ROM Folder");
+		/* 패널은 문구를 줄바꿈하지 않아 가장 긴 줄이 최소 너비가 된다 */
 		openPanel.message = NSLocalizedString(
 			@"sc55.rom_panel.message",
-			@"Select a folder containing original SC-55 mk1 ROMs: sc55_rom1.bin, sc55_rom2.bin, sc55_waverom1.bin - sc55_waverom3.bin (mkII is not supported).");
+			@"Select a folder containing original SC-55 mk1 ROMs (mkII is not supported).\nsc55_rom1.bin, sc55_rom2.bin,\nsc55_waverom1.bin - sc55_waverom3.bin");
 		openPanel.canChooseDirectories = YES;
 		openPanel.canChooseFiles = NO;
 		openPanel.allowsMultipleSelection = NO;

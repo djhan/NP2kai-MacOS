@@ -5,7 +5,7 @@
 /* SC-55 Internal MIDI */
 "sc55.alert.title" = "SC-55 Internal MIDI";
 "sc55.rom_panel.title" = "Choose SC-55 ROM Folder";
-"sc55.rom_panel.message" = "Select a folder containing original SC-55 mk1 ROMs: sc55_rom1.bin, sc55_rom2.bin, sc55_waverom1.bin - sc55_waverom3.bin (mkII is not supported).";
+"sc55.rom_panel.message" = "Select a folder containing original SC-55 mk1 ROMs (mkII is not supported).\nsc55_rom1.bin, sc55_rom2.bin,\nsc55_waverom1.bin - sc55_waverom3.bin";
 "sc55.error.select_folder" = "Please choose an SC-55 ROM folder.";
 "sc55.error.invalid_size" = "%@: invalid ROM size (required: %@ bytes).";
 "sc55.error.empty_rom" = "%@: empty or invalid ROM file.";
