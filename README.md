@@ -207,6 +207,8 @@ AIがなかったらここまで作れなかったと思います。気になる
 ## Change Log
 
 - 2026-12-26: macOS 오디오 끊김 및 지연 개선. FM/PCM 소리 누락을 없애고 지연을 약 650ms에서 50ms로 줄였으며(`Buffer` 기본값 50ms), `SC-55`는 오디오 콜백에서 바로 생성하고 실제 연주할 때만 구동. 메뉴가 열려 VM이 멈춘 동안에는 소리도 멈춤. 상세는 [Docs](Docs/audio_dropout_fix.md) 참조.
+  - **English**: Fixed audio dropouts and reduced latency on macOS. FM/PCM sound is no longer lost, and latency is down from about 650ms to 50ms (`Buffer` now defaults to 50ms). `SC-55` audio is now generated directly in the audio callback, and it runs only when music is actually played. Sound also pauses while an open menu has the VM paused. See [Docs](Docs/audio_dropout_fix.md) (Korean) for details.
+  - **日本語**: macOSでの音切れと遅延を改善。FM/PCMの音の欠落をなくし、遅延を約650msから50msに短縮しました(`Buffer` の既定値は50ms)。`SC-55` の音はオーディオコールバック内で直接生成し、実際に演奏するときだけ動作します。メニューを開いてVMが停止している間は、音も停止します。詳細は [Docs](Docs/audio_dropout_fix.md)(韓国語)を参照してください。
 - 2026-12-24: macOS 마우스 입력 품질 개선(PC-98 기준 해상도 `0.5` 등방 정규화로 6K 대형 디스플레이 과감속 해소, `GCMouse` Raw Input 옵션, 빠른 클릭 래치, 버스 마우스 8-bit 초과분 이월 및 저속 절삭 보정) 및 `Device/Mouse` 서브메뉴 추가. 상세는 [Docs](Docs/macos_mouse_improvement.md) 참조.
 - 2026-12-20: `SC-55` 기능 지원 및 OpenEmuShader 포크의 기능 업데이트.
 - 2026-12-17: `OpenEmu-Shaders` 포크(`v1.30.1`)로 공백 전용 `#pragma parameter` 설명 및 `parameters` 키 생략 프리셋 오버라이드를 지원하고, `third_party/OpenEmu-Shaders` 서브모듈을 제거해 Remote Swift Package(`XCFramework`) 연동으로 전환. 상세는 [Docs](Docs/openemu_shaders_spm_migration.md) 참조.
